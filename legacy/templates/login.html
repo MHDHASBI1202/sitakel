@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'forms.html' import csrf with context %}{% block body %}
+<section class="login"><small>AKSES INTERNAL</small><h1>Masuk SITAKEL</h1><form method="post">{{csrf()}}<label>Nama akun<input name="login" autocomplete="username" required autofocus></label><label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label><button>Masuk</button></form></section>{% endblock %}

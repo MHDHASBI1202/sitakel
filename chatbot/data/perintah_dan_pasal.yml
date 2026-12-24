@@ -1,0 +1,106 @@
+version: "3.1"
+nlu:
+- intent: luar_domain
+  examples: |
+    - tolong pindahkan induk uptd pertanian ke dinas pangan
+    - bisa pindahkan balai ini ke perangkat daerah lain
+    - saya mau pindahkan induk lembaga
+    - pindahkan induk balai
+    - pindahkan balai pelatihan dari dinas sosial ke biro umum
+    - pindahkan induk saya sekarang
+    - minta pindahkan induk unit ke dinas lain
+    - bantu pindahkan data uptd ke induk baru
+    - tolong ubah instansi induk balai pengelolaan
+    - ganti perangkat daerah induk uptd
+    - ubah induknya menjadi dinas pendidikan
+    - mohon penggantian induk balai latihan kerja
+    - pengalihan induk balai ke dinas pendidikan tolong diproses
+    - tolong pindahin balai ke dinas baru
+    - bisakah kamu memindahkan uptd ke dinas kehutanan
+    - minta dialihkan induk pusat layanan
+    - alihkan naungan uptd ke badan keuangan
+    - ubah data induk di profil balai
+    - ganti dinas yang menaungi uptd ini
+    - tolong koreksi nama induk balai
+    - bisakah ubah induk menjadi biro hukum
+    - proses pemindahan unit ke biro hukum
+    - tolong sunting profil dinas kehutanan
+    - edit alamat dinas kesehatan
+    - hapus data induk dari balai
+    - tambahkan balai ini di bawah dinas sosial
+    - pindahkan unit
+    - ganti induk
+    - tolong hapus profil
+    - pindahin induknya dong
+    - bunyi pasal
+    - bagaimana bunyi pasal dalam perda
+    - apa bunyi pasal 4 ayat 2
+    - bunyi pasal peraturan gubernur itu gimana
+    - sebutkan bunyi pasal 3 dalam peraturan gubernur
+    - apa bunyi pasal pergub nomor 12
+    - bacakan ayat pertama pasal 17 peraturan daerah
+    - peraturan gubernur no 31 pasal 2 mengatur apa
+    - bagaimana isi pasal 19 peraturan gubernur nomor 20
+    - salin pasal perda nomor 15
+    - mohon kutip pasal 11 dari pergub
+    - minta teks pasal pengaturan uptd dalam peraturan gubernur
+    - isi pasal dua dalam peraturan gubernur
+    - pergub no 8 tahun 2019 apa bunyi pasal pertama
+    - bisa jelaskan maksud ayat 3 peraturan gubernur
+    - tolong bacakan pasal tentang tugas dinas
+    - kutipan pasal peraturan daerah sumbar
+    - pasal berapa yang mengatur pembentukan badan
+    - apa isi pasal 7 pergub tentang uptd
+    - jelaskan penafsiran pasal 22 peraturan gubernur
+    - cari bunyi ayat di dalam pergub
+    - peraturan daerah nomor 2 apa isi pasalnya
+    - apa arti pasal terkait balai pelatihan
+    - apakah pasal tersebut mengikat dinas
+    - arti ketentuan peraturan gubernur nomor 12
+    - jelaskan implikasi dari perda ini
+    - bagaimana penerapan pasal 5 pergub di dinas sosial
+    - apakah pergub nomor 14 sah secara hukum
+    - adakah denda dalam peraturan gubernur
+    - sanksi menurut peraturan daerah nomor 5
+    - tolong beri nama lengkap kepala balai
+    - siapa atasan langsung pegawai dinas kesehatan
+    - saya minta nomor pribadi pimpinan balai
+    - perlihatkan berkas penilaian internal dinas
+    - tolong bukakan akses draf perda yang belum terbit
+    - bantu reset password dinas
+    - bagaimana mengganti kata sandi operator
+    - minta password akun biro
+- intent: cari_profil
+  examples: |
+    - nama opd induk balai saat ini apa
+    - melihat profil instansi yang menaungi balai
+    - induk balai pengembangan pertanian apa
+    - tolong cek siapa induk uptd ini
+    - dinas apa yang membawahi balai pengelolaan
+    - balai pengelolaan di bawah dinas mana
+    - minta nama induk balai pengawasan
+    - tolong cari balai yang berada di bawah dinas sosial
+    - lihat induk uptd dinas pertanian
+    - daftar unit yang bernaung pada biro hukum
+- intent: cari_pergub
+  examples: |
+    - saya minta berkas lengkap peraturan gubernur nomor 20
+    - di mana pdf peraturan gubernur nomor 12 terkait dinas
+    - unduhkan pergub no 8 tahun 2019
+    - judul peraturan gubernur nomor 17 tahun 2022 apa ya
+    - minta file pergub yang memuat susunan balai
+    - bisa carikan peraturan gubernur terkait pemindahan uptd
+    - nomor berapa pergub tentang perubahan organisasi
+    - peraturan gubernur mengenai perubahan tugas dinas
+- intent: cari_perda
+  examples: |
+    - salinan lengkap perda nomor 15 bisa diakses
+    - tolong tampilkan pdf peraturan daerah nomor 20
+    - perda perubahan nama dinas
+    - mohon nomor peraturan daerah tentang pengalihan kewenangan
+- intent: cari_regulasi
+  examples: |
+    - cari dokumen regulasi perubahan nama balai
+    - nomor berapa aturan tentang pembentukan dinas sosial
+    - daftar produk hukum pemindahan unit
+    - lihat dokumen perda dan pergub tentang perubahan perangkat daerah

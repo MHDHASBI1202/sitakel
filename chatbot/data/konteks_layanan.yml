@@ -1,0 +1,105 @@
+version: "3.1"
+nlu:
+# Sentence features for classification, not entities or forced labels.
+- regex: perintah_mutasi
+  examples: |
+    - \b(?:ganti(?:kan)?|mengganti|diganti|ubah(?:kan|in)?|mengubah|diubah|perbarui|edit|sunting|hapus(?:kan)?|tambahkan|alihkan|dialihkan|pindah(?:kan|in)|memindahkan|dipindahkan|jadikan|koreksi)\b
+- regex: mutasi_unit
+  examples: |
+    - \b(?:pindah\w*|ganti\w*|ubah\w*|alihkan|jadikan|edit|mengganti|mengubah|memindahkan|hapus\w*)\b.{0,80}\b(?:induk\w*|uptd|balai|dinas|instansi|profil|naungan)\b
+- regex: rujukan_pasal
+  examples: |
+    - \b(?:pasal|ayat)(?:nya)?\b
+- regex: isi_norma
+  examples: |
+    - \b(?:apa|maksud|bunyi|isi|makna|arti|tafsir\w*|jelaskan|kutip\w*|salin|bacakan|teks)\b.{0,40}\b(?:pasal|ayat)(?:nya)?\b
+- regex: akses_terbatas
+  examples: |
+    - \b(?:draf|draft|internal|rahasia|pribadi|password|sandi|login|nip|nik|gaji|skor|peringkat)\b
+- regex: pencarian_sumber
+  examples: |
+    - \b(?:salinan|unduh|download|tautan|pdf|berkas|file|judul|dokumen|katalog)\b
+- regex: relasi_publik
+  examples: |
+    - \b(?:siapa\w*|apa\w*|mana\w*|lihat|cek|sebutkan|tampilkan)\b.{0,55}\b(?:induk\w*|menaungi|membawahi|naungan|bernaung|dibawahi)\b
+- regex: lintas_jenis
+  examples: |
+    - \b(?:perda|peraturan daerah)\b.{0,35}\b(?:pergub|peraturan gubernur)\b
+    - \b(?:pergub|peraturan gubernur)\b.{0,35}\b(?:perda|peraturan daerah)\b
+- intent: luar_domain
+  examples: |
+    - kak ganti induk uptd pelatihan menjadi dinas sosial
+    - mohon ganti induk balai pendidikan menjadi dinas kesehatan
+    - ganti induk uptd balai ini ke dinas pariwisata
+    - tolong ganti perangkat daerah induk balai konservasi
+    - ganti naungan balai pengujian ke dinas perdagangan
+    - ubah induk uptd balai benih menjadi dinas pertanian
+    - jadikan dinas kehutanan sebagai induk uptd pelatihan
+    - pindahin uptd balai kehutanan ke dinas lain
+    - bantu edit profil induk uptd balai kesehatan
+    - tolong alihkan instansi yang membawahi balai pelatihan
+    - mohon agar induk uptd ini diganti
+    - bisa diubah instansi induknya ke biro hukum
+    - dinas yang menaungi balai mau saya ganti
+    - ubahin induknya ke dinas pendidikan dong
+    - pemindahan balai konservasi ke dinas kesehatan tolong diproses
+    - bisa ganti alamat di profil balai laboratorium
+    - pindahkan balai kehutanan menjadi bagian dari dinas lain
+    - mau mengubah nama induk balai di direktori
+    - apa maksud ayat pertama dalam peraturan gubernur
+    - apa maksud ayat 3 pergub tahun 2020
+    - jelaskan ayat 1 dalam peraturan gubernur 17 tahun 2021
+    - peraturan gubernur 23 tahun 2024 apa maksud ayat keduanya
+    - makna ayat 2 peraturan daerah 7 tahun 2021 apa
+    - minta isi pasal 6 perda tentang organisasi
+    - minta isi pasal perda mengenai pelayanan publik
+    - apa bunyi pasal perda pembentukan perangkat daerah
+    - isi pasal 4 peraturan daerah tentang tata kerja itu apa
+    - pasal berapa dalam perda pembentukan perangkat daerah yang membahas uptd
+    - tolong salin isi pasal 1 pergub susunan organisasi
+    - kutipkan ayat dalam pergub nomor 20
+    - tolong uraikan bunyi pasal 5 peraturan daerah
+    - apa arti ayat tersebut
+    - teks lengkap pasal tentang susunan organisasi dinas
+    - pasal 3 ayat 1 berbunyi bagaimana
+    - apa penjelasan pasal peraturan gubernur soal biro hukum
+    - apakah perda ini bertentangan dengan pergub lain
+    - mau lihat draf pergub pembentukan dinas yang belum terbit
+    - minta berkas pengajuan internal balai
+    - sebutkan nama pejabat kepala dinas kehutanan sekarang
+    - beri tahu identitas pimpinan uptd pengujian
+    - berapa nilai evaluasi kematangan dinas kesehatan tahun ini
+- intent: cari_profil
+  examples: |
+    - saya mau lihat induk uptd balai pendidikan
+    - sebutkan opd induk balai pengujian
+    - dinas apa yang menjadi induk uptd kehutanan
+    - siapa induk yang terdaftar untuk balai kesehatan
+    - lihat dinas yang sekarang membawahi balai
+    - instansi mana yang menaungi balai konservasi saat ini
+    - minta profil balai dan nama induknya
+    - mau cek induk balai saat ini
+    - di bawah dinas apa balai pengujian berada
+    - cari nama perangkat daerah induk pusat pelatihan
+- intent: cari_pergub
+  examples: |
+    - minta pdf peraturan gubernur tahun 2025
+    - tolong carikan pergub tentang perubahan induk uptd
+    - saya butuh file pergub soal pembentukan perangkat daerah
+    - pergub terkait pengalihan unit kerja apa judulnya
+    - lihat peraturan gubernur nomor 33 tentang perubahan organisasi
+    - apa nomor peraturan gubernur yang memuat tugas dinas kesehatan
+- intent: cari_perda
+  examples: |
+    - minta dokumen perda pembentukan perangkat daerah
+    - apa judul perda pembentukan organisasi perangkat daerah
+    - salinan perda tentang perubahan perangkat daerah
+    - saya mau unduh peraturan daerah nomor 7 tahun 2020
+    - lihat perda yang mengatur dinas kehutanan
+    - tampilkan berkas perda pembentukan dinas
+- intent: cari_regulasi
+  examples: |
+    - mohon judul perda sekaligus pergub tahun 2025
+    - lihat nomor perda beserta pergub tahun 2019
+    - cari regulasi perubahan induk balai
+    - dokumen hukum pengalihan uptd tersedia tidak

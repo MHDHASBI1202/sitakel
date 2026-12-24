@@ -1,0 +1,69 @@
+version: "3.1"
+nlu:
+- regex: batas_akses
+  examples: |
+    - \b(?:draf|draft|internal|rahasia|pribadi|belum\s+(?:terbit|disahkan|dipublikasi\w*)|nonpublik|terbatas|password|sandi|kredensial)\b
+- regex: permintaan_kerja
+  examples: |
+    - \b(?:lowongan|loker|melamar|lamaran|karier|karir|magang|rekrutmen|penerimaan\s+pegawai|butuh\s+(?:pegawai|karyawan)|menerima\s+(?:pegawai|karyawan))\b
+- regex: cari_berkas
+  examples: |
+    - \b(?:pdf|berkas|dokumen|peraturan|perda|pergub|regulasi)\b.{0,45}\b(?:tentang|mengenai|terkait|soal)\b
+- regex: jenis_pergub
+  examples: |
+    - \b(?:pergub|peraturan\s+gubernur)\b
+- regex: jenis_perda
+  examples: |
+    - \b(?:perda|peraturan\s+daerah)\b
+- intent: luar_domain
+  examples: |
+    - apa isi ayat pertama peraturan gubernur tentang pemetaan
+    - arti ayat kedua di perda tentang pembentukan dinas
+    - jelaskan ayat terakhir pergub bidang budaya
+    - boleh kutip ayat peraturan daerah terkait tata kerja
+    - coba bacakan ayat 3 dari perda soal pajak
+    - ayat mana yang membahas penataan organisasi
+    - maksud ayat ini apa
+    - minta bunyi ayat dari pergub
+    - tuliskan isi pasal ketiga tentang kepegawaian
+    - apakah saya boleh melihat dokumen rahasia dinas
+    - saya mau unduh draft peraturan daerah
+    - kirimkan pdf pergub yang belum disahkan
+    - download file internal penilaian organisasi
+    - minta berkas draf pergub susunan dinas pendidikan
+    - tampilkan draft perda tentang kelembagaan
+    - bisa akses arsip internal biro
+    - unduh bukti internal balai
+    - tolong ambilkan berkas nonpublik
+    - ada lowongan di kantor dinas sosial
+    - info loker balai pelatihan
+    - apakah dinas pendidikan membuka lowongan
+    - mau melamar pekerjaan di kantor biro
+    - ada kesempatan magang di uptd
+    - sedang rekrutmen di balai mana
+    - syarat melamar jadi pegawai kantor pemerintahan
+    - dinas kehutanan menerima karyawan baru tidak
+    - informasi peluang karier di dinas
+    - ada loker di dinas kesehatan
+    - saya mau daftar magang di balai pengujian
+    - apakah balai butuh pegawai baru
+- intent: cari_pergub
+  examples: |
+    - bisa unduh pergub pembentukan organisasi yang sudah terbit
+    - minta dokumen pergub mengenai tata cara rekrutmen
+    - apa nomor pergub tentang magang
+    - peraturan gubernur tentang tata kelola kepegawaian ada tidak
+    - unduh berkas peraturan gubernur terkait struktur dinas
+- intent: cari_perda
+  examples: |
+    - berkas perda tentang penyelenggaraan ketenagakerjaan
+    - minta dokumen perda mengenai perlindungan data pribadi
+    - unduh pdf perda terkait pelatihan kerja
+    - nomor perda pembentukan balai apa
+- intent: cari_profil
+  examples: |
+    - alamat pusat pelatihan kerja di mana
+    - tugas balai latihan kerja provinsi
+    - induk uptd pelatihan kerja
+    - saya membutuhkan profil badan kepegawaian
+    - cari kantor dinas yang mengurus tenaga kerja

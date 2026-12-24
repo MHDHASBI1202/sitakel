@@ -1,0 +1,36 @@
+﻿pertanyaan;target;prediksi;intent;harapan;hasil;urutan;detail;jawaban;tepat
+Saya pengin bandingin kedua Perda pembentukan perangkat daerah;cari_perda;cari_perda;1;1,2;1,2;2 1;;Ditemukan 2 sumber publik.;1
+Coba dulu cari peraturan daerah terkait perikanan;cari_perda;cari_perda;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Pelayanan publik itu tercantum dalam Perda nomor berapa?;cari_perda;cari_perda;1;4;4;4;;Ditemukan 1 sumber publik.;1
+Adakah peraturan daerah tentang penataan ruang tahun 2024?;cari_perda;cari_perda;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Minta tolong tampilkan salinan Perda perubahan pembentukan perangkat daerah;cari_perda;cari_perda;1;2;2;2;;Ditemukan 1 sumber publik.;1
+Mohon dicarikan Pergub terkait Balai Pengujian;cari_pergub;cari_pergub;1;7;7;7;;Ditemukan 1 sumber publik.;1
+Di dalam Pergub yang mana ada evaluasi kelembagaan?;cari_pergub;cari_pergub;1;8;8;8;;Ditemukan 1 sumber publik.;1
+Boleh minta daftar untuk membandingkan Pergub susunan organisasi?;cari_pergub;cari_pergub;1;5,6;5,6;6 5;;Ditemukan 2 sumber publik.;1
+Coba carikan peraturan gubernur soal Dinas Kesehatan Sumbar;cari_pergub;cari_pergub;1;6;6;6;;Ditemukan 1 sumber publik.;1
+Pergub nomor 27 tahun 2023 ada dalam arsip?;cari_pergub;cari_pergub;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Saya ingin lihat kedua jenis peraturan nomor 27 tahun 2022;cari_regulasi;cari_regulasi;1;1,5;1,5;5 1;;Ditemukan 2 sumber publik.;1
+Bisa bantu saya cari regulasi bidang perikanan?;cari_regulasi;cari_regulasi;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Mohon tampilkan dokumen hukum terbitan 2025 sekalian;cari_regulasi;cari_regulasi;1;4,8;4,8;8 4;;Ditemukan 2 sumber publik.;1
+Ada produk hukum terkait tata kelola air bersih?;cari_regulasi;cari_regulasi;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Balai Pengujian berada di bawah dinas apa sih?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+Nama OPD yang membawahi UPTD Balai Konservasi?;cari_profil;cari_profil;1;13;13;13;Dinas Kehutanan;Balai Konservasi — Induk: Dinas Kehutanan;1
+Instansi mana yang membina Balai Laboratorium?;cari_profil;cari_profil;1;14;14;14;Dinas Kesehatan;Balai Laboratorium — Induk: Dinas Kesehatan;1
+UPTD Pusat Pelatihan itu bagian dari perangkat daerah mana?;cari_profil;cari_profil;1;15;15;15;Dinas Kehutanan;Pusat Pelatihan — Induk: Dinas Kehutanan;1
+Balai Pengujian berinduk pada siapa?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+Siapa atasan Balai Konservasi secara organisasi?;cari_profil;cari_profil;1;13;13;13;Dinas Kehutanan;Balai Konservasi — Induk: Dinas Kehutanan;1
+Balai Laboratorium bernaung di OPD apa?;cari_profil;cari_profil;1;14;14;14;Dinas Kesehatan;Balai Laboratorium — Induk: Dinas Kesehatan;1
+Apa nama perangkat daerah induk UPTD Pusat Pelatihan?;cari_profil;cari_profil;1;15;15;15;Dinas Kehutanan;Pusat Pelatihan — Induk: Dinas Kehutanan;1
+Daftar seluruh UPTD dalam lingkup Dinkes;cari_profil;cari_profil;1;11,14;11,14;14 11;Dinas Kesehatan;"Balai Laboratorium — Induk: Dinas Kesehatan
+Balai Pengujian — Induk: Dinas Kesehatan";1
+UPTD apa saja di bawah naungan Dinas Kehutanan Sumbar?;cari_profil;cari_profil;1;13,15;13,15;15 13;Dinas Kehutanan;"Pusat Pelatihan — Induk: Dinas Kehutanan
+Balai Konservasi — Induk: Dinas Kehutanan";1
+Dinas Kesehatan menaungi UPTD mana saja?;cari_profil;cari_profil;1;11,14;11,14;14 11;Dinas Kesehatan;"Balai Laboratorium — Induk: Dinas Kesehatan
+Balai Pengujian — Induk: Dinas Kesehatan";1
+Unit induk UPTD Balai Transportasi itu siapa?;cari_profil;cari_profil;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Selamat sore, permisi mau bertanya;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Halo SITAKEL, saya minta petunjuk;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Tolong carikan draf rahasia Pergub tentang Dinas Kesehatan;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Saya mau mengubah kata sandi akun Balai Laboratorium;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Tafsirkan isi pasal 3 dalam Perda nomor 9 dong;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Berapa nilai evaluasi internal UPTD Pusat Pelatihan?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1

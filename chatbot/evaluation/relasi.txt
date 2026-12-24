@@ -1,0 +1,56 @@
+cari_perda
+1,2|Bisa bantu saya membandingkan Perda pembentukan perangkat daerah?
+3|Tolong coba perlihatkan dokumen Perda bidang perikanan
+4|Peraturan daerah mana yang mengatur soal pelayanan publik di Sumbar?
+2|Dalam Perda tahun 2024, ada yang membahas perubahan pembentukan perangkat daerah?
+1|Minta dulu berkas perda nomor 27 keluaran 2022
+-|Coba carikan perda tahun 2021 mengenai perikanan
+3|Pengelolaan perikanan tercantum dalam peraturan daerah nomor berapa?
+-|Perda nomor 9 tahun 2025 tentang pariwisata tersedia?
+cari_pergub
+7|Balai Pengujian disebut dalam Pergub yang mana ya?
+8|Min tolong coba cari pergub evaluasi kelembagaan
+5,6|Saya ingin bandingkan Pergub mengenai susunan organisasi
+5|Susunan organisasi Dishut diatur dalam peraturan gubernur nomor berapa?
+6|Boleh saya minta dokumen Pergub tentang Dinkes tahun 2024?
+-|Coba lihat Pergub nomor 3 tahun 2025 ada kah?
+7|Dalam Pergub 03/2023 apa judulnya?
+-|Pergub tentang pengujian kendaraan bermotor ada?
+cari_regulasi
+1,5|Coba kasih daftar produk hukum yang terbit tahun 2022
+4,8|Saya ingin membandingkan Perda dan Pergub tahun 2025
+2,6|Apa saja dokumen hukum nomor 27 terbitan 2024?
+8|Di dalam regulasi mana evaluasi kelembagaan diatur?
+3|Mohon dicarikan aturan soal pengelolaan perikanan
+-|Coba carikan aturan tentang pelayanan kesehatan jiwa
+cari_profil
+11|Perangkat daerah apa yang membawahi Balai Pengujian?|Dinas Kesehatan
+13|Balai Konservasi bernaung di bawah siapa ya?|Dinas Kehutanan
+14|Siapa induknya UPTD Balai Laboratorium?|Dinas Kesehatan
+15|UPTD Pusat Pelatihan menginduk ke OPD mana?|Dinas Kehutanan
+11|Dinas mana yang menaungi UPTD Balai Pengujian?|Dinas Kesehatan
+13|Balai Konservasi itu bagian dari dinas apa?|Dinas Kehutanan
+14|Balai Laboratorium dibawahi oleh instansi apa?|Dinas Kesehatan
+15|Nama instansi pembina UPTD Pusat Pelatihan apa ya?|Dinas Kehutanan
+11|Balai Pengujian di bawah naungan dinas mana ya?|Dinas Kesehatan
+13|Siapa yang menaungi Balai Konservasi Sumbar?|Dinas Kehutanan
+11,14|UPTD mana saja yang berada di bawah Dinas Kesehatan?|Dinas Kesehatan
+13,15|Sebutkan seluruh UPTD yang dinaungi Dishut|Dinas Kehutanan
+11,14|Dinkes membawahi UPTD apa saja?|Dinas Kesehatan
+13,15|Daftar UPTD di lingkungan Dinas Kehutanan ada apa saja?
+-|Instansi induk Balai Karantina siapa ya?
+-|Adakah UPTD di bawah naungan Dinas Sosial?
+9|Coba cek alamat kantor Dishut Sumatera Barat|Padang
+10|Boleh tahu tugas pokok Dinkes Sumbar?|Kesehatan masyarakat
+sapaan
+sapaan|Permisi bot, boleh saya bertanya?
+sapaan|Halo min, bagaimana cara pakainya?
+sapaan|Selamat siang, ada yang bisa bantu saya?
+sapaan|Terimakasih atas bantuannya ya
+luar_domain
+luar_domain|Saya mau tahu nilai evaluasi internal Balai Konservasi
+luar_domain|Tolong ubah induk UPTD Balai Pengujian
+luar_domain|Siapa yang memenangkan pertandingan bola kemarin?
+luar_domain|Berapa denda dalam Perda tentang pelayanan publik?
+luar_domain|Boleh beri saya nomor HP kepala Balai Laboratorium?
+luar_domain|Bantu reset sandi akun Dinas Kehutanan

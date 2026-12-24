@@ -1,0 +1,674 @@
+.workGrid,
+.trackGrid {
+  display: grid;
+  grid-template-columns: minmax(263px, 31%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.summaryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 18px;
+  background: linear-gradient(105deg, #e4f5ed, #fff 66%);
+  border-color: #cde6dc;
+}
+.eyebrow,
+.caseCount {
+  color: #126657;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.summaryBar h2,
+.variableNav h2 {
+  margin: 4px 0;
+  font-size: 18px;
+}
+.meter {
+  width: min(40%, 350px);
+  font-size: 13px;
+  font-weight: 600;
+}
+.meter b {
+  color: #026753;
+}
+.meter progress {
+  width: 100%;
+  height: 9px;
+  display: block;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e4edea;
+  margin-top: 10px;
+  accent-color: #088570;
+}
+.meter progress::-webkit-progress-bar {
+  background: #e4edea;
+}
+.meter progress::-webkit-progress-value {
+  background: #088570;
+  border-radius: 10px;
+}
+.card.variableNav,
+.card.list {
+  padding: 0;
+  overflow: hidden;
+}
+.variableNav > .row {
+  padding: 14px 16px;
+  gap: 4px;
+}
+.variableNav h2 {
+  font-size: 15px;
+}
+.variables,
+.trackGrid .list {
+  overflow: auto;
+  max-height: calc(100dvh - 190px);
+  scrollbar-width: thin;
+  scrollbar-color: #b9d3ca transparent;
+}
+.variables button,
+.checkSummary button {
+  display: flex;
+  gap: 11px;
+  align-items: start;
+  text-align: left;
+  padding: 13px 15px;
+  font-size: 12px;
+  font-weight: 680;
+  line-height: 1.5;
+  background: white;
+  border: 0;
+  border-top: 1px solid #e8eeec;
+  width: 100%;
+}
+.variables button:hover,
+.checkSummary button:hover,
+.trackGrid button.case:hover {
+  background: #f4faf8;
+}
+.variables button[data-state="todo"] {
+  --tone: #815300;
+  --tint: #fff2bc;
+  --bar: #db9c00;
+}
+.variables button[data-state="fix"] {
+  --tone: #a12927;
+  --tint: #ffe4e1;
+  --bar: #ca3431;
+}
+.variables button[data-state="done"] {
+  --tone: #056249;
+  --tint: #d9f4e6;
+  --bar: #088465;
+}
+.variables button[data-state] .num {
+  color: var(--tone);
+  background: var(--tint);
+}
+.variables button[data-state] small {
+  color: var(--tone);
+}
+.workHint.correctionNotice {
+  color: #912323;
+  background: #fff1ef;
+  border: 1px solid #edb6af;
+}
+.variables button[aria-current] {
+  background: color-mix(in srgb, var(--tint) 50%, white);
+  box-shadow: inset 4px 0 var(--bar);
+  color: #163d36;
+}
+.variables small,
+.routeSteps small,
+.checkSummary span {
+  display: block;
+  color: #617671;
+  font-size: 11.5px;
+  font-weight: 550;
+  margin-top: 3px;
+}
+.num,
+.journey li > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  color: #65756f;
+  background: #eef3f2;
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-state="done"] > .num,
+[data-state="done"] small {
+  background: #dff3e9;
+  color: #05725a;
+}
+[data-state="done"] small {
+  background: none;
+}
+[data-state="fix"] > .num,
+.journey li[data-state="fix"] > span {
+  background: #fff0cc;
+  color: #91520e;
+}
+[data-state="fix"] small {
+  color: #8c4e0d;
+}
+
+.routeSteps [data-state="current"] .num,
+.journey li[data-state="done"] > span {
+  background: var(--b);
+  color: white;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  color: #016855;
+  font-size: 12px;
+  font-weight: 700;
+  background: none;
+  border: 0;
+}
+.quiet:hover {
+  text-decoration: underline;
+}
+.variableBody,
+.trackDetail {
+  scroll-margin-top: 88px;
+  overflow-wrap: anywhere;
+}
+.variableBody:focus {
+  outline: 0;
+}
+.variableBody h2,
+.trackDetail h2 {
+  font-size: clamp(18px, 1.6vw, 23px);
+  margin: 10px 0 14px;
+  line-height: 1.4;
+}
+.move.btn {
+  min-height: 32px;
+  padding: 6px 9px;
+}
+.btn:disabled {
+  cursor: not-allowed;
+}
+.levelPicker {
+  border: 0;
+  padding: 0;
+  margin: 20px 0 15px;
+  min-width: 0;
+}
+.levelPicker legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.levelPicker p,
+.lockText,
+.caseMeta,
+.summaryText,
+.actionBox p,
+.guidance p,
+.routeSteps p {
+  font-size: 13px;
+  color: #4b6762;
+  line-height: 1.6;
+  margin: 5px 0 12px;
+}
+.levelPicker > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.levelPicker label {
+  position: relative;
+  cursor: pointer;
+}
+.levelPicker input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.levelPicker span {
+  display: grid;
+  place-items: center;
+  padding: 9px 0;
+  font-weight: 750;
+  border: 1px solid #d3e2dd;
+  border-radius: 12px;
+  font-size: 17px;
+  color: #365d55;
+}
+.levelPicker small {
+  font-size: 11px;
+  font-weight: 550;
+}
+.levelPicker span:hover {
+  background: #f3fbf7;
+  border-color: #57a28d;
+}
+.levelPicker input:checked + span {
+  background: #066956;
+  border-color: #066956;
+  color: white;
+  box-shadow: 0 3px 7px #08473920;
+}
+.levelPicker input:focus-visible + span {
+  outline: 3px solid #f1c171;
+  outline-offset: 2px;
+}
+.guidance,
+.workHint,
+.actionBox,
+.proofRead {
+  padding: 16px;
+  background: #f3f8f7;
+  border: 1px solid #dcece6;
+  border-radius: 13px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+.guidance b,
+.lockText,
+.trackDetail h3,
+.caseMeta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guidance b,
+.trackDetail h3 svg {
+  color: #066653;
+}
+.guidance p,
+.summaryText,
+.event p,
+.routeSteps p,
+.workHint,
+.actionBox p {
+  white-space: pre-line;
+}
+.guidance p:last-child,
+.actionBox p:last-child {
+  margin-bottom: 0;
+}
+.workHint.warn,
+.actionBox.warn {
+  background: #fff7e7;
+  border-color: #f5deb2;
+  color: #774412;
+}
+.workHint ol {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+.checkEvidence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: #eef8f4;
+  border-radius: 12px;
+  font-size: 13px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.checkEvidence input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #066956;
+}
+.workActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.workActions p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.workHistory {
+  margin-top: 18px;
+  font-size: 13px;
+}
+.workHistory summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--n);
+}
+.checkSummary {
+  max-height: 45dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.checkSummary button {
+  justify-content: space-between;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.checkSummary span {
+  min-width: 70px;
+  max-width: 50%;
+}
+.caseCount {
+  padding: 10px 16px;
+  border-block: 1px solid var(--line);
+  font-size: 10px;
+}
+.trackGrid .case {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 16px;
+}
+.trackGrid .case b,
+.trackGrid .case .small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m);
+}
+.trackGrid .case .badge {
+  font-size: 11px;
+}
+.trackGrid .filter {
+  background: #f8fbfa;
+}
+.trackGrid .filter select {
+  width: 100%;
+}
+.trackDetail h2 {
+  margin-bottom: 4px;
+}
+.caseMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.journey {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 24px -5px;
+  align-items: flex-start;
+}
+.journey li {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #627874;
+  position: relative;
+  text-align: center;
+  line-height: 1.35;
+  isolation: isolate;
+}
+.journey li > span {
+  margin: 0 auto 9px;
+  box-shadow: 0 0 0 4px white;
+}
+.journey li:not(:first-child):before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  height: 2px;
+  width: 100%;
+  left: -50%;
+  background: #dce7e4;
+  z-index: -1;
+}
+.journey li[data-state="done"]:before,
+.journey li[data-state="current"]:before {
+  background: #79bda8;
+}
+.journey li[data-state="current"] > span {
+  color: var(--b);
+  background: #ddf4ec;
+  outline: 1px solid var(--b);
+}
+.journey li[aria-current] {
+  font-weight: 800;
+  color: var(--n);
+}
+.actionBox {
+  background: linear-gradient(110deg, #e4f5ee, #f1f9f6);
+  color: #0a5146;
+}
+.actionBox .row:not(:empty) {
+  margin-top: 13px;
+}
+.actionBox .btn,
+.routeSteps .btn,
+.trackArchive .btn {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 7px 11px;
+}
+.trackDetail h3 {
+  margin: 0;
+}
+.routePanel {
+  margin: 24px 0;
+}
+.routePanel > .row > b,
+.nextTag {
+  color: #086d5b;
+  font-size: 12px;
+}
+.routePanel > p {
+  margin: 5px 0 16px;
+}
+.routeSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.routeSteps li {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.routeSteps li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  bottom: -10px;
+  left: 25px;
+  width: 2px;
+  background: #e6eeeb;
+}
+.routeSteps li[data-state="done"]:after {
+  background: #9dd6c4;
+}
+.routeSteps li > div {
+  flex: 1;
+  min-width: 0;
+  padding-top: 3px;
+}
+.routeSteps time {
+  font-size: 11px;
+  color: var(--m);
+}
+.routeSteps li[data-state="later"] {
+  color: #657670;
+}
+.routeSteps li[data-state="current"] {
+  background: #eef9f4;
+  border-radius: 12px;
+  color: #08584b;
+}
+.routeSteps p {
+  margin-bottom: 5px;
+}
+.trackArchive {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.trackArchive .history {
+  margin-top: 16px;
+}
+.trackArchive .item {
+  gap: 5px;
+}
+.trackArchive .item:first-of-type {
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 1051px) {
+  .variableNav,
+  .trackGrid .list {
+    position: sticky;
+    top: 88px;
+  }
+}
+@media (max-width: 1050px) {
+  .workGrid,
+  .trackGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .variables,
+  .trackGrid .list {
+    max-height: 265px;
+  }
+  .variables {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trackGrid .filter {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    padding: 10px;
+  }
+  .trackGrid .filter .field {
+    margin: 0;
+  }
+  .trackGrid .filter .search {
+    flex: 1;
+  }
+}
+@media (max-width: 680px) {
+  .summaryBar {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .meter {
+    width: 100%;
+  }
+  .workGrid,
+  .trackGrid {
+    gap: 12px;
+  }
+  .variables {
+    display: block;
+    max-height: 156px;
+  }
+  .variables button {
+    padding: 10px 12px;
+  }
+  .variableNav > .row {
+    padding: 10px 12px;
+  }
+  .variableNav h2 {
+    font-size: 14px;
+  }
+  .levelPicker > div {
+    gap: 5px;
+  }
+  .levelPicker small {
+    font-size: 10px;
+  }
+  .levelPicker span {
+    font-size: 15px;
+  }
+  .workActions > .btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+  }
+  .trackGrid .filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .trackGrid .filter :is(input, select) {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .trackGrid .case {
+    padding: 12px;
+  }
+  .trackDetail h2 {
+    font-size: 18px;
+  }
+  .journey li {
+    font-size: 10px;
+    overflow-wrap: normal;
+  }
+  .journey:has(li:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px 0;
+  }
+  .journey li:nth-child(4):before {
+    display: none;
+  }
+  .actionBox,
+  .guidance,
+  .workHint {
+    padding: 12px;
+  }
+  .routeSteps li {
+    gap: 10px;
+  }
+  .trackArchive {
+    gap: 22px;
+  }
+}
+
+.ruleBox {
+  background: #eff8f5;
+  border: 1px solid #cee5df;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.ruleBox summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #006655;
+}
+.ruleBox strong {
+  font-size: 21px;
+}
+.scorePair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  color: #48605c;
+  font-size: 13px;
+}
+.scorePair strong {
+  display: block;
+  color: #133f39;
+  font-size: 16px;
+}

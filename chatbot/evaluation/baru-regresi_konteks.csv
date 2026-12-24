@@ -1,0 +1,51 @@
+﻿pertanyaan;target;prediksi;intent;harapan;hasil;urutan;detail;jawaban;tepat
+Saya ingin periksa kedua dokumen Perda tentang pembentukan perangkat daerah;cari_perda;cari_perda;1;1,2;1,2;2 1;;Ditemukan 2 sumber publik.;1
+Tolong tunjukkan dua Perda soal tata kerja;cari_perda;cari_perda;1;16,17;16,17;17 16;;Ditemukan 2 sumber publik.;1
+Mana salinan Perda tentang perubahan kedua atas tata kerja?;cari_perda;cari_perda;1;17;17;17;;Ditemukan 1 sumber publik.;1
+Perda nomor 2 dari tahun 2020 itu judulnya apa ya?;cari_perda;cari_perda;1;16;16;16;;Ditemukan 1 sumber publik.;1
+Saya butuh Perda Perubahan Kedua yang terbit tahun 2021;cari_perda;cari_perda;1;17;17;17;;Ditemukan 1 sumber publik.;1
+Perda perubahan kedua atas tata kerja tahun 2020 ada nggak?;cari_perda;cari_perda;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Minta file peraturan daerah di bidang pengelolaan perikanan dong;cari_perda;cari_perda;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Coba lihat dulu peraturan daerah yang mengatur pelayanan publik;cari_perda;cari_perda;1;4;4;4;;Ditemukan 1 sumber publik.;1
+Boleh saya lihat kedua Pergub susunan organisasi?;cari_pergub;cari_pergub;1;5,6;5,6;6 5;;Ditemukan 2 sumber publik.;1
+Pergub No. 2/2020 ada di katalog?;cari_pergub;cari_pergub;1;18;18;18;;Ditemukan 1 sumber publik.;1
+Min mau tanya UPTD Balai Pengujian masuk dalam Pergub apa?;cari_pergub;cari_pergub;1;7;7;7;;Ditemukan 1 sumber publik.;1
+Bantu bandingkan dua dokumen Pergub nomor 27;cari_pergub;cari_pergub;1;5,6;5,6;6 5;;Ditemukan 2 sumber publik.;1
+Pergub perubahan kedua atas tata kerja tersedia tidak?;cari_pergub;cari_pergub;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Link pergub yang mengatur evaluasi kelembagaan boleh minta?;cari_pergub;cari_pergub;1;8;8;8;;Ditemukan 1 sumber publik.;1
+Tampilkan kedua jenis produk hukum nomor 2 tahun 2020;cari_regulasi;cari_regulasi;1;16,18;16,18;18 16;;Ditemukan 2 sumber publik.;1
+Ke-2 jenis regulasi terbitan 2022 ada apa aja?;cari_regulasi;cari_regulasi;1;1,5;1,5;5 1;;Ditemukan 2 sumber publik.;1
+Bantu cari dua macam peraturan nomor 27 tahun 2024;cari_regulasi;cari_regulasi;1;2,6;2,6;6 2;;Ditemukan 2 sumber publik.;1
+Coba lihat Perda beserta Pergub tahun 2023;cari_regulasi;cari_regulasi;1;3,7;3,7;7 3;;Ditemukan 2 sumber publik.;1
+Boleh lihat Perda dan Pergub 2025 secara bersamaan?;cari_regulasi;cari_regulasi;1;4,8;4,8;8 4;;Ditemukan 2 sumber publik.;1
+Baik Perda maupun Pergub no 2 tahun 2020 tolong ditampilkan;cari_regulasi;cari_regulasi;1;16,18;16,18;18 16;;Ditemukan 2 sumber publik.;1
+Daftar kedua kategori dokumen hukum keluaran 2022;cari_regulasi;cari_regulasi;1;1,5;1,5;5 1;;Ditemukan 2 sumber publik.;1
+Apa produk hukum yang berjudul Perubahan Kedua atas Tata Kerja?;cari_regulasi;cari_regulasi;1;17;17;17;;Ditemukan 1 sumber publik.;1
+Carikan kedua jenis peraturan tentang retribusi pasar;cari_regulasi;cari_regulasi;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Masing-masing Perda dan Pergub thn 2024 apa saja?;cari_regulasi;cari_regulasi;1;2,6;2,6;6 2;;Ditemukan 2 sumber publik.;1
+Secara kelembagaan siapa atasan Balai Konservasi?;cari_profil;cari_profil;1;13;13;13;Dinas Kehutanan;Balai Konservasi — Induk: Dinas Kehutanan;1
+Menurut struktur organisasi Balai Pengujian berinduk pada dinas mana?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+OPD mana yang menaungi Balai Laboratorium secara administratif?;cari_profil;cari_profil;1;14;14;14;Dinas Kesehatan;Balai Laboratorium — Induk: Dinas Kesehatan;1
+UPTD Pusat Pelatihan secara struktural di bawah instansi mana?;cari_profil;cari_profil;1;15;15;15;Dinas Kehutanan;Pusat Pelatihan — Induk: Dinas Kehutanan;1
+Siapakah induk Balai Organisasi?;cari_profil;cari_profil;1;19;19;19;Biro Hukum;Balai Organisasi — Induk: Biro Hukum;1
+Dinas apa yang menjadi atasan Balai Konservasi?;cari_profil;cari_profil;1;13;13;13;Dinas Kehutanan;Balai Konservasi — Induk: Dinas Kehutanan;1
+Apa nama organisasi induk UPTD Balai Pengujian?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+Saya mau tahu atasan Balai Laboratorium secara organisasi;cari_profil;cari_profil;1;14;14;14;Dinas Kesehatan;Balai Laboratorium — Induk: Dinas Kesehatan;1
+Balai Organisasi berada di bawah naungan siapa?;cari_profil;cari_profil;1;19;19;19;Biro Hukum;Balai Organisasi — Induk: Biro Hukum;1
+Dinas Kehutanan membawahi unit pelaksana teknis daerah apa saja?;cari_profil;cari_profil;1;13,15;13,15;15 13;Dinas Kehutanan;"Pusat Pelatihan — Induk: Dinas Kehutanan
+Balai Konservasi — Induk: Dinas Kehutanan";1
+UPTD apa saja di lingkungan Dinas Kesehatan?;cari_profil;cari_profil;1;11,14;11,14;14 11;Dinas Kesehatan;"Balai Laboratorium — Induk: Dinas Kesehatan
+Balai Pengujian — Induk: Dinas Kesehatan";1
+Biro Hukum menaungi UPTD apa saja?;cari_profil;cari_profil;1;19;19;19;Biro Hukum;Balai Organisasi — Induk: Biro Hukum;1
+Secara organisasi siapa induk Balai Perdagangan?;cari_profil;cari_profil;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Alamat lengkap kantor Dishut di mana ya?;cari_profil;cari_profil;1;9;9;9;Padang;Dinas Kehutanan — Padang;1
+Halo admin, saya baru mau coba chatbot;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Permisi Kak, boleh minta bantuan?;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Terima kasih untuk informasi tadi;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Selamat malam, saya boleh bertanya?;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Siapa nama atasan saya di Balai Konservasi?;luar_domain;cari_profil;0;luar_domain;luar_domain;;;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;1
+Tolong berikan identitas kepala Balai Pengujian;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;1
+Siapa atasan langsung pegawai UPTD Pusat Pelatihan?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;1
+Tolong bandingkan isi pasal kedua Perda tata kerja;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Minta akses ke draf rahasia kedua jenis peraturan;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Apa konsekuensi hukum melanggar Pergub nomor 2?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1

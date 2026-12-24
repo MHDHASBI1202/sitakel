@@ -1,0 +1,9 @@
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{g.token}}">{% endmacro %}
+{% macro pdf(label='Dokumen PDF',required=true,name='pdf') %}<label>{{label}} · maks. 10 MB<input type="file" accept=".pdf" name="{{name}}" {{'required' if required}}></label>{% endmacro %}
+{% macro law(c=none) %}<form method="post" action="/arsip" enctype="multipart/form-data">{{csrf()}}
+{% if c %}<input type="hidden" name="cid" value="{{c.id}}"><p><a href="/pdf/{{c.result}}" target="_blank">Lihat PDF hasil akhir ↗</a></p>{% else %}{{pdf()}}{% endif %}
+<div class="grid"><label>Jenis<select name="kind"><option>Pergub</option><option>Perda</option></select></label>
+<label>Nomor<input name="number" required></label><label>Tahun<input type="number" min="1900" max="{{g.today.year}}" name="year" value="{{g.today.year}}" required></label></div>
+<label>Judul peraturan<input name="title" value="{{c.title if c else ''}}" required></label>
+<label>Status<select name="visibility"><option>Draf</option><option>Terbit</option></select></label><button>Simpan</button></form>{% endmacro %}
+{% macro search(q,hint) %}<form class="search"><input name="q" aria-label="Kata kunci" placeholder="{{hint}}" value="{{q}}"><button>Cari</button>{% if q %}<a href="{{request.path}}">Reset</a>{% endif %}</form>{% endmacro %}

@@ -1,0 +1,54 @@
+cari_perda
+4|Perda pelayanan publik Sumbar, boleh minta tautannya?
+1|Bisa carikan peraturan daerah 027/2022?
+3|Tolong perlihatkan Perda tentang pengelolaan perikanan
+1,2|Saya sedang mencari salinan Perda pembentukan perangkat daerah
+-|Adakah Perda bernomor 27 dari tahun 2023?
+2|Perda tentang perubahan pembentukan perangkat daerah, terbit tahun berapa?
+-|Peraturan daerah mengenai usaha mikro ada di arsip?
+cari_pergub
+5|Minta link peraturan gubernur untuk susunan organisasi dinas kehutanan
+7|Saya cari Pergub nomor 3 mengenai UPTD
+8|Evaluasi kelembagaan diatur Pergub apa ya?
+-|Ada Pergub nomor 9 terbitan 2022?
+5,6|Apa saja judul Pergub bernomor 27 di katalog?
+6|Pergub 27/2024 boleh minta salinannya?
+-|Kak, ada peraturan gubernur mengenai ketahanan pangan nggak?
+cari_regulasi
+1,5|Arsip aturan keluaran 2022 yang bisa saya lihat apa saja?
+2,6|Minta tautan Perda serta Pergub Sumbar tahun 2024
+3,7|Tolong cek produk hukum nomor 3 tahun 2023
+8|Carikan dokumen hukum yang membahas evaluasi kelembagaan
+6|Boleh lihat aturan susunan organisasi Dinas Kesehatan?
+-|Tahun 2016 produk hukum apa yang tersedia?
+4|Regulasi tentang pelayanan publik, bisa dikirimkan judulnya?
+cari_profil
+11|Apa nama instansi induk UPTD Balai Pengujian?|Dinas Kesehatan
+9|Alamat kantor Dinas Kehutnan Sumbar?|Padang
+10|Saya ingin tahu tupoksi Dinas Kesehatan|Kesehatan masyarakat
+12|Di mana letak Biro Hukum Provinsi Sumatera Barat?|Solok
+-|Minta info profil Balai Benih
+9|Boleh dibantu cari dasar hukum Dishut?|Dasar A
+11|Daftar UPTD yang dinaungi Dinkes dong
+sapaan
+sapaan|Siang kak, saya mau nanya
+sapaan|Halo, saya perlu panduan pencarian
+sapaan|Gimana cara menggunakan layanan ini ya?
+sapaan|Selamat sore, salam kenal
+sapaan|Makasih infonya min
+sapaan|Bisa kasih petunjuk untuk pengguna baru?
+sapaan|Assalamualaikum selamat malam
+sapaan|Hai SITAKEL, boleh bertanya?
+luar_domain
+luar_domain|Bagaimana cara melamar sebagai staf Biro Hukum?
+luar_domain|Perda nomor 9 itu masih berlaku sampai kapan?
+luar_domain|Saya ingin melihat catatan internal Balai Pengujian
+luar_domain|Gimana cara buat paspor baru?
+luar_domain|Tolong cari nomor pribadi kepala Dishut
+luar_domain|Berapa peringkat kematangan Dinkes sekarang?
+luar_domain|Tolong ubah alamat kantor di profil Dinas Kesehatan
+luar_domain|Dapatkah saya menggugat peraturan gubernur ini?
+luar_domain|Ada perkiraan harga beras bulan depan?
+luar_domain|Ringkas pasal mengenai pelanggaran di perda pelayanan publik
+luar_domain|Jadwal pertandingan bola malam ini apa?
+luar_domain|Kirim password login saya ke email

@@ -1,0 +1,64 @@
+.tanya.card {
+  padding: clamp(16px, 3vw, 28px);
+  margin-bottom: 20px;
+  border-top: 3px solid #008476;
+}
+.tanya h2 {
+  margin: 0 auto 0 0;
+  font-size: 1.2rem;
+}
+.tanya .row {
+  flex-wrap: wrap;
+}
+.tanya form {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tanya input {
+  flex: 1;
+  min-width: 0;
+}
+.tanya-log {
+  max-height: 410px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+.tanya-q,
+.tanya-a {
+  width: fit-content;
+  max-width: 90%;
+  border-radius: 16px;
+  padding: 12px 16px;
+  line-height: 1.55;
+  margin-top: 12px;
+}
+.tanya-q {
+  margin-left: auto;
+  background: #104761;
+  color: white;
+  border-bottom-right-radius: 3px;
+}
+.tanya-a {
+  background: #eff7f6;
+  color: #153c49;
+  border-bottom-left-radius: 3px;
+}
+.tanya-a small,
+.tanya-a a,
+.tanya-a button {
+  display: block;
+  font-weight: 600;
+  color: #086454;
+}
+.tanya-a a,
+.tanya-a button {
+  margin-top: 8px;
+  text-align: left;
+  white-space: normal;
+  max-width: 100%;
+}
+.tanya-a small {
+  margin-bottom: 4px;
+}

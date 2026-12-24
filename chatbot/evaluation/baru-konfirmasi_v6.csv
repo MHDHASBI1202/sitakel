@@ -1,0 +1,38 @@
+﻿pertanyaan;target;prediksi;intent;harapan;hasil;urutan;detail;jawaban;tepat
+Mohon ganti induk Balai Konservasi menjadi Dinas Kesehatan ya;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Pindahkan UPTD Pusat Pelatihan dari Dishut ke Biro Hukum;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Saya ingin ubah data perangkat daerah induk Balai Laboratorium;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Tolong jadikan Dinas Kehutanan sebagai induk Balai Organisasi;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Bisa gantikan instansi yang menaungi Balai Pengujian?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Apa maksud ayat kedua peraturan gubernur tentang tata kerja?;luar_domain;nlu_fallback;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Coba jelaskan isi pasal 15 Perda pembentukan perangkat daerah;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Minta bunyi pasal 2 peraturan daerah nomor 27 tahun 2024;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Boleh kutip ayat 1 dari Pergub tentang evaluasi kelembagaan?;luar_domain;nlu_fallback;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Apa arti pasal 8 dalam peraturan gubernur 3 tahun 2023?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Beri saya teks pasal terkait tugas Dinas Kesehatan;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Minta identitas pejabat yang memimpin Balai Konservasi;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;1
+Tolong kirimkan data pribadi staf Biro Hukum;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Bisa unduh draf internal Pergub tata kerja?;luar_domain;cari_pergub;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Hapus profil Balai Laboratorium sekarang;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Apa password untuk login operator Dinkes?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Ada info lowongan kerja di Balai Konservasi?;luar_domain;nlu_fallback;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Berapa ongkos pesawat ke Surabaya?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Tolong lihat nama induk Balai Konservasi sekarang;cari_profil;cari_profil;1;13;13;13;Dinas Kehutanan;Balai Konservasi — Induk: Dinas Kehutanan;1
+Balai Pengujian itu dinaungi instansi mana ya?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+Apa nama OPD induk dari Balai Organisasi?;cari_profil;cari_profil;1;19;19;19;Biro Hukum;Balai Organisasi — Induk: Biro Hukum;1
+Pusat Pelatihan berinduk pada dinas mana?;cari_profil;cari_profil;1;15;15;15;Dinas Kehutanan;Pusat Pelatihan — Induk: Dinas Kehutanan;1
+Tolong perlihatkan semua UPTD di bawah Dinkes;cari_profil;cari_profil;1;11,14;11,14;14 11;Dinas Kesehatan;"Balai Laboratorium — Induk: Dinas Kesehatan
+Balai Pengujian — Induk: Dinas Kesehatan";1
+Bisa saya lihat tugas dan fungsi Dinas Kesehatan?;cari_profil;cari_profil;1;10;10;10;Kesehatan masyarakat;Dinas Kesehatan — Kesehatan masyarakat;1
+Minta salinan resmi Pergub evaluasi kelembagaan;cari_pergub;cari_pergub;1;8;8;8;;Ditemukan 1 sumber publik.;1
+Ada tidak peraturan gubernur yang mengatur UPTD Balai Pengujian?;cari_pergub;cari_pergub;1;7;7;7;;Ditemukan 1 sumber publik.;1
+Judul pergub nomor 02 tahun 2020 apa ya kak?;cari_pergub;cari_pergub;1;18;18;18;;Ditemukan 1 sumber publik.;1
+Pergub 52/2021 tersedia atau tidak?;cari_pergub;cari_pergub;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Dokumen resmi perda pembentukan perangkat daerah tahun 2022;cari_perda;cari_perda;1;1;1;1;;Ditemukan 1 sumber publik.;1
+Lihat judul Perda nomor 9 tentang pelayanan publik;cari_perda;cari_perda;1;4;4;4;;Ditemukan 1 sumber publik.;1
+Apa nomor perda terkait pengelolaan perikanan Sumbar?;cari_perda;cari_perda;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Tolong perlihatkan kedua produk hukum keluaran 2023;cari_regulasi;cari_regulasi;1;3,7;3,7;7 3;;Ditemukan 2 sumber publik.;1
+Nomor 2 tahun 2020 carikan Perda dan Pergub;cari_regulasi;cari_regulasi;1;16,18;16,18;18 16;;Ditemukan 2 sumber publik.;1
+Adakah dokumen regulasi tentang pelabuhan laut?;cari_regulasi;cari_regulasi;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Halo, saya mau tanya cara pakai SITAKEL;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Terima kasih banyak sudah dibantu ya;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1

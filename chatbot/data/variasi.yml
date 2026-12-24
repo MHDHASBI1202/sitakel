@@ -1,0 +1,194 @@
+version: "3.1"
+nlu:
+- intent: cari_perda
+  examples: |
+    - tolong bagikan tautan perda
+    - apa ada berkas peraturan daerah yang mengatur tata kerja
+    - bolehkah saya membaca perda provinsi
+    - unduh file perda 6/2024
+    - mau download salinan peraturan daerah
+    - carikan perda yang diterbitkan pada tahun 2019
+    - nomor 7 tahun 2018 jenisnya perda
+    - perda mengenai penataan kelembagaan ada gak
+    - daftar perda sumbar dong
+    - pencarian peraturan daerah per tahun
+    - mana link pdf perda pembentukan perangkat daerah
+    - lihat perda no. 23 th 2022
+    - file peraturan daerah ttg dinas pendidikan
+    - butuh perda yang mengatur kedudukan badan daerah
+    - mohon ditampilkan arsip perda selengkapnya
+    - min ada perda organisasi perangkat daerah ga
+    - tolong cek ketersediaan perda provinsi sumbar
+    - ingin baca perda tahun 2020 dan judulnya
+    - cariin peraturan daerah pembentukan badan
+    - perda prov sumbar no 33
+    - saya butuh softcopy peraturan daerah nomor 8
+    - perda tentang susunan perangkat daerah bisa diunduh di mana
+    - pdf perda nomor 20 tentang dinas sosial ada
+    - judul perda no 15 apa
+    - lihat peraturan daerah yang membahas uptd
+    - minta perda terbit tahun lalu
+    - perda sumatera barat punya yang tahun 2015
+    - perda pemprov sumbar yang tersedia
+- intent: cari_pergub
+  examples: |
+    - ada link unduhan pergub
+    - ingin membaca peraturan gubernur yang mengatur [struktur organisasi](topik)
+    - salinan pergub nomor 14 tahun 2019
+    - boleh ambil dokumen pergub ini
+    - cari pergub 30/2022
+    - mohon akses pdf peraturan gubernur
+    - pergub prov sumbar tentang tugas dan fungsi
+    - butuh informasi judul pergub nomor 45
+    - peraturan gubernur yang diterbitkan tahun 2020
+    - unduhin pergub tentang pembentukan UPTD
+    - file pergub soal biro organisasi tersedia tidak
+    - saya ingin tahu apa saja pergub sumbar
+    - boleh download pergub di mana
+    - kak mau minta pergub tata kerja
+    - tunjukkan arsip peraturan gubernur mengenai kedudukan dinas
+    - pergub no. 6 th. 2024
+    - minta daftar judul pergub provinsi
+    - peraturan gubernur nomor 29 ada pdf nya
+    - tolong dicari pergub mengenai dinas kesehatan
+    - bisa bagikan pergub bidang pendidikan
+    - pergub ttg organisasi dan tata kerja
+    - carikan peraturan gubernur tentang balai
+    - berkas pergub yang dapat diakses publik
+    - mohon dibantu mencari pergub sumatera barat
+    - daftar peraturan gubernur yang bisa diunduh
+    - gimana cara lihat pergub
+    - pergub 2024 pdf dong
+    - saya perlu softcopy pergub terkait badan daerah
+- intent: cari_regulasi
+  examples: |
+    - dokumen kelembagaan tahun 2022
+    - unduh produk hukum provinsi
+    - cari peraturan sumbar
+    - tampilkan regulasi tahun 2024
+    - cari dokumen hukum berdasarkan tahun 2019
+    - aturannya ada yang membahas organisasi perangkat daerah
+    - apa saja aturan kelembagaan yang tersedia
+    - lihat semua perda dan pergub tahun 2020
+    - perda atau pergub tentang struktur organisasi
+    - saya lupa jenisnya nomor 12 tahun 2024 cari regulasinya
+    - aturan terkait UPTD dinas kesehatan
+    - tolong tampilkan produk hukum yang sudah terbit
+    - produk hukum tentang pembentukan badan
+    - mau download regulasi sumatera barat
+    - berkas aturan tugas dan fungsi dinas
+    - dokumen peraturan Provinsi Sumatera Barat
+    - daftar pergub dan perda sumbar
+    - cari aturan soal perangkat daerah
+    - minta dokumen hukum tentang biro organisasi
+    - regulasi apa yang mengatur tata kerja
+    - kumpulan peraturan berdasarkan tahun
+    - minta arsip peraturan
+    - dokumen regulasi kelembagaan
+    - daftar peraturan daerah dan peraturan gubernur
+    - perda serta pergub tentang dinas sosial
+    - apa saja aturan tahun 2026
+    - lihat arsip produk hukum kelembagaan
+    - cari aturan provinsi
+    - peraturan nomor 25 tahun 2025
+    - ada ketentuan tentang dinas pendidikan
+    - peraturan kelembagaan yang bisa diunduh
+    - tolong saya ingin lihat file regulasi
+    - saya perlu produk hukum terkait organisasi
+    - arsip pergub atau perda
+    - regulasi mengenai pembentukan UPTD
+    - dokumen hukum yang dapat dilihat masyarakat
+    - katalog produk hukum
+    - tolong cari aturan yang membahas badan kepegawaian
+    - daftar regulasi dong
+    - download dokumen hukum tahun 2020
+- intent: cari_profil
+  examples: |
+    - tupoksi biro organisasi apa
+    - mohon informasi alamat dinas perindustrian
+    - balai latihan kerja di bawah siapa
+    - nama OPD yang menaungi UPTD ini
+    - daftar UPTD di bawah dinas pendidikan
+    - dinas mana yang membawahi balai
+    - di mana lokasi kantor badan keuangan
+    - mau lihat direktori perangkat daerah
+    - profil dinas kelautan dan perikanan
+    - apa saja fungsi dinas komunikasi
+    - tolong tampilkan induk balai pengujian
+    - kesbangpol alamatnya di mana
+    - tugas pokok dan fungsi OPD
+    - alamat lengkap biro organisasi sumbar dong
+    - minta data profil uptd
+    - dasar pembentukan badan kepegawaian daerah
+    - siapa instansi induknya
+    - daftar nama opd pemprov
+    - kantor disdik di mana
+    - tunjukkan unit pelaksana teknis daerah
+    - fungsi dari dinas pariwisata
+    - apakah ada profil dinas sosial
+    - dimana letak kantor uptd
+    - saya perlu informasi tugas kesbangpol
+- intent: sapaan
+  examples: |
+    - hi
+    - assalamualaikum
+    - selamat siang
+    - selamat sore
+    - malam kak
+    - pagi admin
+    - permisi boleh bertanya
+    - halo sitakel
+    - apa kabar
+    - minta panduan
+    - cara pakai bot
+    - bisa dibantu
+    - terima kasih banyak
+    - makasih ya
+    - oke terimakasih
+    - fitur apa saja di sini
+    - saya butuh bantuan
+    - bagaimana cara mencari informasi
+    - apa yang dapat ditanyakan
+    - permisi min
+    - halo bot
+    - halo boleh tanya
+    - hallo
+    - ada yang bisa bantu
+    - tolong jelaskan cara pakainya
+    - panduan pencarian
+    - salam kenal
+    - apa saja layanan yang ada
+    - bot ini bisa apa
+    - bantu saya dong
+    - makasih kak
+    - saya mau bertanya
+    - petunjuk penggunaan
+- intent: luar_domain
+  examples: |
+    - cek proses usulan opd
+    - mohon akses dokumen yang belum dipublikasikan
+    - minta nomor telepon pribadi pegawai
+    - tolong buatkan surat permohonan
+    - beri saya interpretasi peraturan gubernur
+    - apakah perda ini melanggar undang undang
+    - analisis keabsahan pergub
+    - apa konsekuensi hukum bagi pelanggar
+    - apakah saya bisa menuntut dinas
+    - sanksi pelanggaran perda apa
+    - bagaimana menafsirkan pergub
+    - jelaskan isi pasal 4
+    - mana yang lebih tinggi perda atau pergub
+    - tampilkan hasil evaluasi mandiri
+    - minta nilai akhir dan ranking OPD
+    - unduh bukti dukung internal
+    - berapa skor dinas pendidikan
+    - saya mau login
+    - cek status draf penataan
+    - kata sandi akun saya lupa
+    - kapan jadwal kereta
+    - resep masakan padang
+    - ramalan cuaca hari besok
+    - siapa pemenang sepak bola
+    - harga tiket pesawat
+    - biaya kuliah
+    - cara daftar cpns

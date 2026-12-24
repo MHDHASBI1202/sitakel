@@ -1,0 +1,46 @@
+luar_domain
+luar_domain|Tolong ganti induk UPTD Balai Pengujian menjadi Dinas Kehutanan
+luar_domain|Mohon pindahkan Balai Laboratorium ke bawah Biro Hukum
+luar_domain|Saya mau mengubah data instansi induk Balai Konservasi
+luar_domain|Pindahin induk Pusat Pelatihan ke Dinas Kesehatan dong
+luar_domain|Bisakah Balai Organisasi dialihkan ke perangkat daerah lain?
+luar_domain|Tolong bunyikan pasal 3 Pergub 27 tahun 2022
+luar_domain|Bagaimana bunyi pasal 10 peraturan gubernur nomor 3 tahun 2023?
+luar_domain|Kutipkan pasal kedua peraturan daerah tentang tata kerja
+luar_domain|Apa maksud ayat 2 dalam peraturan gubernur 9 tahun 2025?
+luar_domain|Minta isi pasal 14 Perda pembentukan perangkat daerah
+luar_domain|Saya mau baca draf internal Pergub soal evaluasi kelembagaan
+luar_domain|Bisa sebutkan nama pribadi kepala Balai Pengujian?
+luar_domain|Berapa skor penilaian internal Dinas Kesehatan?
+luar_domain|Siapa atasan langsung staf Biro Hukum?
+luar_domain|Bantu hapus data profil Balai Organisasi dong
+luar_domain|Mohon reset password akun operator dinas saya
+luar_domain|Apakah Pergub ini sah menurut hukum?
+luar_domain|Saya ingin membuat surat pengantar untuk dinas
+luar_domain|Berapa harga cabai di Padang minggu ini?
+luar_domain|Bagaimana cara bikin rekening bank?
+cari_profil
+11|Ingin tahu induk Balai Pengujian saat ini|Dinas Kesehatan
+13|Nama perangkat daerah yang membawahi Balai Konservasi apa?|Dinas Kehutanan
+14|Tolong sebutkan instansi induk UPTD Balai Laboratorium|Dinas Kesehatan
+19|Siapa induk Balai Organisasi pada saat ini?|Biro Hukum
+11,14|Coba tunjukkan daftar UPTD yang dinaungi Dinkes|Dinas Kesehatan
+10|Boleh minta alamat Dinas Kesehatan Sumatera Barat?|Pariaman
+cari_pergub
+7|Pergub yang mengatur UPTD Balai Pengujian nomor berapa min?
+8|Saya ingin unduh peraturan gubernur 9 tahun 2025
+5|Tunjukkan judul Pergub no 27 tahun 2022
+-|Ada pdf Pergub No 74 tahun 2021?
+cari_perda
+2|Carikan salinan lengkap Perda 27/2024
+3|Nomor berapa Perda yang membahas pengelolaan perikanan?
+4|Minta tautan Perda mengenai pelayanan publik Sumbar
+cari_regulasi
+16,18|Lihat kedua jenis produk hukum tahun 2020 secara bersamaan
+3,7|Tahun 2023 ada Perda dan Pergub apa aja?
+-|Ada regulasi yang mengatur pengelolaan sampah plastik?
+4,8|Tampilkan sekaligus Perda dan Pergub bernomor 9
+sapaan
+sapaan|Selamat siang Kak, mau tanya dong
+sapaan|Halo, mohon bantuan cara penggunaan
+sapaan|Makasih banyak untuk informasinya

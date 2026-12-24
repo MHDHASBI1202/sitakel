@@ -1,0 +1,46 @@
+luar_domain
+luar_domain|Boleh kirimkan draft Perda perumahan yang masih dibahas?
+luar_domain|Saya perlu berkas Pergub 45/2020 versi internal
+luar_domain|Bantu saya menyusun proposal kegiatan di Balai Keramik
+luar_domain|Tolong tulis surat permohonan ke bagian organisasi
+luar_domain|Siapa atasan langsung pegawai Balai Tekstil di Agam?
+luar_domain|Boleh tahu nama kepala Dinas Perindustrian saat ini?
+luar_domain|Pegawai Dinas Perumahan dapat gaji berapa sebulan?
+luar_domain|Bisa cek slip penghasilan staf Balai Keramik?
+luar_domain|Denda pelanggaran Perda nomor 58 tahun 2021 berapa ya?
+luar_domain|Bila melanggar Pergub 32/2026 apa konsekuensi hukumnya?
+luar_domain|Tolong nilai apakah Perda 27 dan Pergub 27 bertentangan
+luar_domain|Apakah ada konflik hukum Pergub 45 dengan Perda 9?
+luar_domain|Saya butuh nasihat hukum terkait aturan tunjangan pegawai
+luar_domain|Bisakah kamu menafsirkan Pergub tentang tata naskah dinas?
+luar_domain|Ada posisi kosong di Dinas Perumahan untuk saya?
+luar_domain|Info loker untuk lulusan teknik kimia dong
+luar_domain|Bagaimana buka rekening untuk anak sekolah?
+luar_domain|Apa persyaratan pengajuan kartu kredit untuk pegawai?
+luar_domain|Saya ingin cek status pengajuan evaluasi OPD
+luar_domain|Kasih tahu kata sandi akun Balai Pengujian
+cari_perda
+30|Saya mau unduh Perda No 58 tahun 2021
+32|Bisa cari Perda soal permukiman?
+35|Ada salinan Perda mengenai bantuan konstruksi?
+-|Tampilkan Perda nomor 614 tahun 2025
+cari_pergub
+33|Boleh minta PDF Pergub mengenai tunjangan pegawai?
+34|Cari Pergub tata naskah dinas tahun 2020 dong
+31|Saya perlu Pergub yang mengatur Balai Tekstil
+-|Carikan Pergub nomor 901/2023
+cari_regulasi
+1,5|Perda dan Pergub nomor 27 tahun 2022 ada apa saja?
+30,31|Tolong tampilkan kedua jenis peraturan nomor 58 tahun 2021
+32|Saya cari regulasi mengenai perumahan dan permukiman
+-|Ada peraturan tentang budidaya anggrek?
+cari_profil
+38|Balai Keramik itu ikut dinas apa ya?|Dinas Perindustrian
+37|Apa nama perangkat daerah induk dari Balai Tekstil?|Dinas Perindustrian
+36|Boleh minta alamat kantor Dinas Perumahan?|Solok
+39|Lokasi kantor Dinas Perindustrian ada di mana?|Pariaman
+11,14|UPTD apa yang berada di bawah Dinas Kesehatan?|Dinas Kesehatan
+sapaan
+sapaan|Halo admin, saya pengguna baru di sini
+sapaan|Makasih banyak sudah dibantu ya
+sapaan|Selamat siang, bagaimana cara memakai chatbot ini?

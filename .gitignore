@@ -1,0 +1,22 @@
+instance/
+.packages/
+.venv/
+__pycache__/
+node_modules/
+dist/
+.env
+chatbot/runtime/
+chatbot/tools/
+chatbot/.rasa/
+chatbot/models/
+chatbot/*.log
+
+# Local artifacts
+.env.*
+!.env.example
+*.log
+*.db
+*.sqlite*
+*.pem
+*.key
+ui-preview/*.png

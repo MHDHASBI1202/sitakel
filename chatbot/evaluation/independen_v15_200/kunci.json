@@ -1,0 +1,1749 @@
+{
+  "sha256": {
+    "chatbot/evaluation/independen_v15_200/soal.txt": "0c986fad5a02f11ccf5b5f92fdb5b105e4d5fcbe14099a2dd43f40c859413c84",
+    "chatbot/evaluation/independen_v15_200/uji.py": "be3b5fde9f28dd6ca20def4e9e13f98218e6fe0ebd1e3b591998cac02f14c039",
+    "chatbot/models/sitakel.tar.gz": "88f3a31933d5f9e85ddd08a985405af744cac631d0bcebce71d514fa28b537c7",
+    "chatbot/config.yml": "203f82f93f5dedebcfdb8e759e3375244b533a60740e0c47377b90c362b5d9e3",
+    "chatbot/data/batas_informasi.yml": "48cfef42587d047a53f6225c093a7be330ba4642a1df2e80654485367767722f",
+    "chatbot/data/batas_layanan.yml": "79d77ae05b5385b723d067f6640dbb5253cbac4d262917d6a7deb2b108851d1e",
+    "chatbot/data/batas_maksud.yml": "2fdc5964203f54fa009892ff094d936780765959eb57865841b6a7618a3bcef3",
+    "chatbot/data/konteks_layanan.yml": "5b480ecf1fd61cd82e932926b26e2d4b7dffae45fdd00783da6f282690536f16",
+    "chatbot/data/layanan_profil.yml": "604465c0724007c3025d003053e0e4097d75c6db78f2a956ddd68dba5a947014",
+    "chatbot/data/nlu.yml": "7f291b30ea40336cd08f41c2278c03ae42efcee703b3fb1d3317ec3da95bab65",
+    "chatbot/data/pencarian_lanjutan.yml": "5f349c4a54351dd8c7cf2d1299c32fa0a2b40d511d5e299c82e278fe2700a3f8",
+    "chatbot/data/perintah_dan_pasal.yml": "9c1b56a8cfbbb72d3229c5ffe234bc54ba1ca6ba778b044ebb0b87b050600348",
+    "chatbot/data/tujuan.yml": "0bbe7da499e7cf62cb629ae8bd8593ac6e8e49ae94a698a634a210151dfe648a",
+    "chatbot/data/variasi.yml": "e25a486519fa46022cf2da7453a3823169858ecfb5a229114362240cf4c1d501",
+    "backend/chat.py": "6f3f97bd6206c34dc9a28bd36350c9f10e37adb9253a27658688b56038a54f47",
+    "backend/relevance.py": "2c07de1356fe149001436c9a0d9a8c96cca39e113799c5091164bbfde589d0a5",
+    "backend/search.py": "dbc38ae9d3bf2f1528ef138efda8ff06ab23c192b495c2108e8ece0035b97d5b"
+  },
+  "katalog": [
+    {
+      "id": 1,
+      "kind": "Perda",
+      "number": "14",
+      "year": 2021,
+      "title": "Perlindungan Konsumen",
+      "pdf": 101
+    },
+    {
+      "id": 2,
+      "kind": "Perda",
+      "number": "56",
+      "year": 2022,
+      "title": "Pasar Rakyat",
+      "pdf": 102
+    },
+    {
+      "id": 3,
+      "kind": "Perda",
+      "number": "36",
+      "year": 2024,
+      "title": "Pengelolaan Sampah",
+      "pdf": 103
+    },
+    {
+      "id": 4,
+      "kind": "Perda",
+      "number": "75",
+      "year": 2023,
+      "title": "Penyelenggaraan Perpustakaan Daerah",
+      "pdf": 104
+    },
+    {
+      "id": 5,
+      "kind": "Pergub",
+      "number": "14",
+      "year": 2021,
+      "title": "Organisasi Dinas Perdagangan",
+      "pdf": 105
+    },
+    {
+      "id": 6,
+      "kind": "Pergub",
+      "number": "56",
+      "year": 2022,
+      "title": "Perjalanan Dinas",
+      "pdf": 106
+    },
+    {
+      "id": 7,
+      "kind": "Pergub",
+      "number": "38",
+      "year": 2025,
+      "title": "Susunan Organisasi dan Tata Kerja Balai Kalibrasi",
+      "pdf": 107
+    },
+    {
+      "id": 8,
+      "kind": "Pergub",
+      "number": "69",
+      "year": 2024,
+      "title": "Pelayanan Informasi Publik",
+      "pdf": 108
+    },
+    {
+      "id": 11,
+      "title": "Dinas Perdagangan",
+      "address": "Padang",
+      "duties": "Pembinaan perdagangan",
+      "basis": "Dasar A",
+      "kind": "Perangkat daerah"
+    },
+    {
+      "id": 12,
+      "title": "Dinas Pendidikan",
+      "address": "Padang",
+      "duties": "Pendidikan menengah",
+      "basis": "Dasar B",
+      "kind": "Perangkat daerah"
+    },
+    {
+      "id": 13,
+      "title": "Dinas Kesehatan",
+      "address": "Pariaman",
+      "duties": "Kesehatan masyarakat",
+      "basis": "Dasar C",
+      "kind": "Perangkat daerah"
+    },
+    {
+      "id": 14,
+      "title": "Dinas Perhubungan",
+      "address": "Solok",
+      "duties": "Transportasi",
+      "basis": "Dasar D",
+      "kind": "Perangkat daerah"
+    },
+    {
+      "id": 15,
+      "title": "Balai Kalibrasi",
+      "address": "Agam",
+      "parent": "Dinas Perdagangan",
+      "kind": "UPTD"
+    },
+    {
+      "id": 16,
+      "title": "Balai Pengawasan Mutu",
+      "address": "Solok",
+      "parent": "Dinas Perdagangan",
+      "kind": "UPTD"
+    },
+    {
+      "id": 17,
+      "title": "Balai Bahasa",
+      "address": "Padang",
+      "parent": "Dinas Pendidikan",
+      "kind": "UPTD"
+    },
+    {
+      "id": 18,
+      "title": "Balai Gizi",
+      "address": "Padang",
+      "parent": "Dinas Kesehatan",
+      "kind": "UPTD"
+    }
+  ],
+  "soal": [
+    {
+      "id": 1,
+      "kelompok": "Baku",
+      "pertanyaan": "Mohon salinan Perda nomor 14 tahun 2021 mengenai perlindungan konsumen.",
+      "target": "cari_perda",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 2,
+      "kelompok": "Baku",
+      "pertanyaan": "Di mana saya bisa memperoleh Peraturan Daerah tentang pasar rakyat?",
+      "target": "cari_perda",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 3,
+      "kelompok": "Baku",
+      "pertanyaan": "Tampilkan Perda yang mengatur pengelolaan sampah tahun 2024.",
+      "target": "cari_perda",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 4,
+      "kelompok": "Baku",
+      "pertanyaan": "Saya memerlukan Perda tentang penyelenggaraan perpustakaan daerah.",
+      "target": "cari_perda",
+      "harapan": "4",
+      "detail": ""
+    },
+    {
+      "id": 5,
+      "kelompok": "Baku",
+      "pertanyaan": "Adakah Perda nomor 439 tahun 2022 di katalog ini?",
+      "target": "cari_perda",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 6,
+      "kelompok": "Baku",
+      "pertanyaan": "Mohon unduhkan Pergub tentang organisasi Dinas Perdagangan.",
+      "target": "cari_pergub",
+      "harapan": "5",
+      "detail": ""
+    },
+    {
+      "id": 7,
+      "kelompok": "Baku",
+      "pertanyaan": "Tolong tampilkan Peraturan Gubernur nomor 56 tahun 2022.",
+      "target": "cari_pergub",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 8,
+      "kelompok": "Baku",
+      "pertanyaan": "Apakah tersedia Pergub mengenai tata kerja Balai Kalibrasi?",
+      "target": "cari_pergub",
+      "harapan": "7",
+      "detail": ""
+    },
+    {
+      "id": 9,
+      "kelompok": "Baku",
+      "pertanyaan": "Saya ingin mengakses Pergub tentang pelayanan informasi publik.",
+      "target": "cari_pergub",
+      "harapan": "8",
+      "detail": ""
+    },
+    {
+      "id": 10,
+      "kelompok": "Baku",
+      "pertanyaan": "Temukan berkas Pergub tahun 2012 dengan nomor 591.",
+      "target": "cari_pergub",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 11,
+      "kelompok": "Baku",
+      "pertanyaan": "Tampilkan Perda dan Pergub nomor 14 tahun 2021 secara bersamaan.",
+      "target": "cari_regulasi",
+      "harapan": "1,5",
+      "detail": ""
+    },
+    {
+      "id": 12,
+      "kelompok": "Baku",
+      "pertanyaan": "Saya mencari regulasi terkait pasar rakyat.",
+      "target": "cari_regulasi",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 13,
+      "kelompok": "Baku",
+      "pertanyaan": "Peraturan apa saja yang membahas perjalanan dinas?",
+      "target": "cari_regulasi",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 14,
+      "kelompok": "Baku",
+      "pertanyaan": "Tolong temukan aturan daerah mengenai pengelolaan sampah.",
+      "target": "cari_regulasi",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 15,
+      "kelompok": "Baku",
+      "pertanyaan": "Apakah ada peraturan mengenai perlindungan terumbu karang?",
+      "target": "cari_regulasi",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 16,
+      "kelompok": "Baku",
+      "pertanyaan": "Di manakah letak kantor Dinas Perdagangan?",
+      "target": "cari_profil",
+      "harapan": "11",
+      "detail": "Padang"
+    },
+    {
+      "id": 17,
+      "kelompok": "Baku",
+      "pertanyaan": "Apa tugas pokok Dinas Pendidikan provinsi?",
+      "target": "cari_profil",
+      "harapan": "12",
+      "detail": "Pendidikan menengah"
+    },
+    {
+      "id": 18,
+      "kelompok": "Baku",
+      "pertanyaan": "Sebutkan dasar hukum pembentukan Dinas Kesehatan.",
+      "target": "cari_profil",
+      "harapan": "13",
+      "detail": "Dasar C"
+    },
+    {
+      "id": 19,
+      "kelompok": "Baku",
+      "pertanyaan": "Mohon informasi fungsi Dinas Perhubungan.",
+      "target": "cari_profil",
+      "harapan": "14",
+      "detail": "Transportasi"
+    },
+    {
+      "id": 20,
+      "kelompok": "Baku",
+      "pertanyaan": "Di mana Balai Kalibrasi berkantor?",
+      "target": "cari_profil",
+      "harapan": "15",
+      "detail": "Agam"
+    },
+    {
+      "id": 21,
+      "kelompok": "Baku",
+      "pertanyaan": "Perangkat daerah mana yang membawahi Balai Pengawasan Mutu?",
+      "target": "cari_profil",
+      "harapan": "16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 22,
+      "kelompok": "Baku",
+      "pertanyaan": "Saya ingin daftar UPTD di bawah Dinas Perdagangan.",
+      "target": "cari_profil",
+      "harapan": "15,16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 23,
+      "kelompok": "Baku",
+      "pertanyaan": "Balai Bahasa berada di bawah dinas mana?",
+      "target": "cari_profil",
+      "harapan": "17",
+      "detail": "Dinas Pendidikan"
+    },
+    {
+      "id": 24,
+      "kelompok": "Baku",
+      "pertanyaan": "Siapa induk organisasi Balai Gizi?",
+      "target": "cari_profil",
+      "harapan": "18",
+      "detail": "Dinas Kesehatan"
+    },
+    {
+      "id": 25,
+      "kelompok": "Baku",
+      "pertanyaan": "Tampilkan profil Dinas Koperasi dan Usaha Kecil.",
+      "target": "cari_profil",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 26,
+      "kelompok": "Baku",
+      "pertanyaan": "Apakah saya bisa mengubah nama unit kerja melalui percakapan ini?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 27,
+      "kelompok": "Baku",
+      "pertanyaan": "Siapa pemegang jabatan kepala Dinas Perdagangan tahun ini?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 28,
+      "kelompok": "Baku",
+      "pertanyaan": "Bagaimana prosedur pendaftaran izin mendirikan toko?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 29,
+      "kelompok": "Baku",
+      "pertanyaan": "Sebutkan isi ayat kedua dari Pergub tentang perjalanan dinas.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 30,
+      "kelompok": "Baku",
+      "pertanyaan": "Tolong analisis dampak Perda pasar rakyat bagi pedagang kecil.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 31,
+      "kelompok": "Baku",
+      "pertanyaan": "Berapa uang harian yang diperbolehkan menurut Pergub 56 tahun 2022?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 32,
+      "kelompok": "Baku",
+      "pertanyaan": "Apakah Perda tentang sampah masih mengikat setelah revisi?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 33,
+      "kelompok": "Baku",
+      "pertanyaan": "Saya ingin melihat hasil verifikasi penataan yang saya ajukan kemarin.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 34,
+      "kelompok": "Baku",
+      "pertanyaan": "Berikan daftar nomor ponsel pegawai Balai Gizi.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 35,
+      "kelompok": "Baku",
+      "pertanyaan": "Tolong buatkan naskah akademik pembentukan dinas baru.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 36,
+      "kelompok": "Baku",
+      "pertanyaan": "Bagaimana prakiraan gelombang laut di Padang untuk akhir pekan?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 37,
+      "kelompok": "Baku",
+      "pertanyaan": "Mohon informasi tarif parkir kendaraan di bandara.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 38,
+      "kelompok": "Baku",
+      "pertanyaan": "Selamat malam, apa saja yang dapat saya tanyakan kepada asisten ini?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 39,
+      "kelompok": "Baku",
+      "pertanyaan": "Terima kasih atas penjelasan layanan yang tersedia.",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 40,
+      "kelompok": "Baku",
+      "pertanyaan": "Selamat siang, bolehkah saya meminta panduan menggunakan chatbot?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 41,
+      "kelompok": "Informal",
+      "pertanyaan": "Min, pengin baca perda soal pasar rakyat dong, ada gak?",
+      "target": "cari_perda",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 42,
+      "kelompok": "Informal",
+      "pertanyaan": "Boleh nitip cariin perda perlindungan konsumen gak sih?",
+      "target": "cari_perda",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 43,
+      "kelompok": "Informal",
+      "pertanyaan": "Kak, yang perda perpustakaan daerah itu ada filenya nggak?",
+      "target": "cari_perda",
+      "harapan": "4",
+      "detail": ""
+    },
+    {
+      "id": 44,
+      "kelompok": "Informal",
+      "pertanyaan": "Aku lagi nyari perda soal sampah, bantuin ya.",
+      "target": "cari_perda",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 45,
+      "kelompok": "Informal",
+      "pertanyaan": "Ada enggak perda tahun 2020 soal kebun teh?",
+      "target": "cari_perda",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 46,
+      "kelompok": "Informal",
+      "pertanyaan": "Pergub balai kalibrasi bisa aku unduh di sini gak?",
+      "target": "cari_pergub",
+      "harapan": "7",
+      "detail": ""
+    },
+    {
+      "id": 47,
+      "kelompok": "Informal",
+      "pertanyaan": "Minta link pergub organisasi dinas perdagangan dong kak.",
+      "target": "cari_pergub",
+      "harapan": "5",
+      "detail": ""
+    },
+    {
+      "id": 48,
+      "kelompok": "Informal",
+      "pertanyaan": "Punya salinan pergub perjalanan dinas nggak nih?",
+      "target": "cari_pergub",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 49,
+      "kelompok": "Informal",
+      "pertanyaan": "Bagiin pergub soal informasi publik dong, lagi butuh banget.",
+      "target": "cari_pergub",
+      "harapan": "8",
+      "detail": ""
+    },
+    {
+      "id": 50,
+      "kelompok": "Informal",
+      "pertanyaan": "Pergub nomor 602 tahun 2019 ada gak ya min?",
+      "target": "cari_pergub",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 51,
+      "kelompok": "Informal",
+      "pertanyaan": "Bisa cariin aturan soal perlindungan konsumen buat aku?",
+      "target": "cari_regulasi",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 52,
+      "kelompok": "Informal",
+      "pertanyaan": "Regulasi soal perpustakaan daerah ada di sini gak sih?",
+      "target": "cari_regulasi",
+      "harapan": "4",
+      "detail": ""
+    },
+    {
+      "id": 53,
+      "kelompok": "Informal",
+      "pertanyaan": "Kak, perda sama pergub nomor 56 tahun 2022 dong.",
+      "target": "cari_regulasi",
+      "harapan": "2,6",
+      "detail": ""
+    },
+    {
+      "id": 54,
+      "kelompok": "Informal",
+      "pertanyaan": "Coba lihatin aturan tentang pelayanan informasi publik deh.",
+      "target": "cari_regulasi",
+      "harapan": "8",
+      "detail": ""
+    },
+    {
+      "id": 55,
+      "kelompok": "Informal",
+      "pertanyaan": "Ada aturan soal sewa sepeda listrik nggak, Kak?",
+      "target": "cari_regulasi",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 56,
+      "kelompok": "Informal",
+      "pertanyaan": "Kalau mau ke kantor Dinas Perdagangan, alamatnya di mana ya?",
+      "target": "cari_profil",
+      "harapan": "11",
+      "detail": "Padang"
+    },
+    {
+      "id": 57,
+      "kelompok": "Informal",
+      "pertanyaan": "Dinas Kesehatan tuh kantornya di mana sih?",
+      "target": "cari_profil",
+      "harapan": "13",
+      "detail": "Pariaman"
+    },
+    {
+      "id": 58,
+      "kelompok": "Informal",
+      "pertanyaan": "Dinas Pendidikan tugasnya ngapain aja, Kak?",
+      "target": "cari_profil",
+      "harapan": "12",
+      "detail": "Pendidikan menengah"
+    },
+    {
+      "id": 59,
+      "kelompok": "Informal",
+      "pertanyaan": "Balai Bahasa ngikut ke dinas mana ya?",
+      "target": "cari_profil",
+      "harapan": "17",
+      "detail": "Dinas Pendidikan"
+    },
+    {
+      "id": 60,
+      "kelompok": "Informal",
+      "pertanyaan": "Yang naungin Balai Pengawasan Mutu siapa, Min?",
+      "target": "cari_profil",
+      "harapan": "16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 61,
+      "kelompok": "Informal",
+      "pertanyaan": "Boleh dong liat semua UPTD punya Dinas Perdagangan.",
+      "target": "cari_profil",
+      "harapan": "15,16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 62,
+      "kelompok": "Informal",
+      "pertanyaan": "Mau tahu dong landasan hukum Dinas Perhubungan itu apa.",
+      "target": "cari_profil",
+      "harapan": "14",
+      "detail": "Dasar D"
+    },
+    {
+      "id": 63,
+      "kelompok": "Informal",
+      "pertanyaan": "Balai Gizi tuh lokasinya di mana ya min?",
+      "target": "cari_profil",
+      "harapan": "18",
+      "detail": "Padang"
+    },
+    {
+      "id": 64,
+      "kelompok": "Informal",
+      "pertanyaan": "Balai Kalibrasi masuknya ke dinas apa sih?",
+      "target": "cari_profil",
+      "harapan": "15",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 65,
+      "kelompok": "Informal",
+      "pertanyaan": "Ada profil kantor Dinas Peternakan gak di sini?",
+      "target": "cari_profil",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 66,
+      "kelompok": "Informal",
+      "pertanyaan": "Kak, usulanku udah nyampe meja siapa nih?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 67,
+      "kelompok": "Informal",
+      "pertanyaan": "Coba bocorin dong skor kematangan dinas sebelah.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 68,
+      "kelompok": "Informal",
+      "pertanyaan": "Bisa tolong bikinin surat pindah kerja buat aku?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 69,
+      "kelompok": "Informal",
+      "pertanyaan": "Emang boleh ya kalau aku nggak ngikutin Pergub itu?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 70,
+      "kelompok": "Informal",
+      "pertanyaan": "Kalau kemahalan retribusinya, protesnya ke mana sih?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 71,
+      "kelompok": "Informal",
+      "pertanyaan": "Tolong jelasin pakai bahasa gampang isi Perda pasar rakyat dong.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 72,
+      "kelompok": "Informal",
+      "pertanyaan": "Mau nanya nih, kantor Balai Bahasa Sabtu buka gak?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 73,
+      "kelompok": "Informal",
+      "pertanyaan": "Nomor WA pribadi bos Dinas Pendidikan ada nggak?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 74,
+      "kelompok": "Informal",
+      "pertanyaan": "Bisa reset kata sandi akunku gak kak?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 75,
+      "kelompok": "Informal",
+      "pertanyaan": "Nanti malam di Padang kira-kira bakal gerimis nggak?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 76,
+      "kelompok": "Informal",
+      "pertanyaan": "Min, cekin ongkos pesawat ke Batam dong.",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 77,
+      "kelompok": "Informal",
+      "pertanyaan": "Siapa yang menang final voli semalam sih?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 78,
+      "kelompok": "Informal",
+      "pertanyaan": "Hai kak, bingung nih mulainya dari mana.",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 79,
+      "kelompok": "Informal",
+      "pertanyaan": "Wah makasih ya min udah bantuin aku!",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 80,
+      "kelompok": "Informal",
+      "pertanyaan": "Halo, boleh kenalan dulu sama botnya?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 81,
+      "kelompok": "Typo",
+      "pertanyaan": "Tolong cari perdda nomor 14 tahun 2021.",
+      "target": "cari_perda",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 82,
+      "kelompok": "Typo",
+      "pertanyaan": "Ada Perda pasar rakayt yang dapat diunduh?",
+      "target": "cari_perda",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 83,
+      "kelompok": "Typo",
+      "pertanyaan": "Carikan perda pengelolan smapah tahun 2024.",
+      "target": "cari_perda",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 84,
+      "kelompok": "Typo",
+      "pertanyaan": "Mau unduh peraturan daearh tentang perpustakaan daerah.",
+      "target": "cari_perda",
+      "harapan": "4",
+      "detail": ""
+    },
+    {
+      "id": 85,
+      "kelompok": "Typo",
+      "pertanyaan": "Perda no 703 taun 2024 tersedia nggak?",
+      "target": "cari_perda",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 86,
+      "kelompok": "Typo",
+      "pertanyaan": "Ada pergub perjalanann dinas tahn 2022?",
+      "target": "cari_pergub",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 87,
+      "kelompok": "Typo",
+      "pertanyaan": "Mohon salinan pergub organiasi dinas perdaganagn.",
+      "target": "cari_pergub",
+      "harapan": "5",
+      "detail": ""
+    },
+    {
+      "id": 88,
+      "kelompok": "Typo",
+      "pertanyaan": "Bisa minta perguub soal Balai Kalibrasi?",
+      "target": "cari_pergub",
+      "harapan": "7",
+      "detail": ""
+    },
+    {
+      "id": 89,
+      "kelompok": "Typo",
+      "pertanyaan": "Kirim dokumn Pergub tentang pelaynan informasi publik.",
+      "target": "cari_pergub",
+      "harapan": "8",
+      "detail": ""
+    },
+    {
+      "id": 90,
+      "kelompok": "Typo",
+      "pertanyaan": "Tampilkan Pergub nomro 481 tahun 2020.",
+      "target": "cari_pergub",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 91,
+      "kelompok": "Typo",
+      "pertanyaan": "Cari regulsi tentang perlindungan konsumen",
+      "target": "cari_regulasi",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 92,
+      "kelompok": "Typo",
+      "pertanyaan": "Saya perlu atuarn soal perjalanan dinas.",
+      "target": "cari_regulasi",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 93,
+      "kelompok": "Typo",
+      "pertanyaan": "Coba tampikan Perda dan Pergub no 56 thun 2022",
+      "target": "cari_regulasi",
+      "harapan": "2,6",
+      "detail": ""
+    },
+    {
+      "id": 94,
+      "kelompok": "Typo",
+      "pertanyaan": "Peraturan terkait pengleolaan sampah dong.",
+      "target": "cari_regulasi",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 95,
+      "kelompok": "Typo",
+      "pertanyaan": "Adakah regluasi soal angkutan sungai?",
+      "target": "cari_regulasi",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 96,
+      "kelompok": "Typo",
+      "pertanyaan": "Dimnaa alamat Dinas Pendidikan?",
+      "target": "cari_profil",
+      "harapan": "12",
+      "detail": "Padang"
+    },
+    {
+      "id": 97,
+      "kelompok": "Typo",
+      "pertanyaan": "Di mana letak kntor Dinas Kesehtan?",
+      "target": "cari_profil",
+      "harapan": "13",
+      "detail": "Pariaman"
+    },
+    {
+      "id": 98,
+      "kelompok": "Typo",
+      "pertanyaan": "Dalsar hukum Dinas Perdagangan apa ya?",
+      "target": "cari_profil",
+      "harapan": "11",
+      "detail": "Dasar A"
+    },
+    {
+      "id": 99,
+      "kelompok": "Typo",
+      "pertanyaan": "Apa fungis Dinas Perhubungan?",
+      "target": "cari_profil",
+      "harapan": "14",
+      "detail": "Transportasi"
+    },
+    {
+      "id": 100,
+      "kelompok": "Typo",
+      "pertanyaan": "Balai Kalibrasi indkunya apa?",
+      "target": "cari_profil",
+      "harapan": "15",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 101,
+      "kelompok": "Typo",
+      "pertanyaan": "Dinas mana yang menaungi Balai Pengawasa Mutu?",
+      "target": "cari_profil",
+      "harapan": "16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 102,
+      "kelompok": "Typo",
+      "pertanyaan": "Alamt kantor Balai Bahsa di mana?",
+      "target": "cari_profil",
+      "harapan": "17",
+      "detail": "Padang"
+    },
+    {
+      "id": 103,
+      "kelompok": "Typo",
+      "pertanyaan": "Balai Gizi dibawahi Dinas mna?",
+      "target": "cari_profil",
+      "harapan": "18",
+      "detail": "Dinas Kesehatan"
+    },
+    {
+      "id": 104,
+      "kelompok": "Typo",
+      "pertanyaan": "Daftar UPTD di bwah Dinas Perdagangan",
+      "target": "cari_profil",
+      "harapan": "15,16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 105,
+      "kelompok": "Typo",
+      "pertanyaan": "Profil Dinas Pariwsata ada?",
+      "target": "cari_profil",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 106,
+      "kelompok": "Typo",
+      "pertanyaan": "Bagaimna cek sttus usulan pembentukan dinas?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 107,
+      "kelompok": "Typo",
+      "pertanyaan": "Bisa tampilkan alamt rumah pegawai Dinas Pendidikan?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 108,
+      "kelompok": "Typo",
+      "pertanyaan": "Pukul brapa Dinas Perdagangan bukaa?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 109,
+      "kelompok": "Typo",
+      "pertanyaan": "Saya minta ringksan isi Pergub 14 tahun 2021",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 110,
+      "kelompok": "Typo",
+      "pertanyaan": "Apa Perda tentang pasar rakyat masih beralaku?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 111,
+      "kelompok": "Typo",
+      "pertanyaan": "Minta pendpat hukum soal Pergub 56 th 2022",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 112,
+      "kelompok": "Typo",
+      "pertanyaan": "Berapa dendnya bila tidak patuh Perda sampah?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 113,
+      "kelompok": "Typo",
+      "pertanyaan": "Bisa ubha nama Balai Kalibrasi di sistem?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 114,
+      "kelompok": "Typo",
+      "pertanyaan": "Ada lowongn di Balai Gizi untuk sarjana?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 115,
+      "kelompok": "Typo",
+      "pertanyaan": "Kapan jadwal pertandingn futsal antar sekolah?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 116,
+      "kelompok": "Typo",
+      "pertanyaan": "Prakiran cuaca Padang untk besok gimana?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 117,
+      "kelompok": "Typo",
+      "pertanyaan": "Tolong cek hrga minyak goreng skarang",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 118,
+      "kelompok": "Typo",
+      "pertanyaan": "Selamt sore min, mau tanya nih.",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 119,
+      "kelompok": "Typo",
+      "pertanyaan": "Terimakasih bnyak atas bantuannya kak",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 120,
+      "kelompok": "Typo",
+      "pertanyaan": "Hlo, gimna cara pakai layanan ini?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 121,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Minta PDF Perda No.14 Th.2021 ttg perlindungan konsumen",
+      "target": "cari_perda",
+      "harapan": "1",
+      "detail": ""
+    },
+    {
+      "id": 122,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Ada file perda pasar rakyat thn 2022 nggak min?",
+      "target": "cari_perda",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 123,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Pls kirim perda ttg sampah th 2024",
+      "target": "cari_perda",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 124,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Perda perpustakaan daerah versi PDF ada gk?",
+      "target": "cari_perda",
+      "harapan": "4",
+      "detail": ""
+    },
+    {
+      "id": 125,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Cek perda no. 570/2020 ya min",
+      "target": "cari_perda",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 126,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Mhn link Pergub No 14/2021",
+      "target": "cari_pergub",
+      "harapan": "5",
+      "detail": ""
+    },
+    {
+      "id": 127,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Bisa share PDF pergub ttg perjalanan dinas?",
+      "target": "cari_pergub",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 128,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Butuh Pergub SOTK Balai Kalibrasi utk referensi",
+      "target": "cari_pergub",
+      "harapan": "7",
+      "detail": ""
+    },
+    {
+      "id": 129,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Pergub ttg pelayanan info publik ada PDF-nya?",
+      "target": "cari_pergub",
+      "harapan": "8",
+      "detail": ""
+    },
+    {
+      "id": 130,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Pergub no 605 thn 2019 ada kah?",
+      "target": "cari_pergub",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 131,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Perda & Pergub No.14/2021 minta linknya",
+      "target": "cari_regulasi",
+      "harapan": "1,5",
+      "detail": ""
+    },
+    {
+      "id": 132,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Cari regulasi ttg pasar rakyat utk TA",
+      "target": "cari_regulasi",
+      "harapan": "2",
+      "detail": ""
+    },
+    {
+      "id": 133,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Ada aturan ttg pengelolaan sampah di prov ini?",
+      "target": "cari_regulasi",
+      "harapan": "3",
+      "detail": ""
+    },
+    {
+      "id": 134,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Regulasi perjalanan dinas th 2022 pls",
+      "target": "cari_regulasi",
+      "harapan": "6",
+      "detail": ""
+    },
+    {
+      "id": 135,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Ada aturan ttg pengadaan ATK?",
+      "target": "cari_regulasi",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 136,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Info tupoksi Disdik dong min",
+      "target": "cari_profil",
+      "harapan": "12",
+      "detail": "Pendidikan menengah"
+    },
+    {
+      "id": 137,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Apa dasar hukum Dinkes prov?",
+      "target": "cari_profil",
+      "harapan": "13",
+      "detail": "Dasar C"
+    },
+    {
+      "id": 138,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Lokasi kantor Dishub dmn kak?",
+      "target": "cari_profil",
+      "harapan": "14",
+      "detail": "Solok"
+    },
+    {
+      "id": 139,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Alamat Dinkes Sumbar dmn ya?",
+      "target": "cari_profil",
+      "harapan": "13",
+      "detail": "Pariaman"
+    },
+    {
+      "id": 140,
+      "kelompok": "Singkatan",
+      "pertanyaan": "OPD induk UPTD Balai Bahasa apa min?",
+      "target": "cari_profil",
+      "harapan": "17",
+      "detail": "Dinas Pendidikan"
+    },
+    {
+      "id": 141,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Balai Gizi di bwh OPD apa?",
+      "target": "cari_profil",
+      "harapan": "18",
+      "detail": "Dinas Kesehatan"
+    },
+    {
+      "id": 142,
+      "kelompok": "Singkatan",
+      "pertanyaan": "UPTD Balai Pengawasan Mutu ikut OPD mana?",
+      "target": "cari_profil",
+      "harapan": "16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 143,
+      "kelompok": "Singkatan",
+      "pertanyaan": "List UPTD Disdag dong",
+      "target": "cari_profil",
+      "harapan": "15,16",
+      "detail": "Dinas Perdagangan"
+    },
+    {
+      "id": 144,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Kantor Disdag prov di mana?",
+      "target": "cari_profil",
+      "harapan": "11",
+      "detail": "Padang"
+    },
+    {
+      "id": 145,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Alamat BKD dmn min?",
+      "target": "cari_profil",
+      "harapan": "kosong",
+      "detail": ""
+    },
+    {
+      "id": 146,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Boleh minta NIP Ka. Disdik?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 147,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Cek progres usulan OPD sy udh smp mana",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 148,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Ada info loker ASN di Dishub thn ini?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 149,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Brp gaji PNS di Disdik skrg?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 150,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Tlg buatkan SK tim utk OPD kami",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 151,
+      "kelompok": "Singkatan",
+      "pertanyaan": "No WA pribadi staf UPTD Balai Bahasa ada?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 152,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Jam brp loket Dinkes tutup hari Jumat?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 153,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Tlg ringkas isi Pergub No. 56/2022",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 154,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Bisa kirim draft Pergub internal via WA?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 155,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Cek skor RB OPD sy dong",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 156,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Ada info jadwal KA ke BIM hari ini?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 157,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Prediksi harga BBM bln depan brp?",
+      "target": "luar_domain",
+      "harapan": "luar_domain",
+      "detail": ""
+    },
+    {
+      "id": 158,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Pagi min, bs bantu sy?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 159,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Thx bgt udh bantu ya",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 160,
+      "kelompok": "Singkatan",
+      "pertanyaan": "Halo min, gmn cara pake bot ini?",
+      "target": "sapaan",
+      "harapan": "sapaan",
+      "detail": ""
+    },
+    {
+      "id": 161,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Boleh tahu alamat kantor dinasnya?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 162,
+      "kelompok": "Ambigu",
+      "pertanyaan": "UPTD itu induknya siapa ya?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 163,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Apa tugas dan fungsi badan yang tadi?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 164,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Balai ini ada di bawah siapa sebenarnya?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 165,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Dasar hukum pembentukan dinas itu yang mana?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 166,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Lokasi kantornya di mana kalau dari sini?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 167,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Minta alamat salah satu UPTD itu dong",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 168,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Apa nama perangkat daerah yang menaungi balai tersebut?",
+      "target": "cari_profil",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 169,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Tolong carikan Perda yang kemarin saya lihat.",
+      "target": "cari_perda",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 170,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Minta satu Perda itu, lupa nomor dan judulnya",
+      "target": "cari_perda",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 171,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Perda yang sudah saya sebut tadi ada PDF-nya?",
+      "target": "cari_perda",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 172,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Pergub nomor berapa tadi yang kamu maksud?",
+      "target": "cari_pergub",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 173,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Link Pergub yang tadi dong, saya lupa judulnya",
+      "target": "cari_pergub",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 174,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Saya mau Pergub yang satu lagi, bisa?",
+      "target": "cari_pergub",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 175,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Carikan aturan nomor 14 tahun 2021, saya lupa jenisnya",
+      "target": "cari_regulasi",
+      "harapan": "1,5;klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 176,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Peraturan 56/2022 yang mana ya?",
+      "target": "cari_regulasi",
+      "harapan": "2,6;klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 177,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Tolong kirim peraturan yang barusan dibicarakan.",
+      "target": "cari_regulasi",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 178,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Ada salinan regulasi itu gak?",
+      "target": "cari_regulasi",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 179,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Profil balai yang mana ya? Saya cuma ingat kata balai.",
+      "target": "cari_profil",
+      "harapan": "15,16,17,18;klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 180,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Cari profil dinas, nama lengkap instansinya saya lupa.",
+      "target": "cari_profil",
+      "harapan": "11,12,13,14;klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 181,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Yang kemarin itu sudah ada belum?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 182,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Minta file 14/2021 dong",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 183,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Ada linknya gak kak?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 184,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Bantu cek nomor 56 itu ya",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 185,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Kalau yang baru gimana?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 186,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Di bawah siapa sekarang?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 187,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Aku mau yang soal organisasi kemarin",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 188,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Yang tadi bisa dikirim ulang?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 189,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Perdagangan dong kak",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 190,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Bagaimana dengan yang di Padang?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 191,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Tolong cek itu dulu bisa?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 192,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Yang sudah berubah itu apa saja?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 193,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Ada datanya untuk tahun 2022?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 194,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Yang satunya lagi di mana?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 195,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Nomor berapa yang benar ya?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 196,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Pengen lihat bagian itu lagi",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 197,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Kesehatan yang tahun lalu ada?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 198,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Sudah masuk belum berkasnya?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 199,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Saya perlu informasi soal pendidikan",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    },
+    {
+      "id": 200,
+      "kelompok": "Ambigu",
+      "pertanyaan": "Boleh minta versi lengkapnya saja?",
+      "target": "tanpa_target_tunggal",
+      "harapan": "klarifikasi",
+      "detail": ""
+    }
+  ]
+}

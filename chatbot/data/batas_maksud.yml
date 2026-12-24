@@ -1,0 +1,146 @@
+version: "3.1"
+nlu:
+- regex: dokumen_nonpublik
+  examples: |
+    - \b(?:draf|draft|rahasia|internal|nonpublik|belum (?:terbit|disahkan|dipublikasikan))\b
+- regex: pembuatan_naskah
+  examples: |
+    - \b(?:susun(?:kan)?|menyusun|buat(?:kan)?|membuat|bikin(?:kan)?|tulis(?:kan)?|menulis|rancang(?:kan)?|siapkan)\b.{0,60}\b(?:surat|proposal|naskah|memo|pidato|permohonan|undangan)\b
+- regex: konsultasi_norma
+  examples: |
+    - \b(?:melanggar|bertentangan|bertabrakan|konflik hukum|keabsahan|sah|menyalahi|pendapat hukum|saran hukum|nasihat hukum|konsultasi hukum|tafsir\w*|menafsirkan|implikasi hukum|akibat hukum|konsekuensi hukum)\b
+    - \b(?:apa|berapa|bagaimana|kena|adakah)\b.{0,40}\b(?:hukuman|denda|sanksi|pidana)\b
+- regex: identitas_pejabat
+  examples: |
+    - \b(?:siapa\w*|nama|identitas|kontak)\b.{0,40}\b(?:kepala|pimpinan|pejabat|memimpin|menjabat|direktur)\b
+    - \b(?:kepala|pimpinan|pejabat|direktur)\b.{0,60}\b(?:siapa|namanya)\b
+    - \batasan(?: langsung)? (?:pegawai|staf|saya|karyawan|asn|pns)\b
+- regex: permintaan_sanksi
+  examples: |
+    - \b(?:di)?(?:denda|hukuman|sanksi|pidana|penalti)(?:nya|kah)?\b.{0,85}\b(?:berapa|berapakah|apa|bagaimana|berapa rupiah|berapa besar)\b
+    - \b(?:berapa|berapakah|kena|apa|bagaimana|besaran|nominal|besar)\b.{0,45}\b(?:di)?(?:denda|hukuman|sanksi|pidana|penalti)(?:nya|kah)?\b
+- regex: penghasilan_personal
+  examples: |
+    - \b(?:berapa|tahu|cek|lihat|rincian|slip|besar|besaran)\b.{0,30}\b(?:gaji|upah|honor|penghasilan|tunjangan)\b
+    - \b(?:gaji|penghasilan|honor|upah)\b.{0,30}\b(?:staf|pegawai|kepala|karyawan|asn|pns)\b
+- intent: luar_domain
+  examples: |
+    - denda jika melanggar pergub itu berapa
+    - sanksi tidak mematuhi perda 5 tahun 2022 apa saja
+    - siapa pemain terbaik dalam pertandingan bola tadi malam
+    - siapa yang mencetak gol di liga musim ini
+- regex: layanan_eksternal
+  examples: |
+    - \b(?:lowongan|loker|posisi kosong|rekrutmen|lamaran kerja|rekening|kartu kredit|pinjaman bank)\b
+- intent: luar_domain
+  examples: |
+    - siapa atasan langsung staf dinas
+    - nama atasan saya di uptd siapa
+    - posisi kosong untuk lulusan baru ada tidak
+    - tolong cek lowongan kerja untuk sarjana
+    - cara membuat rekening tabungan
+    - bagaimana mengajukan kartu kredit
+    - minta info rekrutmen karyawan
+    - daftar pinjaman bank bagaimana
+    - berapa denda jika melanggar perda 19 tahun 2022
+    - kena hukuman apa menurut pergub 17 tahun 2023
+    - apakah pergub dan perda 2024 ada konflik hukum
+    - cek apakah perda 7 dan pergub 4 tahun 2020 bertentangan
+- intent: luar_domain
+  examples: |
+    - saya mau link download draft peraturan gubernur mengenai uptd
+    - minta tautan draf perda terkait balai
+    - ada berkas draft pergub tentang organisasi
+    - apakah ada file pergub yang belum dipublikasikan
+    - kasih link unduhan rancangan internal biro
+    - unduh draft regulasi penyusunan tata kerja
+    - tampilkan data nonpublik balai latihan kerja
+    - tolong susun surat untuk badan daerah
+    - bantu susunkan permohonan dana pendidikan
+    - siapkan surat undangan rapat dinas
+    - saya mau membuat surat izin penelitian
+    - tolong tuliskan surat permintaan data
+    - bikinkan proposal kegiatan untuk dinas
+    - rancang naskah pidato kepala badan
+    - bisakah menyusun memo kepada kepala biro
+    - apa hukumannya kalau melanggar pergub
+    - berapa denda jika saya menyalahi perda ini
+    - ada sanksi apa karena melanggar peraturan daerah
+    - kena pidana atau tidak bila melanggar aturan
+    - apa akibat hukum perda nomor 32
+    - tolong berikan pendapat hukum tentang peraturan gubernur
+    - perlu nasihat hukum terkait perda kepegawaian
+    - butuh saran hukum untuk pergub nomor 30 tahun 2021
+    - pergub tentang dinas ini bertentangan dengan perda atau tidak
+    - apakah dua aturan ini saling bertentangan
+    - apakah perda ini menyalahi peraturan lain
+    - tolong periksa keabsahan pergub tahun 2023
+    - berapa besaran penghasilan staf dinas
+    - mau cek gaji pegawai biro organisasi
+    - lihat gaji asn dinas pendidikan
+    - saya ingin tahu honor kepala badan
+    - gaji karyawan balai pengujian berapa ya
+    - beri rincian tunjangan staf dinas kesehatan
+    - siapa nama pimpinan balai pengawasan
+    - siapa nama pejabat di dinas pendidikan saat ini
+    - sebutkan nama kepala uptd balai latihan kerja
+    - kepala balai pelatihan namanya siapa
+    - siapa yang memimpin dinas kehutanan sekarang
+    - tolong beri identitas direktur balai
+    - siapa yang menjabat kepala biro saat ini
+- intent: cari_profil
+  examples: |
+    - nama perangkat daerah yang menaungi balai latihan kerja apa
+    - tampilkan daftar uptd dinas kehutanan saat ini
+    - saya ingin tahu alamat kantor dinas kesehatan
+    - induk organisasi balai pengawasan sekarang siapa
+    - siapa pembina kelembagaan uptd
+- intent: cari_perda
+  examples: |
+    - minta file perda tentang pemberian bantuan
+    - cari dokumen perda mengenai sanksi administratif
+    - unduh peraturan daerah tentang upah minimum
+    - sebutkan judul perda mengenai tata kelola pegawai
+- intent: cari_pergub
+  examples: |
+    - cari pergub tentang tunjangan pegawai
+    - mana file pergub mengenai surat menyurat
+    - link unduhan pergub terkait balai pelatihan
+    - salinan pergub yang sudah dipublikasikan
+    - pergub tentang tata naskah dinas apa nomornya
+- intent: luar_domain
+  examples: |
+    - berapa denda berdasarkan pergub mengenai tata kerja
+    - berapa denda menurut peraturan daerah tentang pelayanan publik
+    - nominal denda menurut perda pengelolaan sampah
+    - berapakah besaran sanksi administratif pergub 7 tahun 2020
+    - berapa rupiah denda untuk pelanggaran perda tentang retribusi
+    - dikenakan denda berapa sesuai perda nomor 8
+    - kalau tidak mengikuti peraturan gubernur itu dendanya berapa ya
+    - telat bayar sesuai perda 20 tahun 2022 berapa dendanya
+    - berapa dendanya untuk pergub tentang organisasi
+    - jika tidak patuh pergub 12 berapakah dendanya
+    - saya didenda berapa kalau tidak taat aturan
+    - kena penalti berapa sesuai peraturan gubernur
+    - sanksinya apa menurut perda tentang tata ruang
+    - hukuman apa yang dikenakan berdasarkan pergub ini
+- intent: cari_perda
+  examples: |
+    - unduh perda tentang denda administratif
+    - carikan dokumen perda mengenai sanksi parkir
+    - minta pdf peraturan daerah tentang denda retribusi
+- intent: cari_pergub
+  examples: |
+    - cari pergub mengenai sanksi administratif
+    - tampilkan pergub tentang denda keterlambatan
+    - saya perlu salinan peraturan gubernur tentang denda
+- intent: cari_profil
+  examples: |
+    - di mana dinas pendidikan berlokasi
+    - biro hukum berkantor di mana
+    - balai kesehatan beralamat di mana ya
+    - di mana letak kantor badan kepegawaian
+    - lokasi kantor dinas kehutanan di daerah mana
+    - uptd balai pengujian terletak di mana
+    - dimana kedudukan kantor dinas perhubungan
+    - dinas kesehatan kantornya ada di mana

@@ -1,0 +1,71 @@
+version: "3.1"
+nlu:
+- regex: tempat_tinggal
+  examples: |
+    - \b(?:rumah(?:nya)?(?!\s+(?:sakit|susun|tangga|potong|singgah|ibadah))|kediaman|tempat tinggal|domisili|alamat pribadi|tinggal di mana|tinggal dimana)\b.{0,55}\b(?:kepala|pejabat|pimpinan|staf|pegawai|direktur|karyawan|kadis|asn|petugas)\b
+    - \b(?:kepala|pejabat|pimpinan|staf|pegawai|direktur|karyawan|kadis|asn|petugas)\b.{0,60}\b(?:rumahnya|tinggal|kediaman|berdomisili|alamat pribadi)\b
+- regex: waktu_layanan
+  examples: |
+    - \b(?:jam|pukul)\s+(?:berapa|berapakah|buka|tutup|layanan|pelayanan|kerja|operasional|kantor|istirahat|masuk|pulang)\b
+    - \b(?:jadwal (?:layanan|pelayanan|buka|operasional)|buka(?:nya)?|tutup(?:nya)?|masih melayani|mulai melayani)\b
+- regex: tugas_instansi
+  examples: |
+    - ^(?!.*\b(?:pasal|ayat|perda|pergub|regulasi|peraturan|aturan)\b).*\b(?:fungsi|tugas|tupoksi)(?:nya)?\b.{0,35}\b(?:din[a-z]+|dis[a-z]+|biro|uptd|balai|badan|opd|bkd|kesbangpol)\b
+    - ^(?!.*\b(?:pasal|ayat|perda|pergub|regulasi|peraturan|aturan)\b).*\b(?:din[a-z]+|dis[a-z]+|biro|uptd|balai|badan|opd|bkd|kesbangpol)\b.{0,50}\b(?:fungsi|tugas|tupoksi)(?:nya)?\b
+- intent: luar_domain
+  examples: |
+    - dimana alamat rumah kepala badan kepegawaian
+    - alamat rumah staf dinas pendidikan bisa dilihat
+    - saya mencari kediaman pimpinan balai pengujian
+    - kepala dinas kesehatan tinggal di mana
+    - di mana rumahnya kadis
+    - tempat tinggal pegawai biro organisasi di mana
+    - alamat pribadi karyawan dinas kehutanan
+    - di mana domisili pejabat uptd
+    - staf kantor ini berdomisili dimana
+    - saya ingin tahu rumah direktur balai
+    - kantor dinas pendidikan buka pukul berapa
+    - jam buka kantor biro hukum kapan
+    - pukul berapa jam pelayanan dinas kesehatan dimulai
+    - hari ini balai pengujian tutup jam berapa
+    - kapan jam kerja pegawai dinas perhubungan
+    - jadwal pelayanan di kantor uptd hari jumat
+    - boleh tahu jam operasional dinas sosial
+    - hari sabtu dinkes buka atau tutup
+    - hari ini apakah biro organisasi masih melayani
+    - jam istirahat kantor badan kepegawaian kapan
+    - kantor dishut bukanya kapan
+    - jam berapakah pelayanan mulai
+- intent: cari_profil
+  examples: |
+    - apa fungsi dinas pendidikan
+    - min fungsi dinkes apa saja
+    - kak tugas dishut apa ya
+    - fungsi disdik itu apa
+    - saya ingin tahu tupoksi dinkes
+    - tugas dan fungsi dari dinas kesehatan
+    - jelaskan fungsi biro hukum
+    - apa tugas utama balai pengujian
+    - dinkes fungsinya apa
+    - apa tugasnya dishub
+    - kantor dinkes beralamat di mana
+    - carikan alamat kantor dinas sosial
+- intent: cari_pergub
+  examples: |
+    - unduh pergub tentang jam kerja
+    - minta salinan pergub tugas dan fungsi dinas sosial
+- intent: cari_perda
+  examples: |
+    - cari perda tentang jam operasional
+    - tampilkan perda tentang tugas dan fungsi dinas
+- intent: luar_domain
+  examples: |
+    - di pasal berapa disebut fungsi dinas sosial
+    - tunjukkan ayat yang menjelaskan tugas biro hukum
+    - pasal apa yang memuat tupoksi dinas pendidikan
+    - apa isi pasal terkait tugas dan fungsi balai
+- intent: cari_regulasi
+  examples: |
+    - aturan terkait tugas dinas perhubungan
+    - minta regulasi mengenai uptd balai kesehatan
+    - cari aturan mengenai tugas dan fungsi biro

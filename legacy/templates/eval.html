@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from 'forms.html' import csrf with context %}{% block body %}
+<small>{{org}} · {{g.today.year}}</small><h1>Evaluasi kematangan</h1><div class="row"><span>{{status}}</span>{{answers|selectattr('level')|list|length}} dari {{items|length}} tingkat dipilih</div>
+{% set reviewing=g.biro and status=='Menunggu verifikasi' %}
+{% set editing=not g.biro and status in ['Draf','Perlu perbaikan'] %}
+{% if reviewing %}<p>Untuk meminta perbaikan, tulis catatan pada setiap variabel yang perlu direvisi.</p>{% elif editing %}<p>Pilih tingkat sesuai indikator dan sertakan tautan bukti yang dapat dibuka oleh Biro Organisasi.</p>{% endif %}
+<form method="post" id="evaluation">{{csrf()}}<input type="hidden" name="rev" value="{{rev}}">
+{% for item in items %}{% set i=loop.index0 %}{% set a=answers[i] %}{% set editable=editing and (status=='Draf' or a.correction) %}
+<details class="card variable" {{'open' if a.correction or loop.first}}><summary>{{loop.index}}. {{item.name}} · {{a.level or 'Belum diisi'}}</summary>
+{% if a.correction %}<aside>{{a.correction}}</aside>{% endif %}
+{% for l in item.levels %}<label class="choice" data-proof="{{'0' if l.evidence.lower().startswith('belum ada') else '1'}}"><input type="radio" name="level{{i}}" value="{{loop.index}}" {{'checked' if a.level==loop.index|string}} {{'disabled' if not editable}}><b>Tingkat {{['I','II','III','IV','V'][loop.index0]}}</b> · {{l.indicator}}<p>Bukti — {{l.evidence}}</p></label>{% endfor %}
+{% if editable %}<label>Tautan bukti<input type="url" name="link{{i}}" value="{{a.link}}" placeholder="https://"></label><label>Catatan OPD<textarea name="note{{i}}">{{a.note}}</textarea></label>
+{% else %}{% if a.link %}<a href="{{a.link}}" target="_blank" rel="noreferrer">Buka bukti ↗</a>{% endif %}<p>{{a.note}}</p>{% endif %}
+{% if reviewing %}<label>Catatan perbaikan<textarea name="correction{{i}}"></textarea></label>{% endif %}</details>{% endfor %}
+{% if reviewing %}<button name="action" class="outline" value="Minta perbaikan">Minta perbaikan</button> <button name="action" value="Verifikasi">Verifikasi</button>
+{% elif editing %}<button name="action" class="outline" value="Simpan draf">Simpan draf</button> {% set send='Kirim ulang' if status=='Perlu perbaikan' else 'Kirim penilaian' %}<button name="action" value="{{send}}">{{send}}</button>{% endif %}</form>
+{% if history %}<section><h2>Riwayat</h2>{% for h in history %}<p>{{h.day}} · {{h.actor}} · {{h.status}}</p>{% endfor %}</section>{% endif %}{% endblock %}

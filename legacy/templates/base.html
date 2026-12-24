@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SITAKEL · Sumatera Barat</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><nav><a class="brand" href="/"><span>◆</span> SITAKEL</a>
+{% if g.user %}<a href="/penataan">Penataan</a><a href="/evaluasi">Evaluasi kematangan</a>{% if g.biro %}<a href="/arsip">Kelola arsip</a>{% endif %}{% endif %}
+<a href="/">Perda & Pergub</a>
+{% if g.user %}<form class="account" method="post" action="/keluar"><input type="hidden" name="csrf" value="{{g.token}}">{{g.user.org}} <button>Keluar</button></form>{% else %}<a class="btn account" href="/masuk">Masuk</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<aside>{{m}}</aside>{% endfor %}
+{% block body %}{% endblock %}</main><footer>Biro Organisasi &nbsp; / &nbsp; Sekretariat Daerah Provinsi Sumatera Barat</footer>
+<script src="/static/app.js"></script></body></html>

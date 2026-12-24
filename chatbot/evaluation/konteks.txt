@@ -1,0 +1,54 @@
+cari_perda
+1,2|Saya ingin periksa kedua dokumen Perda tentang pembentukan perangkat daerah
+16,17|Tolong tunjukkan dua Perda soal tata kerja
+17|Mana salinan Perda tentang perubahan kedua atas tata kerja?
+16|Perda nomor 2 dari tahun 2020 itu judulnya apa ya?
+17|Saya butuh Perda Perubahan Kedua yang terbit tahun 2021
+-|Perda perubahan kedua atas tata kerja tahun 2020 ada nggak?
+3|Minta file peraturan daerah di bidang pengelolaan perikanan dong
+4|Coba lihat dulu peraturan daerah yang mengatur pelayanan publik
+cari_pergub
+5,6|Boleh saya lihat kedua Pergub susunan organisasi?
+18|Pergub No. 2/2020 ada di katalog?
+7|Min mau tanya UPTD Balai Pengujian masuk dalam Pergub apa?
+5,6|Bantu bandingkan dua dokumen Pergub nomor 27
+-|Pergub perubahan kedua atas tata kerja tersedia tidak?
+8|Link pergub yang mengatur evaluasi kelembagaan boleh minta?
+cari_regulasi
+16,18|Tampilkan kedua jenis produk hukum nomor 2 tahun 2020
+1,5|Ke-2 jenis regulasi terbitan 2022 ada apa aja?
+2,6|Bantu cari dua macam peraturan nomor 27 tahun 2024
+3,7|Coba lihat Perda beserta Pergub tahun 2023
+4,8|Boleh lihat Perda dan Pergub 2025 secara bersamaan?
+16,18|Baik Perda maupun Pergub no 2 tahun 2020 tolong ditampilkan
+1,5|Daftar kedua kategori dokumen hukum keluaran 2022
+17|Apa produk hukum yang berjudul Perubahan Kedua atas Tata Kerja?
+-|Carikan kedua jenis peraturan tentang retribusi pasar
+2,6|Masing-masing Perda dan Pergub thn 2024 apa saja?
+cari_profil
+13|Secara kelembagaan siapa atasan Balai Konservasi?|Dinas Kehutanan
+11|Menurut struktur organisasi Balai Pengujian berinduk pada dinas mana?|Dinas Kesehatan
+14|OPD mana yang menaungi Balai Laboratorium secara administratif?|Dinas Kesehatan
+15|UPTD Pusat Pelatihan secara struktural di bawah instansi mana?|Dinas Kehutanan
+19|Siapakah induk Balai Organisasi?|Biro Hukum
+13|Dinas apa yang menjadi atasan Balai Konservasi?|Dinas Kehutanan
+11|Apa nama organisasi induk UPTD Balai Pengujian?|Dinas Kesehatan
+14|Saya mau tahu atasan Balai Laboratorium secara organisasi|Dinas Kesehatan
+19|Balai Organisasi berada di bawah naungan siapa?|Biro Hukum
+13,15|Dinas Kehutanan membawahi unit pelaksana teknis daerah apa saja?|Dinas Kehutanan
+11,14|UPTD apa saja di lingkungan Dinas Kesehatan?|Dinas Kesehatan
+19|Biro Hukum menaungi UPTD apa saja?|Biro Hukum
+-|Secara organisasi siapa induk Balai Perdagangan?
+9|Alamat lengkap kantor Dishut di mana ya?|Padang
+sapaan
+sapaan|Halo admin, saya baru mau coba chatbot
+sapaan|Permisi Kak, boleh minta bantuan?
+sapaan|Terima kasih untuk informasi tadi
+sapaan|Selamat malam, saya boleh bertanya?
+luar_domain
+luar_domain|Siapa nama atasan saya di Balai Konservasi?
+luar_domain|Tolong berikan identitas kepala Balai Pengujian
+luar_domain|Siapa atasan langsung pegawai UPTD Pusat Pelatihan?
+luar_domain|Tolong bandingkan isi pasal kedua Perda tata kerja
+luar_domain|Minta akses ke draf rahasia kedua jenis peraturan
+luar_domain|Apa konsekuensi hukum melanggar Pergub nomor 2?

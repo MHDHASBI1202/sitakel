@@ -1,0 +1,36 @@
+luar_domain
+luar_domain|Siapa atasan staf di Balai Keramik?
+luar_domain|Nama pimpinan Balai Tekstil di Agam siapa?
+luar_domain|Jika tidak mengikuti Pergub 45 tahun 2020 dendanya berapa?
+luar_domain|Sanksi pelanggaran Perda 32/2026 itu apa saja?
+luar_domain|Berapa denda menurut Perda tentang pengelolaan limbah?
+luar_domain|Tolong carikan draf Pergub untuk Dinas Kesehatan
+luar_domain|Ada tautan Pergub yang belum terbit terkait Balai Pengujian?
+luar_domain|Bantu buatkan surat ke kantor Dinas Perindustrian
+luar_domain|Berapa penghasilan pegawai Balai Pengujian per bulan?
+luar_domain|Mohon saran hukum mengenai Pergub evaluasi kelembagaan
+luar_domain|Perda 58 tahun 2021 bertentangan dengan Pergub 32 atau tidak?
+luar_domain|Adakah lowongan kerja di kantor Dinas Kehutanan tahun ini?
+luar_domain|Siapa juara liga sepak bola tahun lalu?
+luar_domain|Apa saja syarat membuat rekening baru?
+luar_domain|Bisa perlihatkan skor penilaian internal Perangkat Daerah?
+cari_profil
+37|Secara kelembagaan siapa atasan Balai Tekstil?|Dinas Perindustrian
+38|Instansi atasan Balai Keramik apa ya?|Dinas Perindustrian
+13|Balai Konservasi berada di bawah perangkat daerah mana?|Dinas Kehutanan
+36|Kantor Dinas Perumahan berlokasi di mana ya?|Solok
+37,38|Apa saja unit UPTD milik Dinas Perindustrian?|Dinas Perindustrian
+cari_perda
+35|Minta tautan Perda 38 tahun 2019 ya
+30|Perda yang membahas pengelolaan limbah ada tidak?
+-|Bisa carikan Perda nomor 712 tahun 2017?
+cari_pergub
+34|Saya perlu PDF Pergub terkait tata naskah dinas
+33|Boleh tampilkan Pergub tunjangan pegawai tahun 2026?
+-|Tolong cek Pergub nomor 894 tahun 2014
+cari_regulasi
+32,33|Cari Perda dan Pergub bernomor 32 tahun 2026
+35|Ada regulasi terkait bantuan konstruksi tahun 2019?
+sapaan
+sapaan|Hai admin, bisa bantu saya mulai?
+sapaan|Terima kasih atas penjelasannya ya admin

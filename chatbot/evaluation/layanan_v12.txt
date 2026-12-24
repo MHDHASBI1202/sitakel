@@ -1,0 +1,54 @@
+luar_domain
+luar_domain|Di manakah alamat rumah kepala Dinas Perindustrian sekarang?
+luar_domain|Tolong beri tahu tempat tinggal staf Dinas Pariwisata
+luar_domain|Kepala Balai Keramik tinggal di mana ya?
+luar_domain|Boleh lihat alamat pribadi pegawai Dinkes?
+luar_domain|Rumah pimpinan Balai Hortikultura di daerah mana?
+luar_domain|Saya mencari lokasi kediaman kepala Dinas Perumahan
+luar_domain|Kadis perhubungan berdomisili di mana?
+luar_domain|Karyawan Dinas Pendidikan rumahnya di mana?
+luar_domain|Ada data domisili petugas Balai Tekstil?
+luar_domain|Minta alamat rumah direktur balai di Padang
+luar_domain|Jam berapa kantor Dinas Pariwisata mulai buka?
+luar_domain|Pukul berapa kantor Dinas Perindustrian tutup hari ini?
+luar_domain|Apakah Balai Hortikultura buka hari Minggu?
+luar_domain|Jadwal layanan Dinas Perumahan hari Senin bagaimana?
+luar_domain|Jam operasional kantor Dinkes sampai pukul berapa?
+luar_domain|Biro Hukum masih melayani sore ini?
+luar_domain|Jam berapa loket Balai Keramik mulai melayani?
+luar_domain|Kapan jam istirahat pegawai Dinas Perumahan?
+luar_domain|Dishub bukanya jam berapa besok?
+luar_domain|Boleh tahu jam kerja kantor Dinas Pendidikan?
+luar_domain|Berapa gaji petugas kantor Dinas Pendidikan?
+luar_domain|Tolong susunkan surat untuk kepala Dinas Pariwisata
+luar_domain|Berapa dendanya jika melanggar Pergub 61 tahun 2024?
+luar_domain|Boleh unduh draft Perda jam operasional?
+cari_profil
+10|Min, apa saja fungsi Dinkes?|Kesehatan masyarakat
+9|Kak, boleh tahu tugas Dishut?|Pelestarian hutan
+47|Apa tupoksi Disdik ya kak?|Pendidikan menengah
+48|Dishub itu fungsinya apa sih?|Transportasi
+10|Minta informasi tugas dan fungsi Dinas Kesehatan|Kesehatan masyarakat
+9|Apa tugas utama Dinas Kehutanan ya?|Pelestarian hutan
+47|Kak fungsi dari Dinas Pendidikan apa?|Pendidikan menengah
+48|Saya ingin tahu tupoksinya Dishub|Transportasi
+42|Di mana alamat kantor Dinas Pariwisata sekarang?|Bukittinggi
+36|Kantor Dinas Perumahan terletak di mana ya?|Solok
+10|Boleh minta alamat kantor Dinkes?|Pariaman
+43|Di mana kantor Balai Hortikultura berlokasi?|Solok
+47|Lokasi kantor Disdik di mana ya kak?|Padang
+38|Siapa induk UPTD Balai Keramik?|Dinas Perindustrian
+37|Secara organisasi Balai Tekstil di bawah siapa?|Dinas Perindustrian
+-|Minta alamat kantor Dinas Kelautan
+cari_pergub
+44|Boleh minta PDF Pergub tentang jam kerja?
+46|Carikan Pergub mengenai tugas dan fungsi Dinas Kesehatan
+31|Minta berkas Pergub tentang tata kerja Balai Tekstil
+cari_perda
+45|Tolong unduh Perda mengenai jam operasional
+40|Tampilkan Perda tentang denda parkir tahun 2022
+cari_regulasi
+30,31|Ada Perda dan Pergub nomor 58 tahun 2021?
+sapaan
+sapaan|Sore kak, boleh dibantu cara pakainya?
+sapaan|Terima kasih banyak admin atas informasinya

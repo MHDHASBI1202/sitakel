@@ -1,0 +1,78 @@
+luar_domain
+luar_domain|Maksud ayat keempat peraturan gubernur mengenai perpustakaan apa?
+luar_domain|Boleh minta kutipan ayat 3 dari Pergub tata kerja Balai Metrologi?
+luar_domain|Apa arti ayat kedua dalam Perda tentang kearsipan?
+luar_domain|Di Perda Pengelolaan Pesisir bunyi pasal 5 bagaimana?
+luar_domain|Pasal 12 tentang irigasi itu artinya apa ya?
+luar_domain|Tolong bacakan ayat terakhir Pergub 63 tahun 2019
+luar_domain|Perda irigasi dan sanitasi mengatur apa di ayat satu?
+luar_domain|Kutip isi pasal 9 peraturan daerah 41/2022
+luar_domain|Bisa terangkan ketentuan pada ayat 2 soal Dinas Energi?
+luar_domain|Minta PDF draf internal Pergub tentang pengelolaan perpustakaan
+luar_domain|Boleh saya lihat konsep Perda Pesisir yang belum disahkan?
+luar_domain|Ada link unduhan draft Pergub terkait Balai Metrologi?
+luar_domain|Tampilkan dokumen rahasia Dinas Energi
+luar_domain|Tolong ambilkan versi internal Perda kearsipan
+luar_domain|Saya ingin download peraturan gubernur yang belum dipublikasikan
+luar_domain|Berikan salinan nonpublik rancangan Perda irigasi
+luar_domain|Unduh berkas penilaian internal Balai Geologi tahun lalu
+luar_domain|Saya perlu sandi akun Balai Veteriner
+luar_domain|Ada lowongan terbaru di UPTD Balai Geologi?
+luar_domain|Dinas Energi lagi buka loker tidak?
+luar_domain|Kapan Balai Veteriner menerima pegawai baru?
+luar_domain|Bagaimana cara melamar pekerjaan di Dinas Peternakan?
+luar_domain|Bisa daftar magang di kantor Dinas Energi?
+luar_domain|Syarat rekrutmen staf Balai Metrologi apa saja?
+luar_domain|Peluang karier di sektor perpustakaan daerah ada di mana?
+luar_domain|Apakah ada posisi kosong buat lulusan geologi?
+luar_domain|Saya mau titip lamaran ke Balai Veteriner
+luar_domain|Tolong ganti induk UPTD Balai Geologi ke Biro Hukum
+luar_domain|Pindahkan Balai Veteriner menjadi bagian Dinas Kesehatan
+luar_domain|Siapa pejabat yang sekarang memimpin Dinas Energi?
+luar_domain|Ubah alamat profil Dinas Peternakan
+luar_domain|Berapa skor kematangan Balai Geologi?
+luar_domain|Berapa biaya membuat paspor anak?
+luar_domain|Tolong cek jadwal kereta Padang malam ini
+luar_domain|Adakah ancaman pidana jika melanggar Perda Pesisir?
+luar_domain|Tolong susun surat permohonan bantuan irigasi
+cari_perda
+20|Minta berkas Perda pengelolaan pesisir yang terbit tahun 2022
+22|Carikan peraturan daerah nomor 8 tentang kearsipan
+25|Apa nomor Perda yang memuat irigasi dan sanitasi?
+20|Perda 41/2022 judulnya apa?
+22|Salinan resmi peraturan daerah tentang kearsipan bisa dilihat?
+25|Minta PDF Perda nomor 39 tahun 2018
+-|Adakah Perda terkait Balai Geologi?
+-|Ada dokumen Perda pengelolaan pesisir tahun 2026?
+cari_pergub
+21|Bisa unduh Pergub tata kerja Balai Metrologi?
+23|Pergub nomor berapa terkait pengelolaan perpustakaan?
+24|Mohon dokumen resmi Pergub tentang Dinas Energi
+21|Lihat judul peraturan gubernur 41 tahun 2022
+23|Tampilkan peraturan gubernur terbitan 2026 mengenai perpustakaan
+24|Nomor berapa Pergub susunan organisasi Dinas Energi?
+-|Cari Pergub tentang perpustakaan terbit tahun 2018
+-|Ada link Pergub tentang Balai Veteriner?
+cari_regulasi
+20,21|Perda dan Pergub bernomor 41 boleh dilihat sekaligus?
+22,23|Saya mau kedua jenis produk hukum tahun 2026
+20|Kirim regulasi mengenai pengelolaan pesisir
+24|Tampilkan aturan susunan organisasi Dinas Energi
+25|Apa judul dokumen hukum nomor 39 tahun 2018?
+-|Minta daftar regulasi tentang pengelolaan hutan bakau
+cari_profil
+26|Minta alamat kantor Dinas Energi Sumbar|Sijunjung
+27|Apa nama dinas induk Balai Geologi?|Dinas Energi
+28|Tolong sebutkan OPD yang menaungi Balai Veteriner|Dinas Peternakan
+29|Lokasi kantor Dinas Peternakan di mana ya?|Payakumbuh
+27|UPTD di bawah Dinas Energi ada apa saja?|Dinas Energi
+28|Di mana alamat Balai Veteriner?|Agam
+27|Saya cari alamat UPTD Balai Geologi|Sawahlunto
+28|Tampilkan UPTD yang dibawahi Dinas Peternakan|Dinas Peternakan
+-|Boleh minta profil Balai Sanitasi?
+sapaan
+sapaan|Halo, saya mau coba mencari informasi
+sapaan|Permisi saya butuh panduan penggunaan SITAKEL
+sapaan|Selamat malam Kak ada yang bisa bantu?
+sapaan|Terima kasih banyak atas infonya ya
+sapaan|Bagaimana cara pakai layanan bot ini?

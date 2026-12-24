@@ -1,0 +1,181 @@
+const {chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')
+const assert=require('node:assert/strict'), url=process.env.TEST_URL
+const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF')}
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
+ const errors=[]
+ const btn=(p,name)=>p.getByRole('button',{name,exact:true})
+ const click=async(p,name)=>btn(p,name).click()
+ const snap=async(p,name,w=1440)=>{
+   await p.setViewportSize({width:w,height:950})
+   await p.evaluate(()=>{window.scrollTo(0,0);return document.fonts.ready})
+   await p.waitForTimeout(140)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name)
+   await p.screenshot({path:name+'.png',fullPage:true})
+ }
+ async function login(role){
+   const page=await browser.newPage({viewport:{width:1440,height:950}})
+   page.setDefaultTimeout(4500)
+   page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
+   page.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())})
+   const api=page.context().request
+   const session=await (await api.get(url+'/api/session')).json()
+   assert.equal((await api.post(url+'/api/masuk',{form:{csrf:session.csrf,login:role,password:process.env.TEST_PW}})).status(),200)
+   return page
+ }
+ const go=async(p,h)=>{await p.goto(url+'/?t='+Date.now()+'#'+h);await p.waitForSelector('.internal')}
+ const vars=p=>p.locator('.variables button')
+ const confirm=async(p,name)=>{await click(p,name);await p.locator('[role=dialog] .btn.primary').click();await p.waitForSelector('[role=dialog]',{state:'hidden'})}
+ const submit=async p=>{await p.locator('[role=dialog] form button[type=submit], [role=dialog] form > button.primary').last().click();await p.waitForSelector('[role=dialog]',{state:'hidden'})}
+ try{
+ const o=await login('opd'), b=await login('biro')
+ await go(o,'eval')
+ await o.waitForSelector('.variables button')
+ await click(o,'Lengkapi 11 variabel')
+ for(let k=0;k<11;k++){
+   assert.equal(await btn(o,'Kirim penilaian').count(),0)
+   await vars(o).nth(k).click()
+   if([2,3,8].includes(k)){
+    await o.locator('.levelPicker label').first().click()
+    assert.equal(await o.locator('.variableBody').getByText(/Tautan bukti dukung.*opsional/).count(),1)
+    if(k!==2)continue
+   }
+   await o.locator('.levelPicker label').nth(2).click()
+   await o.locator('input[type=url]').fill('https://example.org/bukti/'+(k+1))
+   if(k===3){
+     await click(o,'Simpan draf')
+     await o.getByText('Draf tersimpan',{exact:true}).waitFor()
+     assert.equal(await vars(o).nth(3).getAttribute('aria-current'),'step')
+     await snap(o,'evaluasi-opd')
+     await o.reload()
+     await o.waitForSelector('.variableBody')
+     assert.equal(await vars(o).nth(3).getAttribute('data-state'),'done')
+   }
+ }
+ assert.equal(await btn(o,'Kirim penilaian').count(),1)
+ await o.locator('input[type=url]').fill('x')
+ assert.equal(await btn(o,'Kirim penilaian').count(),0)
+ await o.locator('input[type=url]').fill('https://example.org/bukti/11')
+ await confirm(o,'Kirim penilaian')
+ await o.locator('.summaryBar').getByText('Menunggu verifikasi',{exact:true}).first().waitFor()
+ assert.equal(await o.locator('input[type=url]').count(),0)
+ await go(b,'eval')
+ await click(b,'Buka penilaian')
+ await click(b,'Putuskan verifikasi')
+ await b.waitForSelector('[role=alert]')
+ await b.locator('.checkEvidence input').check()
+ await vars(b).nth(2).click()
+ await click(b,'Catat perbaikan variabel')
+ await click(b,'Akses terkunci')
+ assert((await b.locator('[role=dialog] textarea').inputValue()).includes('Akses terkunci'))
+ await click(b,'Simpan catatan')
+ await click(b,'Simpan pemeriksaan')
+ await b.getByText('Pemeriksaan tersimpan · belum dikirim',{exact:true}).waitFor()
+ const pending=await (await o.context().request.get(url+'/api/evaluasi/opd')).json()
+ assert(!pending.answers[2].correction && pending.status==='Menunggu verifikasi')
+ await b.reload()
+ await click(b,'Buka penilaian')
+ await vars(b).nth(2).click()
+ await b.locator('.correctionNotice').getByText(/Akses terkunci/).waitFor()
+ await confirm(b,'Kembalikan ke OPD')
+ await o.reload()
+ await o.waitForSelector('.variableBody .warn')
+ await snap(o,'perbaikan-opd')
+ await snap(o,'perbaikan-ponsel',390)
+ await vars(o).nth(1).click()
+ assert.equal(await o.locator('input[type=url]').count(),0)
+ await vars(o).nth(2).click()
+ await o.locator('input[type=url]').fill('https://example.org/revisi')
+ await click(o,'Simpan draf')
+ await o.getByText('Draf tersimpan',{exact:true}).waitFor()
+ await confirm(o,'Kirim ulang')
+ await o.locator('.summaryBar').getByText('Menunggu verifikasi',{exact:true}).first().waitFor()
+ await b.reload()
+ await click(b,'Buka penilaian')
+ for(let k=0;k<11;k++){
+   await vars(b).nth(k).click()
+   if(k===2){
+    assert.equal(await b.locator('.proofRead a').getAttribute('href'),'https://example.org/revisi')
+    await snap(b,'verifikasi-biro')
+   }
+   await b.locator('.checkEvidence input').check()
+ }
+ await confirm(b,'Putuskan verifikasi')
+ await b.locator('.summaryBar').getByText('Terverifikasi',{exact:true}).first().waitFor()
+ await b.locator('.workHistory summary').click()
+ assert((await b.locator('.workHistory').innerText()).includes('Akses terkunci'))
+ await click(b,'Rekap penilaian')
+ await b.locator('.scorePair').first().waitFor()
+ const scoreText=await b.locator('.scorePair').first().innerText()
+ assert(scoreText.includes('29/55')&&scoreText.includes('Sedang')&&scoreText.includes('I · Sangat rendah'),scoreText)
+ assert(await btn(b,'Buka akses peringkat').isDisabled())
+ await snap(b,'nilai-biro')
+ await snap(b,'nilai-ponsel',390)
+ const closed=await (await o.context().request.get(url+'/api/results')).json()
+ assert(!closed.opened&&!closed.scores.length&&!closed.progress&&!closed.aggregate)
+ console.log('UI OK: 29 points, level I, OPD results hidden')
+ console.log('UI OK: draft, validation, 11 variables, correction, resubmission, verification')
+ await go(o,'tracking')
+ await o.locator('.head button').first().click()
+ const modal=o.locator('[role=dialog]')
+ await modal.locator('[name=title]').fill('Perubahan susunan organisasi Dinas Kehutanan')
+ await modal.locator('[name=summary]').fill('Penyesuaian tugas dan fungsi perangkat daerah.')
+ await modal.locator('[name=pdf]').setInputFiles(file)
+ await submit(o)
+ await go(b,'tracking')
+ await click(b,'Minta perbaikan')
+ await b.locator('[name=note]').fill('Lengkapi bagian dasar hukum pada halaman kedua.')
+ await submit(b)
+ await o.reload()
+ await click(o,'Kirim versi perbaikan')
+ await modal.locator('[name=pdf]').setInputFiles(file)
+ await submit(o)
+ await b.reload()
+ await click(b,'Setujui draf')
+ await b.locator('[name=confirmed]').check()
+ await b.locator('[name=flow]').selectOption('Penyusunan Perda/Pergub')
+ await submit(b)
+ await click(b,'Catat pencetakan');await submit(b)
+ for(let j=0;j<5;j++){
+   await b.waitForSelector('.routeSteps')
+   if(j===2){
+     await snap(b,'alur-biro')
+     await snap(b,'alur-ponsel',390)
+     await b.setViewportSize({width:1440,height:950})
+   }
+   await click(b,'Catat perkembangan')
+   if(j===2){
+     await b.locator('[name=note]').fill('Masih menunggu hasil fasilitasi')
+     await click(b,'Simpan catatan')
+     await b.locator('.routeSteps').getByText(/Masih menunggu/).waitFor()
+     await b.reload()
+     await b.locator('.routeSteps').getByText(/Masih menunggu/).waitFor()
+     assert.equal(await b.locator('.routeSteps li[data-state=done]').count(),2)
+     await click(b,'Catat perkembangan')
+   }
+   assert.equal(await b.locator('.routeSteps li[aria-current=step]').count(),1)
+   await b.getByRole('checkbox',{name:'Tahap ini sudah selesai'}).check()
+   if(j===2)await snap(b,'tahap-aktif')
+   await b.locator('[name=note]').fill(['Penyusunan rancangan selesai.','Harmonisasi telah dilaksanakan.','Fasilitasi selesai.','Dokumen ditandatangani.','Pergub ditetapkan.'][j])
+   if(j===4)await b.locator('[name=pdf]').setInputFiles(file)
+   await submit(b)
+   await b.waitForSelector('.routeSteps li:nth-child('+(j+1)+')[data-state=done]')
+ }
+ await click(b,'Arsipkan ke Perda/Pergub')
+ await b.locator('[name=number]').fill('101')
+ await b.locator('[name=kind]').selectOption('Pergub')
+ await b.locator('[name=visibility]').selectOption('Terbit')
+ await submit(b)
+ await b.waitForSelector('.catalog .item')
+ await o.reload()
+ await o.waitForSelector('.trackDetail .actionBox')
+ assert.equal(await o.locator('.routeSteps').count(),0)
+ await snap(o,'alur-opd',390)
+ console.log('UI OK: OPD PDF, correction, new version, approval, print, 5 stages, archive, OPD visibility')
+ assert.deepEqual(errors,[])
+ }catch(e){
+  for(const context of browser.contexts())for(const p of context.pages())console.log((await p.locator('body').innerText()).slice(-430))
+  throw e
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
+

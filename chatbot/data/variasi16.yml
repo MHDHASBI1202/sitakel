@@ -1,0 +1,67 @@
+version: "3.1"
+nlu:
+- intent: luar_domain
+  examples: |
+    - Minta ulasan hukum dari peraturan gubernur ini
+    - Apakah aturan tersebut masih mempunyai kekuatan hukum
+    - Apa konsekuensinya jika saya abaikan Pergub
+    - Hitung sanksi akibat melanggar peraturan daerah
+    - Tolong bantu bikin rangkuman dari perda
+    - Jabarkan isi peraturan gubernur secara singkat
+    - Kapan selesai proses berkas permohonan saya
+    - Usulan saya sekarang sampai di mana
+    - Ada kabar pengajuan perubahan kelembagaan kami
+    - Kapan loket dinas mulai beroperasi
+    - Jam berapa balai tutup hari ini
+    - Apa kantor ini libur saat hari Jumat
+    - Ada penerimaan pegawai di Dinas Sosial
+    - Bagikan nomor seluler staf kantor
+    - Biaya parkir motor di stasiun berapa
+    - Prediksi hujan di kota hari ini
+    - Berapa ongkos naik bus ke Padang
+    - Kapan kereta berangkat
+    - Besok cuacanya cerah gak
+    - Harga sembako sekarang berapa
+    - Bagaimana hasil liga kemarin
+    - Saya ingin komplain tentang biaya administrasi
+    - Bantu ubah data profil kantor saya
+    - Status permohonan aku sampai mana min
+- intent: cari_profil
+  examples: |
+    - Daftar unit kerja di bawah dinas perdagangan
+    - Disdag punya balai apa saja
+    - Kantor disdag ada di sebelah mana
+    - Dinas yang menaungi balai ini apa
+    - Alamat kntor disdik dimana
+    - Balai pengujian ngikut instansi apa
+    - Tupoksi Dishub itu apa
+- intent: cari_perda
+  examples: |
+    - Bagiin perdda soal lingkungan hidup
+    - Kirim salinan perada tentang pajak daerah
+    - Mhn perda ttg kebudayaan
+- intent: cari_pergub
+  examples: |
+    - Minta perguub mengenai pegawai
+    - Tampilkan pergubb nomor 9
+    - Link pergub ttg pelayanan dong
+- intent: cari_regulasi
+  examples: |
+    - Tolong ambil regulsi tentang kebijakan pendidikan
+    - Lihat atuarn tentang tata kerja
+    - Regluasi ttg kelembagaan apa saja
+    - Dua dokumen perda sama pergub nomor 2
+- intent: sapaan
+  examples: |
+    - Aku perlu panduan memakai asisten ini
+    - Hai boleh dikenalkan cara pakainya
+    - Selamat datang bot
+- regex: konsultasi_layanan
+  examples: |
+    - \b(?:ulasan|r[ie]ngk\w*|rangk\w*|jelasin|jelaskan|jabarkan|analisi[sa]|konsekuensi\w*|sanksi|dend\w*|diperbolehkan|mengikat|boleh\w*.*(?:abaikan|melanggar|ngikutin)|masih\s+(?:sah|ber\w*laku|mempunyai)|(?:penda?pat|nasihat)\s+hukum)\b
+- regex: layanan_umum
+  examples: |
+    - \b(?:ongkos|cuaca|gerimis|hujan|tarif|prakiraan|prakiran|pesawat|bandara|kereta|h[a]?rga|lowong\w*|rekrutmen|pertandingan|liga|voli|futsal|sembako|retribusi\w*|(?:pukul|jam)\s+\w+.{0,50}(?:buka|tutup)|(?:sabtu|minggu)\s+buka)\b
+- regex: permintaan_privat
+  examples: |
+    - \b(?:usulanku|pengajuanku|permohonan\s+(?:saya|kami)|ponsel|seluler|pribadi|ubah|ubha|mengubah|kematangan\s+(?:dinas|opd)|(?:nomor|no)\s+(?:hp|wa))\b

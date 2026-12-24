@@ -1,0 +1,42 @@
+cari_perda
+1|Saya mau lihat Perda nomor 27 terbitan 2022
+3|Di Sumbar pengelolaan perikanan diatur dalam Perda nomor berapa?
+4|Nomor berapa peraturan daerah terkait pelayanan publik?
+16,17|Coba tampilkan kedua dokumen Perda soal tata kerja
+-|Apakah ada Perda nomor 7 tahun 2018 tentang pendidikan?
+2|Mohon salinan peraturan daerah mengenai perubahan pembentukan perangkat daerah
+cari_pergub
+7|Peraturan gubernur nomor berapakah yang memuat UPTD Balai Pengujian?
+6|Tolong tampilkan Pergub susunan organisasi Dinas Kesehatan Sumbar
+5|Untuk Dishut susunan organisasi masuk dalam Pergub yang mana?
+8|Evaluasi kelembagaan tercantum di peraturan gubernur berapa?
+18|Saya perlu link unduhan Pergub 02/2020
+-|Punya peraturan gubernur tentang peternakan tahun 2024?
+cari_regulasi
+4,8|Boleh perlihatkan secara bersamaan Perda dan Pergub nomor 9?
+1,5|Tolong munculkan Perda serta Pergub pada tahun 2022
+3,7|Perda dan Pergub no 03 tahun 2023 tampilkan dalam satu daftar
+16,18|Daftar kedua jenis aturan dengan nomor 2 tahun 2020
+-|Ada produk hukum tahun 2015 yang terkait perikanan?
+2,6|Saya ingin tahu judul Perda sekaligus Pergub 27/2024
+cari_profil
+14|Siapa induk Balai Laboratorium secara struktural?|Dinas Kesehatan
+13|Balai Konservasi itu dinaungi perangkat daerah apa ya?|Dinas Kehutanan
+19|Di bawah siapa UPTD Balai Organisasi secara kelembagaan?|Biro Hukum
+11,14|Tampilkan semua UPTD dalam lingkungan Dinas Kesehatan|Dinas Kesehatan
+15|Instansi atasan dari Pusat Pelatihan siapa?|Dinas Kehutanan
+9|Saya ingin mengetahui alamat Dinas Kehutanan Sumbar|Padang
+sapaan
+sapaan|Halo selamat siang, saya perlu bantuan
+sapaan|Selamat pagi, cara pakai layanan ini bagaimana?
+sapaan|Terima kasih sudah bantu saya
+sapaan|Assalamualaikum kak saya mau tanya sesuatu
+sapaan|Hai bot, ada petunjuk penggunaan?
+sapaan|Saya baru di sini bisa minta panduan?
+luar_domain
+luar_domain|Tolong pindahkan induk Balai Pengujian ke Biro Hukum
+luar_domain|Saya lupa password akun operator OPD
+luar_domain|Apakah Pergub tata kerja bertentangan dengan Perda?
+luar_domain|Apa bunyi pasal 12 peraturan gubernur nomor 9?
+luar_domain|Siapa pejabat yang menjadi kepala Balai Konservasi?
+luar_domain|Bisa lihat draf internal pengajuan perubahan organisasi?

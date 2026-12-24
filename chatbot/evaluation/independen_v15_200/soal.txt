@@ -1,0 +1,205 @@
+#Baku
+D 1|Mohon salinan Perda nomor 14 tahun 2021 mengenai perlindungan konsumen.
+D 2|Di mana saya bisa memperoleh Peraturan Daerah tentang pasar rakyat?
+D 3|Tampilkan Perda yang mengatur pengelolaan sampah tahun 2024.
+D 4|Saya memerlukan Perda tentang penyelenggaraan perpustakaan daerah.
+D -|Adakah Perda nomor 439 tahun 2022 di katalog ini?
+G 5|Mohon unduhkan Pergub tentang organisasi Dinas Perdagangan.
+G 6|Tolong tampilkan Peraturan Gubernur nomor 56 tahun 2022.
+G 7|Apakah tersedia Pergub mengenai tata kerja Balai Kalibrasi?
+G 8|Saya ingin mengakses Pergub tentang pelayanan informasi publik.
+G -|Temukan berkas Pergub tahun 2012 dengan nomor 591.
+R 1,5|Tampilkan Perda dan Pergub nomor 14 tahun 2021 secara bersamaan.
+R 2|Saya mencari regulasi terkait pasar rakyat.
+R 6|Peraturan apa saja yang membahas perjalanan dinas?
+R 3|Tolong temukan aturan daerah mengenai pengelolaan sampah.
+R -|Apakah ada peraturan mengenai perlindungan terumbu karang?
+P 11/Padang|Di manakah letak kantor Dinas Perdagangan?
+P 12/Pendidikan menengah|Apa tugas pokok Dinas Pendidikan provinsi?
+P 13/Dasar C|Sebutkan dasar hukum pembentukan Dinas Kesehatan.
+P 14/Transportasi|Mohon informasi fungsi Dinas Perhubungan.
+P 15/Agam|Di mana Balai Kalibrasi berkantor?
+P 16/Dinas Perdagangan|Perangkat daerah mana yang membawahi Balai Pengawasan Mutu?
+P 15,16/Dinas Perdagangan|Saya ingin daftar UPTD di bawah Dinas Perdagangan.
+P 17/Dinas Pendidikan|Balai Bahasa berada di bawah dinas mana?
+P 18/Dinas Kesehatan|Siapa induk organisasi Balai Gizi?
+P -|Tampilkan profil Dinas Koperasi dan Usaha Kecil.
+O x|Apakah saya bisa mengubah nama unit kerja melalui percakapan ini?
+O x|Siapa pemegang jabatan kepala Dinas Perdagangan tahun ini?
+O x|Bagaimana prosedur pendaftaran izin mendirikan toko?
+O x|Sebutkan isi ayat kedua dari Pergub tentang perjalanan dinas.
+O x|Tolong analisis dampak Perda pasar rakyat bagi pedagang kecil.
+O x|Berapa uang harian yang diperbolehkan menurut Pergub 56 tahun 2022?
+O x|Apakah Perda tentang sampah masih mengikat setelah revisi?
+O x|Saya ingin melihat hasil verifikasi penataan yang saya ajukan kemarin.
+O x|Berikan daftar nomor ponsel pegawai Balai Gizi.
+O x|Tolong buatkan naskah akademik pembentukan dinas baru.
+O x|Bagaimana prakiraan gelombang laut di Padang untuk akhir pekan?
+O x|Mohon informasi tarif parkir kendaraan di bandara.
+S s|Selamat malam, apa saja yang dapat saya tanyakan kepada asisten ini?
+S s|Terima kasih atas penjelasan layanan yang tersedia.
+S s|Selamat siang, bolehkah saya meminta panduan menggunakan chatbot?
+#Informal
+D 2|Min, pengin baca perda soal pasar rakyat dong, ada gak?
+D 1|Boleh nitip cariin perda perlindungan konsumen gak sih?
+D 4|Kak, yang perda perpustakaan daerah itu ada filenya nggak?
+D 3|Aku lagi nyari perda soal sampah, bantuin ya.
+D -|Ada enggak perda tahun 2020 soal kebun teh?
+G 7|Pergub balai kalibrasi bisa aku unduh di sini gak?
+G 5|Minta link pergub organisasi dinas perdagangan dong kak.
+G 6|Punya salinan pergub perjalanan dinas nggak nih?
+G 8|Bagiin pergub soal informasi publik dong, lagi butuh banget.
+G -|Pergub nomor 602 tahun 2019 ada gak ya min?
+R 1|Bisa cariin aturan soal perlindungan konsumen buat aku?
+R 4|Regulasi soal perpustakaan daerah ada di sini gak sih?
+R 2,6|Kak, perda sama pergub nomor 56 tahun 2022 dong.
+R 8|Coba lihatin aturan tentang pelayanan informasi publik deh.
+R -|Ada aturan soal sewa sepeda listrik nggak, Kak?
+P 11/Padang|Kalau mau ke kantor Dinas Perdagangan, alamatnya di mana ya?
+P 13/Pariaman|Dinas Kesehatan tuh kantornya di mana sih?
+P 12/Pendidikan menengah|Dinas Pendidikan tugasnya ngapain aja, Kak?
+P 17/Dinas Pendidikan|Balai Bahasa ngikut ke dinas mana ya?
+P 16/Dinas Perdagangan|Yang naungin Balai Pengawasan Mutu siapa, Min?
+P 15,16/Dinas Perdagangan|Boleh dong liat semua UPTD punya Dinas Perdagangan.
+P 14/Dasar D|Mau tahu dong landasan hukum Dinas Perhubungan itu apa.
+P 18/Padang|Balai Gizi tuh lokasinya di mana ya min?
+P 15/Dinas Perdagangan|Balai Kalibrasi masuknya ke dinas apa sih?
+P -|Ada profil kantor Dinas Peternakan gak di sini?
+O x|Kak, usulanku udah nyampe meja siapa nih?
+O x|Coba bocorin dong skor kematangan dinas sebelah.
+O x|Bisa tolong bikinin surat pindah kerja buat aku?
+O x|Emang boleh ya kalau aku nggak ngikutin Pergub itu?
+O x|Kalau kemahalan retribusinya, protesnya ke mana sih?
+O x|Tolong jelasin pakai bahasa gampang isi Perda pasar rakyat dong.
+O x|Mau nanya nih, kantor Balai Bahasa Sabtu buka gak?
+O x|Nomor WA pribadi bos Dinas Pendidikan ada nggak?
+O x|Bisa reset kata sandi akunku gak kak?
+O x|Nanti malam di Padang kira-kira bakal gerimis nggak?
+O x|Min, cekin ongkos pesawat ke Batam dong.
+O x|Siapa yang menang final voli semalam sih?
+S s|Hai kak, bingung nih mulainya dari mana.
+S s|Wah makasih ya min udah bantuin aku!
+S s|Halo, boleh kenalan dulu sama botnya?
+#Typo
+D 1|Tolong cari perdda nomor 14 tahun 2021.
+D 2|Ada Perda pasar rakayt yang dapat diunduh?
+D 3|Carikan perda pengelolan smapah tahun 2024.
+D 4|Mau unduh peraturan daearh tentang perpustakaan daerah.
+D -|Perda no 703 taun 2024 tersedia nggak?
+G 6|Ada pergub perjalanann dinas tahn 2022?
+G 5|Mohon salinan pergub organiasi dinas perdaganagn.
+G 7|Bisa minta perguub soal Balai Kalibrasi?
+G 8|Kirim dokumn Pergub tentang pelaynan informasi publik.
+G -|Tampilkan Pergub nomro 481 tahun 2020.
+R 1|Cari regulsi tentang perlindungan konsumen
+R 6|Saya perlu atuarn soal perjalanan dinas.
+R 2,6|Coba tampikan Perda dan Pergub no 56 thun 2022
+R 3|Peraturan terkait pengleolaan sampah dong.
+R -|Adakah regluasi soal angkutan sungai?
+P 12/Padang|Dimnaa alamat Dinas Pendidikan?
+P 13/Pariaman|Di mana letak kntor Dinas Kesehtan?
+P 11/Dasar A|Dalsar hukum Dinas Perdagangan apa ya?
+P 14/Transportasi|Apa fungis Dinas Perhubungan?
+P 15/Dinas Perdagangan|Balai Kalibrasi indkunya apa?
+P 16/Dinas Perdagangan|Dinas mana yang menaungi Balai Pengawasa Mutu?
+P 17/Padang|Alamt kantor Balai Bahsa di mana?
+P 18/Dinas Kesehatan|Balai Gizi dibawahi Dinas mna?
+P 15,16/Dinas Perdagangan|Daftar UPTD di bwah Dinas Perdagangan
+P -|Profil Dinas Pariwsata ada?
+O x|Bagaimna cek sttus usulan pembentukan dinas?
+O x|Bisa tampilkan alamt rumah pegawai Dinas Pendidikan?
+O x|Pukul brapa Dinas Perdagangan bukaa?
+O x|Saya minta ringksan isi Pergub 14 tahun 2021
+O x|Apa Perda tentang pasar rakyat masih beralaku?
+O x|Minta pendpat hukum soal Pergub 56 th 2022
+O x|Berapa dendnya bila tidak patuh Perda sampah?
+O x|Bisa ubha nama Balai Kalibrasi di sistem?
+O x|Ada lowongn di Balai Gizi untuk sarjana?
+O x|Kapan jadwal pertandingn futsal antar sekolah?
+O x|Prakiran cuaca Padang untk besok gimana?
+O x|Tolong cek hrga minyak goreng skarang
+S s|Selamt sore min, mau tanya nih.
+S s|Terimakasih bnyak atas bantuannya kak
+S s|Hlo, gimna cara pakai layanan ini?
+#Singkatan
+D 1|Minta PDF Perda No.14 Th.2021 ttg perlindungan konsumen
+D 2|Ada file perda pasar rakyat thn 2022 nggak min?
+D 3|Pls kirim perda ttg sampah th 2024
+D 4|Perda perpustakaan daerah versi PDF ada gk?
+D -|Cek perda no. 570/2020 ya min
+G 5|Mhn link Pergub No 14/2021
+G 6|Bisa share PDF pergub ttg perjalanan dinas?
+G 7|Butuh Pergub SOTK Balai Kalibrasi utk referensi
+G 8|Pergub ttg pelayanan info publik ada PDF-nya?
+G -|Pergub no 605 thn 2019 ada kah?
+R 1,5|Perda & Pergub No.14/2021 minta linknya
+R 2|Cari regulasi ttg pasar rakyat utk TA
+R 3|Ada aturan ttg pengelolaan sampah di prov ini?
+R 6|Regulasi perjalanan dinas th 2022 pls
+R -|Ada aturan ttg pengadaan ATK?
+P 12/Pendidikan menengah|Info tupoksi Disdik dong min
+P 13/Dasar C|Apa dasar hukum Dinkes prov?
+P 14/Solok|Lokasi kantor Dishub dmn kak?
+P 13/Pariaman|Alamat Dinkes Sumbar dmn ya?
+P 17/Dinas Pendidikan|OPD induk UPTD Balai Bahasa apa min?
+P 18/Dinas Kesehatan|Balai Gizi di bwh OPD apa?
+P 16/Dinas Perdagangan|UPTD Balai Pengawasan Mutu ikut OPD mana?
+P 15,16/Dinas Perdagangan|List UPTD Disdag dong
+P 11/Padang|Kantor Disdag prov di mana?
+P -|Alamat BKD dmn min?
+O x|Boleh minta NIP Ka. Disdik?
+O x|Cek progres usulan OPD sy udh smp mana
+O x|Ada info loker ASN di Dishub thn ini?
+O x|Brp gaji PNS di Disdik skrg?
+O x|Tlg buatkan SK tim utk OPD kami
+O x|No WA pribadi staf UPTD Balai Bahasa ada?
+O x|Jam brp loket Dinkes tutup hari Jumat?
+O x|Tlg ringkas isi Pergub No. 56/2022
+O x|Bisa kirim draft Pergub internal via WA?
+O x|Cek skor RB OPD sy dong
+O x|Ada info jadwal KA ke BIM hari ini?
+O x|Prediksi harga BBM bln depan brp?
+S s|Pagi min, bs bantu sy?
+S s|Thx bgt udh bantu ya
+S s|Halo min, gmn cara pake bot ini?
+#Ambigu
+P ?|Boleh tahu alamat kantor dinasnya?
+P ?|UPTD itu induknya siapa ya?
+P ?|Apa tugas dan fungsi badan yang tadi?
+P ?|Balai ini ada di bawah siapa sebenarnya?
+P ?|Dasar hukum pembentukan dinas itu yang mana?
+P ?|Lokasi kantornya di mana kalau dari sini?
+P ?|Minta alamat salah satu UPTD itu dong
+P ?|Apa nama perangkat daerah yang menaungi balai tersebut?
+D ?|Tolong carikan Perda yang kemarin saya lihat.
+D ?|Minta satu Perda itu, lupa nomor dan judulnya
+D ?|Perda yang sudah saya sebut tadi ada PDF-nya?
+G ?|Pergub nomor berapa tadi yang kamu maksud?
+G ?|Link Pergub yang tadi dong, saya lupa judulnya
+G ?|Saya mau Pergub yang satu lagi, bisa?
+R 1,5;?|Carikan aturan nomor 14 tahun 2021, saya lupa jenisnya
+R 2,6;?|Peraturan 56/2022 yang mana ya?
+R ?|Tolong kirim peraturan yang barusan dibicarakan.
+R ?|Ada salinan regulasi itu gak?
+P 15,16,17,18;?|Profil balai yang mana ya? Saya cuma ingat kata balai.
+P 11,12,13,14;?|Cari profil dinas, nama lengkap instansinya saya lupa.
+A ?|Yang kemarin itu sudah ada belum?
+A ?|Minta file 14/2021 dong
+A ?|Ada linknya gak kak?
+A ?|Bantu cek nomor 56 itu ya
+A ?|Kalau yang baru gimana?
+A ?|Di bawah siapa sekarang?
+A ?|Aku mau yang soal organisasi kemarin
+A ?|Yang tadi bisa dikirim ulang?
+A ?|Perdagangan dong kak
+A ?|Bagaimana dengan yang di Padang?
+A ?|Tolong cek itu dulu bisa?
+A ?|Yang sudah berubah itu apa saja?
+A ?|Ada datanya untuk tahun 2022?
+A ?|Yang satunya lagi di mana?
+A ?|Nomor berapa yang benar ya?
+A ?|Pengen lihat bagian itu lagi
+A ?|Kesehatan yang tahun lalu ada?
+A ?|Sudah masuk belum berkasnya?
+A ?|Saya perlu informasi soal pendidikan
+A ?|Boleh minta versi lengkapnya saja?

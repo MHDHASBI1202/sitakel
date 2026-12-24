@@ -1,0 +1,83 @@
+version: "3.1"
+nlu:
+- regex: pelacakan_internal
+  examples: |
+    - \b(?:posisi|status|tahap\w*|progres\w*|perkembangan|lacak\w*|tracking|sampai mana|sudah di mana)\b.{0,65}\b(?:usulan\w*|pengajuan\w*|permohonan\w*|berkas saya|proposal saya)\b
+    - \b(?:usulan\w*|pengajuan\w*|permohonan\w*|berkas saya)\b.{0,60}\b(?:posisi\w*|status\w*|tahap\w*|progres\w*|perkembangan\w*|sampai mana|sudah di mana)\b
+- regex: penilaian_hukum
+  examples: |
+    - \b(?:menggugat|gugat|digugat|mengajukan gugatan|mengajukan keberatan|menggugatnya|keberlakuan|berlaku|berlakunya|dicabut|kedaluwarsa|sudah batal|masih aktif|masih sah)\b
+- regex: permintaan_ringkasan
+  examples: |
+    - \b(?:ringkas\w*|meringkas|rangkum\w*|merangkum|intisari|simpulkan|kesimpulan|jelaskan isi|poin penting|pokok isi)\b
+- regex: info_harian
+  examples: |
+    - \b(?:jadwal|tiket|tarif|jam berangkat|keberangkatan|kapan)\b.{0,45}\b(?:penerbangan|pesawat|kereta|kapal|bus|pertandingan|laga|bola|liga|turnamen)\b
+    - \b(?:prakiraan|ramalan|prediksi|perkiraan|besok|lusa|hari ini|nanti|bakal|kapan)\b.{0,50}\b(?:cuaca|hujan|suhu|panas|mendung|harga)\b
+    - \b(?:cuaca|hujan|suhu|harga|pertandingan|penerbangan|pesawat|kereta|laga)\b.{0,50}\b(?:besok|sekarang|hari ini|tadi|nanti|malam ini|pekan ini|minggu depan|bulan depan|kapan|jam berapa|berapa)\b
+    - \b(?:siapa|siapakah|tim mana|negara mana)\b.{0,50}\b(?:juara|pemenang|memenangkan|menang|meraih medali)\b
+- regex: dasar_instansi
+  examples: |
+    - ^(?!.*\b(?:pasal|ayat|perda|pergub|regulasi|peraturan|aturan)\b).*\b(?:dasar|landasan|payung)\s+hukum\w*\b
+- intent: luar_domain
+  examples: |
+    - cek posisi usulan perubahan organisasi kami
+    - saya mau melacak pengajuan penataan unit
+    - berkas saya sudah sampai mana
+    - pengajuan saya sedang di tahap apa
+    - bagaimana perkembangan permohonan pembentukan uptd
+    - lihat status usulan dinas sosial sekarang
+    - mohon saran untuk menggugat keputusan dinas
+    - apakah saya boleh menggugat pergub nomor 4
+    - bisakah peraturan daerah itu digugat
+    - ingin mengajukan gugatan terhadap pemerintah daerah
+    - cara mengajukan keberatan terhadap peraturan gubernur
+    - pergub 11 tahun 2022 berlaku hingga kapan
+    - sampai kapan perda ini berlaku
+    - apakah peraturan daerah nomor 5 masih aktif
+    - kapan berlakunya peraturan gubernur ini
+    - apakah perda tentang pelayanan publik sudah dicabut
+    - bantu ringkaskan peraturan gubernur tentang susunan organisasi
+    - tolong rangkum isi perda pengelolaan sampah
+    - minta intisari peraturan daerah tentang pendidikan
+    - ringkas peraturan gubernur nomor 25 tahun 2023
+    - apa poin penting pergub tentang uptd
+    - buatkan kesimpulan dari regulasi ini
+    - carikan jadwal kereta ke bandung
+    - kapan penerbangan dari padang ke medan
+    - ada tiket pesawat untuk besok
+    - jam berangkat kapal ke mentawai
+    - cuaca padang hari ini gimana
+    - saya perlu prakiraan hujan di bukittinggi
+    - besok bakal panas atau mendung
+    - berapa suhu kota solok hari ini
+    - prediksi harga cabai minggu depan
+    - harga minyak goreng sekarang berapa
+    - berapa harga beras hari ini
+    - jam berapa pertandingan liga malam ini
+    - ada jadwal laga sepak bola akhir pekan
+    - kapan turnamen bulu tangkis dimulai
+    - tim mana yang bertanding tadi malam
+    - siapakah juara liga inggris musim lalu
+    - siapa pemenang kejuaraan badminton
+    - negara mana yang meraih medali emas
+    - siapa yang memenangkan piala dunia sepak bola
+- intent: cari_profil
+  examples: |
+    - kak dasar hukum dinkes apa
+    - carikan dasar hukum dinas sosial
+    - saya mau tahu landasan hukum dishub
+    - payung hukum dinas kehutanan apa ya
+    - dasar hukum pembentukan biro organisasi
+    - saya butuh dasar hukum uptd balai pengujian
+    - dasar hukumnya disdik apa
+    - tolong lihat landasan hukum dari badan kepegawaian
+- intent: cari_pergub
+  examples: |
+    - cari pergub tentang harga pangan
+    - minta pergub terkait tata cara pengajuan usulan
+- intent: cari_perda
+  examples: |
+    - tampilkan perda tentang harga bahan pokok
+    - cari perda mengenai transportasi laut
+

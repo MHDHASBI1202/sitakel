@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from 'forms.html' import csrf,pdf,search with context %}{% block body %}
+<small>{{g.user.org}}</small><h1>Penataan kelembagaan</h1>
+<details class="card"><summary>＋ {{'Catat pengajuan' if g.biro else 'Ajukan draf'}}</summary><form method="post" enctype="multipart/form-data">{{csrf()}}
+{% if g.biro %}<label>OPD<select name="owner">{% for o in orgs %}<option value="{{o.login}}">{{o.org}}</option>{% endfor %}</select></label>{% endif %}
+<label>Jenis usulan<select name="kind">{% for kind in flows %}<option>{{kind}}</option>{% endfor %}</select></label><label>Judul usulan<input name="title" required></label><label>Ringkasan<textarea name="summary" required></textarea></label>
+<div class="grid">{{pdf('Draf PDF')}}{{pdf('Lampiran PDF (opsional)',false,'extra')}}</div><button>Kirim pengajuan</button></form></details>
+{{search(q,'Cari pengajuan, OPD, atau status')}}<h2>{{rows|length}} pengajuan</h2>
+{% for c in rows %}<section><div class="row"><small>#{{c.id}} · {{c.org}} / {{c.kind}}</small><span>{{c.status}}</span></div><h2><a href="/penataan/{{c.id}}">{{c.title}} →</a></h2></section>{% else %}<section>Belum ada pengajuan yang sesuai.</section>{% endfor %}{% endblock %}

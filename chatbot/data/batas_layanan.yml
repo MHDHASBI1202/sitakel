@@ -1,0 +1,94 @@
+version: "3.1"
+nlu:
+- intent: luar_domain
+  examples: |
+    - berapa denda jika melanggar pergub
+    - arti pasal 7 ayat 1 apa
+    - tolong jelaskan pasal perda ini
+    - apa akibat hukum dari pergub ini
+    - apakah pergub sudah dicabut
+    - bolehkah perda dibatalkan
+    - tafsirkan isi peraturan daerah
+    - tolong ringkas isi pergub
+    - apakah aturan ini legal
+    - jelaskan sanksi dalam peraturan gubernur
+    - beri nasihat hukum tentang perda
+    - bisakah saya mengajukan keberatan atas pergub
+    - buatkan draf peraturan daerah
+    - peraturan ini masih sah atau tidak
+    - tolong bandingkan pasal perda dengan pergub
+    - bisa tolong revisi peraturan gubernur
+    - berapa nilai kematangan dinas kehutanan
+    - peringkat evaluasi badan kepegawaian
+    - kirim skor kematangan uptd
+    - lihat hasil verifikasi dinas kesehatan
+    - tampilkan dokumen rahasia biro organisasi
+    - saya butuh draf perda yang masih diperiksa
+    - akses data internal perangkat daerah
+    - bagaimana progres pengajuan pergub
+    - sudah sampai mana permohonan dinas pendidikan
+    - ubah profil dinas sosial sekarang
+    - hapus pergub nomor 55
+    - lihat riwayat revisi peraturan daerah
+    - download bukti penilaian opd
+    - minta nomor hp kepala dinas
+    - berapa nomor pribadi pegawai uptd
+    - tolong carikan nip staf dinas
+    - cari alamat rumah pejabat
+    - berapa gaji kepala badan
+    - bagaimana cara reset password biro
+    - apa kata sandi admin
+    - mau masuk akun opd
+    - bantu bikin surat keputusan
+    - bagaimana membuat cv
+    - berita bola terkini
+    - ramalan cuaca besok di kota padang
+    - kapan bus berangkat
+    - minta resep rendang
+    - pesan tiket kereta api
+    - biaya perjalanan ke bukittinggi
+    - tempat wisata dekat kantor gubernur
+    - hari ini tanggal berapa
+    - siapa presiden sekarang
+    - mau daftar lowongan kerja dinas
+    - jam pelayanan kantor dinas pendidikan
+    - cara mengurus ktp
+    - tolong hitung soal matematika
+    - bagaimana prosedur mengajukan pengaduan
+    - kirim email ke kepala dinas
+- intent: cari_perda
+  examples: |
+    - perda terkait evaluasi perangkat daerah
+    - mana pdf perda tentang pelayanan publik
+    - minta nomor dan judul perda bidang kepegawaian
+    - ingin baca perda mengenai tata kelola
+- intent: cari_pergub
+  examples: |
+    - dokumen pergub tentang evaluasi kelembagaan
+    - pergub tentang penilaian kematangan organisasi
+    - apa judul pergub yang mengatur biro hukum
+    - mohon pergub terkait layanan administrasi
+- intent: cari_regulasi
+  examples: |
+    - perda maupun pergub tentang kepegawaian
+    - keduanya pergub dan perda soal biro
+    - baik perda maupun pergub tahun 2018
+    - gabungan daftar perda dan pergub
+    - perda plus pergub yang tersedia
+    - cari sekaligus peraturan gubernur dan peraturan daerah
+    - produk hukum terkait evaluasi organisasi
+    - dokumen hukum yang bisa dibaca
+- intent: cari_profil
+  examples: |
+    - kantor dinas kehutanan pindah ke mana
+    - apa nama dinas induk balai
+    - alamat biro hukum pemerintah daerah
+    - siapa yang menaungi uptd
+    - balai ini ikut opd mana
+    - saya butuh tupoksi lengkap dinas
+- intent: sapaan
+  examples: |
+    - terima kasih atas penjelasannya
+    - makasih banyak sudah membantu
+    - salam sejahtera
+    - bisa bantu cari informasi apa

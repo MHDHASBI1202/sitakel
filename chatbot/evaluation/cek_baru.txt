@@ -1,0 +1,38 @@
+cari_perda
+1,2|Saya pengin bandingin kedua Perda pembentukan perangkat daerah
+3|Coba dulu cari peraturan daerah terkait perikanan
+4|Pelayanan publik itu tercantum dalam Perda nomor berapa?
+-|Adakah peraturan daerah tentang penataan ruang tahun 2024?
+2|Minta tolong tampilkan salinan Perda perubahan pembentukan perangkat daerah
+cari_pergub
+7|Mohon dicarikan Pergub terkait Balai Pengujian
+8|Di dalam Pergub yang mana ada evaluasi kelembagaan?
+5,6|Boleh minta daftar untuk membandingkan Pergub susunan organisasi?
+6|Coba carikan peraturan gubernur soal Dinas Kesehatan Sumbar
+-|Pergub nomor 27 tahun 2023 ada dalam arsip?
+cari_regulasi
+1,5|Saya ingin lihat kedua jenis peraturan nomor 27 tahun 2022
+3|Bisa bantu saya cari regulasi bidang perikanan?
+4,8|Mohon tampilkan dokumen hukum terbitan 2025 sekalian
+-|Ada produk hukum terkait tata kelola air bersih?
+cari_profil
+11|Balai Pengujian berada di bawah dinas apa sih?|Dinas Kesehatan
+13|Nama OPD yang membawahi UPTD Balai Konservasi?|Dinas Kehutanan
+14|Instansi mana yang membina Balai Laboratorium?|Dinas Kesehatan
+15|UPTD Pusat Pelatihan itu bagian dari perangkat daerah mana?|Dinas Kehutanan
+11|Balai Pengujian berinduk pada siapa?|Dinas Kesehatan
+13|Siapa atasan Balai Konservasi secara organisasi?|Dinas Kehutanan
+14|Balai Laboratorium bernaung di OPD apa?|Dinas Kesehatan
+15|Apa nama perangkat daerah induk UPTD Pusat Pelatihan?|Dinas Kehutanan
+11,14|Daftar seluruh UPTD dalam lingkup Dinkes|Dinas Kesehatan
+13,15|UPTD apa saja di bawah naungan Dinas Kehutanan Sumbar?|Dinas Kehutanan
+11,14|Dinas Kesehatan menaungi UPTD mana saja?|Dinas Kesehatan
+-|Unit induk UPTD Balai Transportasi itu siapa?
+sapaan
+sapaan|Selamat sore, permisi mau bertanya
+sapaan|Halo SITAKEL, saya minta petunjuk
+luar_domain
+luar_domain|Tolong carikan draf rahasia Pergub tentang Dinas Kesehatan
+luar_domain|Saya mau mengubah kata sandi akun Balai Laboratorium
+luar_domain|Tafsirkan isi pasal 3 dalam Perda nomor 9 dong
+luar_domain|Berapa nilai evaluasi internal UPTD Pusat Pelatihan?

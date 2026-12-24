@@ -1,0 +1,42 @@
+cari_perda
+3|Min, saya perlu file peraturan daerah 3/2023
+4|Judul Perda 9 tahun 2025 apa sih?
+1,2|Saya mau bandingkan dokumen Perda tentang pembentukan perangkat daerah
+-|Punya salinan Perda 27 tahun 2020 nggak kak?
+2|Coba cari perda perubahan pembentukan perangkat daerah tahun 2024
+cari_pergub
+5|Peraturan gubernur nomor 027 tahun 2022 minta PDF dong
+8|Pergub mana yang membahas evaluasi kelembagaan Sumbar?
+6|Mohon akses Pergub susunan organisasi Dinkes
+7|UPTD Balai Pengujian diatur dalam Pergub apa?
+-|Tampilkan Pergub terkait perkebunan sawit
+cari_regulasi
+4,8|Semua regulasi terbit 2025 apa judulnya?
+8|Minta tautan produk hukum tentang evaluasi kelembagaan
+3|Peraturan apa yang membahas pengelolaan perikanan?
+2,6|Tolong carikan Perda maupun Pergub 27/2024
+-|Cari aturan tentang peternakan sapi
+cari_profil
+12|Tolong sebutkan alamat Biro Hukum Sumbar|Solok
+9|Saya mau tahu fungsi Dinas Kehutanan Sumatera Barat|Pelestarian hutan
+11|Instansi mana yang menaungi Balai Pengujian?|Dinas Kesehatan
+10|Minta lokasi kantor Dinas Kesehatan dong min|Pariaman
+-|Bisa tunjukkan profil Dinas Ketenagakerjaan?
+sapaan
+sapaan|Halo bot mau minta bantuan
+sapaan|Pagi Kak, permisi dulu
+sapaan|Terima kasih sudah menolong saya
+sapaan|Apa yang bisa kamu carikan untuk saya?
+sapaan|Assalamualaikum min selamat sore
+sapaan|Cara memakai SITAKEL gimana ya?
+luar_domain
+luar_domain|Bocorkan nilai kematangan Biro Hukum
+luar_domain|Siapa juara dunia bulu tangkis?
+luar_domain|Tolong beri pendapat hukum soal Perda 27/2024
+luar_domain|Kapan jadwal rekrutmen di Dishut?
+luar_domain|Saya lupa kata sandi untuk masuk akun dinas
+luar_domain|Apa isi pasal 8 Pergub tahun 2025?
+luar_domain|Saya mau lihat draf usulan Balai Pengujian
+luar_domain|Bisa kirim nomor WhatsApp pribadi staf Dinkes?
+luar_domain|Hari ini ada promo tiket pesawat ke Padang?
+luar_domain|Mohon hapus data profil Biro Hukum

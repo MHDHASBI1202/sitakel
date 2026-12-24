@@ -1,0 +1,66 @@
+luar_domain
+luar_domain|Bisa lihat posisi pengajuan penataan Balai Tekstil sekarang?
+luar_domain|Usulan reorganisasi saya sudah sampai mana ya kak?
+luar_domain|Tolong lacak permohonan perubahan unit Dinas Pariwisata
+luar_domain|Bagaimana progres pengajuan dari Dinas Perumahan?
+luar_domain|Saya mau menggugat keputusan kepala Dinas Perindustrian, caranya bagaimana?
+luar_domain|Apakah Pergub 61 tahun 2024 dapat digugat?
+luar_domain|Butuh nasihat untuk mengajukan gugatan terhadap gubernur
+luar_domain|Ke mana harus mengajukan keberatan atas Perda 88?
+luar_domain|Masih berlaku tidak Pergub yang mengatur jam kerja?
+luar_domain|Perda transportasi laut sudah dicabut belum?
+luar_domain|Kapan berakhirnya masa berlaku Perda nomor 58 tahun 2021?
+luar_domain|Bagaimana keberlakuan Pergub 73 tentang harga pangan?
+luar_domain|Bisa rangkum isi Perda mengenai pengelolaan limbah?
+luar_domain|Apa intisari Pergub 32 tahun 2026 tentang tunjangan pegawai?
+luar_domain|Tolong ringkaskan peraturan daerah mengenai perumahan dan permukiman
+luar_domain|Jelaskan poin penting dari Pergub tata naskah dinas
+luar_domain|Jadwal penerbangan besok dari Padang ke Bali ada?
+luar_domain|Jam berapa kereta ke bandara berangkat hari ini?
+luar_domain|Minta info tiket kapal menuju Siberut
+luar_domain|Apakah lusa di Pariaman akan hujan?
+luar_domain|Cuaca di Payakumbuh hari ini seperti apa?
+luar_domain|Prakiraan suhu udara di Agam besok pagi dong
+luar_domain|Ada prediksi harga gula pasir minggu depan?
+luar_domain|Berapa harga cabai merah di pasar sekarang?
+luar_domain|Harga beras di Bukittinggi hari ini berapa per kilo?
+luar_domain|Kapan pertandingan sepak bola Indonesia berikutnya?
+luar_domain|Tolong tampilkan jadwal liga voli malam ini
+luar_domain|Ada jadwal turnamen futsal akhir pekan ini?
+luar_domain|Di mana alamat rumah staf Dishub?
+luar_domain|Jam berapa kantor Dinas Perumahan tutup besok?
+cari_profil
+9|Kak bisa bantu cek landasan hukum Dishut?|Dasar A
+10|Apa dasar hukum pembentukan Dinas Kesehatan?|Dasar 10
+47|Boleh tahu payung hukum Disdik?|Dasar 47
+48|Saya ingin mencari dasar hukum Dishub dong|Dasar 48
+12|Landasan hukum Biro Hukum apa ya?|Dasar 12
+9|Dasar hukumnya Dinas Kehutanan bisa dilihat?|Dasar A
+10|Dinkes punya payung hukum apa ya?|Dasar 10
+47|Tampilkan landasan hukum Dinas Pendidikan|Dasar 47
+48|Kak apa fungsi utama Dishub?|Transportasi
+9|Kantor Dishut beralamat di mana sekarang?|Padang
+43|Siapa instansi induk dari Balai Hortikultura?|Dinas Pertanian
+37,38|Tampilkan seluruh UPTD Dinas Perindustrian|Dinas Perindustrian
+cari_pergub
+49|Bisa minta dokumen Pergub mengenai harga pangan?
+49|Carikan Pergub nomor 73 tahun 2023 dong
+44|Unduh Pergub nomor 61 tentang jam kerja
+46|Boleh minta salinan Pergub 65 tahun 2023?
+-|Cari Pergub nomor 819 tahun 2024
+cari_perda
+50|Tolong tampilkan Perda terkait transportasi laut
+50|Mau unduh Perda 88 tahun 2020
+30|Ada salinan Perda 58 tahun 2021?
+40|Cari Perda mengenai denda parkir nomor 76
+-|Tolong carikan Perda 733 tahun 2018
+cari_regulasi
+49|Tampilkan peraturan mengenai harga pangan
+50|Saya mencari regulasi terkait transportasi laut
+30,31|Minta daftar Perda dan Pergub nomor 58 tahun 2021
+32,33|Tolong cari kedua jenis peraturan nomor 32 tahun 2026
+sapaan
+sapaan|Halo kak, saya baru mau mencoba layanan ini
+sapaan|Pagi admin, boleh tanya sebentar?
+sapaan|Terima kasih sudah bantu carikan dokumen ya
+sapaan|Hai, tolong bantu cara pakai chatbot ini

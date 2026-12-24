@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% from 'forms.html' import csrf,pdf,law as archive with context %}{% block body %}
+<a href="/penataan">← Semua pengajuan</a><h1>{{c.title}}</h1><div class="row"><small>#{{c.id}} · {{c.org}} / {{c.kind}}</small><span>{{c.status}}</span></div><p>{{c.summary}}</p>
+<div class="columns"><div>
+{% if stages %}<section><h2>{{c.flow}}</h2>{% for stage in stages %}<p class="{{'complete' if loop.index<=c.step else 'future'}}">{{'✓' if loop.index<=c.step else loop.index}} &nbsp; {{stage}}</p>{% endfor %}</section>{% endif %}
+{% if c.status=='Perlu perbaikan' %}<aside>{{events[0].note}}</aside>{% endif %}
+{% if g.biro and c.status not in ['Perlu perbaikan','Selesai'] or not g.biro and c.status=='Perlu perbaikan' %}
+<section><form method="post" enctype="multipart/form-data">{{csrf()}}<input type="hidden" name="rev" value="{{c.rev}}">
+{% if not g.biro %}{{pdf('Draf revisi')}}<label>Catatan revisi<textarea name="note"></textarea></label><button name="action" value="Kirim revisi">Kirim revisi</button>
+{% elif c.status=='Menunggu pemeriksaan' %}<h2>Periksa draf</h2><label>Catatan untuk OPD<textarea name="note" placeholder="Wajib untuk permintaan perbaikan"></textarea></label>
+<button class="outline" name="action" value="Minta perbaikan">Minta perbaikan</button>
+<label>Proses lanjutan jika disetujui<select name="flow">{% for f in choices %}<option>{{f}}</option>{% endfor %}</select></label><button name="action" value="Setujui draf">Setujui draf</button>
+{% else %}{% set printing=c.status=='Draf disetujui' %}<h2>{{'Catat pencetakan' if printing else stages[c.step]}}</h2>
+<label>Tanggal<input type="date" name="day" min="{{events[0].day}}" max="{{g.today}}" value="{{g.today}}" required></label>
+{% if not printing %}<label>Catatan tahap<textarea name="note" required></textarea></label>{{pdf('Hasil akhir PDF' if c.step+1==stages|length else 'Bukti tahap (opsional)', c.step+1==stages|length)}}{% endif %}
+{% set act='Catat pencetakan' if printing else 'Simpan perkembangan' %}<button name="action" value="{{act}}">{{act}}</button>{% endif %}</form></section>
+{% elif g.biro and c.result and c.flow!='Persetujuan Mendagri' %}{% if law %}<section><a href="/arsip">Lihat arsip · {{'Terbit' if law.public else 'Draf'}} →</a></section>{% else %}<details class="card"><summary>Arsipkan ke Perda/Pergub</summary>{{archive(c)}}</details>{% endif %}
+{% elif not stages %}<section>{{'Menunggu revisi dari OPD.' if g.biro else 'Menunggu pemeriksaan Biro Organisasi.'}}</section>{% endif %}</div>
+<section><h2>Riwayat pengajuan</h2>{% set versions=events|selectattr('action','in',['Draf awal','Kirim revisi'])|list %}
+{% for e in events %}<article><small>{{e.day}} · {{e.actor}}</small><h3>{{e.action}}</h3>{{e.note or ''}}
+{% if e.pdf %}<p><a href="/pdf/{{e.pdf}}" target="_blank">{% if e in versions %}Draf versi {{versions|length-versions.index(e)}}{% else %}Dokumen tahap{% endif %} ↗</a></p>{% endif %}
+{% if e.extra %}<a href="/pdf/{{e.extra}}" target="_blank">Lampiran ↗</a>{% endif %}</article>{% endfor %}</section></div>{% endblock %}

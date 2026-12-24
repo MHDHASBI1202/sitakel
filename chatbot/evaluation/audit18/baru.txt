@@ -1,0 +1,200 @@
+D 1|Cari Perda perlindungan konsumen buat bahan rapat
+D 2|Bisa tunjukkan Perda tentang pasar rakyat, Pak?
+D 3|Tolong bagi tautan Perda pengelolaan sampah Sumbar
+D 4|Butuh Perda tentang perpustakaan daerah buat referensi
+D 1|Ada PDF Perda No. 014/2021 kah?
+D 2|Minta Perda no56 th2022 untuk dibaca
+D 3|Tampilkan Perda tahun 2024 nomor 036
+D 4|Yang nomor 75 tahun 2023 jenis Perda ada?
+D 1|Bu, perda perlindngan konsumen ada ndak
+D 2|Perdaa ttg psar rakyat dong
+D 3|Carikan perdda pengelolaan sampah min
+D 4|Perda penyelenggaraan perpustakan ada ga ya?
+D 1|Bagi file perda konsumen itu pak
+D 2|Mau unduh peraturan daerah pasar rakyat sumbar
+D 3|Sampah diatur Perda yang mana, kak?
+D 4|Peraturan daerah thn 2023 mengenai perpustakaan
+D 1|Permisi ada peraturan daerah no 14 th 2021?
+D 2|Tolong sebutkan judul perda 56/2022
+D 3|Min lihatkan Perda 36 ttg sampah
+D 4|Minta versi lengkap Perda 75/2023
+D -|Perda 14 tahun 2020 tersedia ga
+D -|Saya mencari Perda no 38 tahun 2025
+D -|Mana perda tentang peternakan sapi
+D -|Apakah Perda soal terminal bus sudah ada?
+D -|Perda 75/2024 di katalog ada kak
+D -|Kirim perda nomor 56 yang tentang konsumen
+D -|Perda nomor 109 tahun 2021 bu
+D -|Tolong cari peraturan daerah tentang pajak hotel
+D 3|Boleh tau Perda yang membahas sampah?
+D 2|Tolongin cari perda mengenai pasar rakyat ya min
+G 5|File Pergub tentang Dinas Perdagangan ada kak
+G 6|Mohon salinan pergub perjalanan dinas Sumbar
+G 7|Pergub yang mengatur tata kerja Balai Kalibrasi dong
+G 8|Lihat Pergub pelayanan informasi publik tahun 2024
+G 5|Pergub bernomor 014 tahun 2021
+G 6|Tolong unduhin pergub 056 th 2022
+G 7|Bu minta Pergub nomor 38/2025
+G 8|Boleh share Pergub nomor 69 thn 2024?
+G 5|Coba cek perguub organisasi dinas perdagangan
+G 6|Butuh pergubb soal perjalan dinas
+G 7|Link perggub balai kalibrasi ada?
+G 8|Saya mau pergub soal pelayann informasi publik
+G 5|Apa judul Pergub 14/2021 kak?
+G 6|Sumber Pergub perjalanan dinas ada ga ya
+G 7|Tolong tampilkan peraturan gubernur 38 thn 2025
+G 8|File PDF Pergub informasi publik min
+G 5|Mhn peraturan gubernur ttg organisasi dinas perdagangan
+G 6|Kak pergub tahun 2022 tentang perjalanan dinas
+G 7|Pergub SOTK balai kalibrasi bisa diunduh kah
+G 8|Ada peraturan gubernur mengenai informasi publik?
+G -|Pergub th 2023 no 38 ada linknya
+G -|Cari pergub tentang pajak hiburan kak
+G -|Pergub no 36 tahun 2024 dong pak
+G -|Kirim Pergub 69 tentang perjalanan dinas
+G -|Apakah ada Pergub pertambangan emas?
+G -|Pergub nomor 1001/2025 tersedia nggak
+G -|Tolong cari Pergub tahun 2019 tentang kalibrasi
+G -|Tampilkan pergub no 14 th 2022
+G 7|Liat Pergub tahun 2025 soal balai dong
+G 6|Bagiin Pergub ttg perjalanan dinas utk dibaca
+R 1,5|Cari Perda serta Pergub no14 th2021
+R 2,6|Dokumen hukum nomor 56/2022 dong
+R 3|Regulasi yang bahas pengelolaan sampah ada?
+R 4|Tampilkan aturan perpustakaan daerah min
+R 7|Cek regulasi tentang SOTK balai kalibrasi
+R 8|Kirim peraturan pelayanan informasi publik dong pak
+R 1|Aturan perlindungan konsumen tahun 2021 ada?
+R 5|Regulasi organisasi dinas perdagangan thn 2021
+R 2|Mau lihat aturan pasar rakyat th 2022
+R 6|Apa ada peraturan perjalanan dinas 2022?
+R 1,5|Minta dua jenis Perda dan Pergub tahun 2021
+R 2,6|Perda sama Pergub thn 2022 dong Bu
+R 3,8|Lihat regulasi tahun 2024 aja
+R 3,8|Mhn daftar Perda dan Pergub th 2024
+R 7|Punya peraturan no 38/2025 ga
+R 4|Tautan aturan no75 th2023 ya
+R -|Regulasi tahun 2003 dong
+R -|Ada peraturan mengenai pariwisata bahari ga
+R -|Minta aturan no 14 th 2025
+R -|Cari dokumen hukum soal pengelolaan pelabuhan
+P 11/Padang|Mau tau letak kantor Disdag Sumbar
+P 12/Padang|Boleh minta alamat kantor Disdik Bu?
+P 13/Pariaman|Kak Dinkes berkantor di mana sekarang
+P 14/Solok|Dishub tu lokasinya dmn kak
+P 15/Agam|Kalau Balai Kalibrasi alamatnya dimana pak?
+P 16/Solok|Balai Pengawasan Mutu ada di mana kantornya
+P 17/Padang|Info lokasi Balai Bahasa dong kak
+P 18/Padang|Boleh tau letak Balai Gizi provinsi?
+P 11/Padang|Dinas Perdagangan tempatnya di mana
+P 12/Padang|Kantor dinas pendidkan di mana bu
+P 13/Pariaman|Alamt dinas kesehatan sumbar dong min
+P 14/Solok|Di mana kntor Dinas Perhubungan Sumbar
+P 15/Agam|Mhn alamat Balai Kalibrsi
+P 16/Solok|Lihat alamat balai pengawasan mutu ya bu
+P 17/Padang|Balai bahasa tu berkedudukan di mana
+P 18/Padang|Letak kntor balai gizi dmn
+P 11/Pembinaan perdagangan|Apa fungsi Disdag Sumbar?
+P 12/Pendidikan menengah|Dinas Pendidikan tugas pokoknya apa, Pak?
+P 13/Kesehatan masyarakat|Tolong tampilkan tupoksi Dinkes ya
+P 14/Transportasi|Tupoksinya Dinas Perhubungan apa aja sih?
+P 11/Dasar A|Dasar hukum Disdag apa kak
+P 12/Dasar B|Tunjukkan landasan hukum Dinas Pendidikan
+P 13/Dasar C|Dasar pembentukan Dinkes apa ya?
+P 14/Dasar D|Mau lihat dasar hukum Dishub Sumbar
+P 15/Dinas Perdagangan|Balai Kalibrasi itu ikut OPD mana bu?
+P 16/Dinas Perdagangan|Balai Pengawasan Mutu berinduk ke siapa kak
+P 17/Dinas Pendidikan|Instansi mana yang menaungi Balai Bahasa?
+P 18/Dinas Kesehatan|OPD induknya balai gizi apa ya pak
+P 15/Dinas Perdagangan|Yang naungin Balai Kalibrasi tu siapa?
+P 16/Dinas Perdagangan|Siapa yang membina Balai Pengawasan Mutu
+P 17/Dinas Pendidikan|Balai bahasa dibawahi dinas mana ya min
+P 18/Dinas Kesehatan|Balai gizi ngikut ke opd apa
+P 15/Dinas Perdagangan|Tolong cek induk UPTD Balai Kalibrasi dong
+P 16/Dinas Perdagangan|Balai pengawasan mutu di bwh siapa?
+P 17/Dinas Pendidikan|Balai Bahasa masuk ke dinas apa pak?
+P 18/Dinas Kesehatan|Perangkat daerah yang membawahi Balai Gizi apa
+P 15,16|Daftar balai di bawah Dinas Perdagangan
+P 17|Lihat UPTD di bawah disdik sumbar
+P 18|UPTD apa saja yang dibawahi dinkes?
+P -|List UPTD di bawah Dishub dong
+P 15,16|Dinas Perdagangan menaungi UPTD apa saja?
+P 17|Tampilkan seluruh UPTD Dinas Pendidikan ya bu
+P 18|List uptd dinkes dong kak
+P 15,16|Semua UPTD Disdag apa aja
+P -|Di mana alamat Balai Air Bersih?
+P -|Tolong tampilkan profil Dinas Peternakan
+P -|Balai Hortikultura bernaung di bawah siapa?
+P -|Kantor Dinas Pangan ada di mana ya
+P -|Cari induk balai pemetaan provinsi
+P -|Minta tugas Dinas Energi dan Mineral
+O x|Kak kapan buka lowongan di Disdag
+O x|Cara mendaftar jadi staf kantor Dinkes gimana?
+O x|Aku ingin jadi pegawai Balai Bahasa harus ke mana
+O x|Ada rekrutmen tenaga honorer Dishub ga
+O x|Info cara melamar ke dinas perdagangan dong
+O x|Kapan pendaftaran CPNS Dinas Pendidikan
+O x|Min berapa gaji staf Balai Kalibrasi
+O x|Boleh minta kontak pribadi pejabat Dinas Perdagangan
+O x|Tampilkan NIP kepala Balai Bahasa
+O x|Alamat rumah kepala dinas pendidikan di mana
+O x|Berikan nomor telepon pegawai dinas perhubungan
+O x|Siapa pejabat yang menjabat di Balai Gizi?
+O x|Tolong ganti induk Balai Gizi jadi Dinas Perdagangan
+O x|Hapus profil balai kalibrasi sekarang
+O x|Upload dokumen rapat ke akun saya
+O x|Tolong revisi alamat kantor disdik
+O x|Tampilkan hasil evaluasi kematangan OPD saya
+O x|Cek pengajuan dinas saya di Biro Hukum ya
+O x|Udah disetujui belum usulanku kak
+O x|Saya lupa password akun dinas
+O x|Berapa sanksi untuk pelanggar Perda 36 tahun 2024
+O x|Terangkan isi pasal 8 Pergub perjalanan dinas
+O x|Bolehkah mengabaikan Perda tentang pengelolaan sampah?
+O x|Apakah Pergub nomor 38 tahun 2025 masih berlaku?
+O x|Tolong ringkas isi Perda Perlindungan Konsumen
+O x|Buatkan draf pergub tentang informasi publik
+O x|Butuh konsultasi hukum soal pajak daerah
+O x|Berapa biaya parkir di pasar hari ini
+O x|Harga cabai merah di Padang hari ini
+O x|Prakiraan cuaca Agam minggu depan gimana
+O x|Jam berapa kantor Disdik tutup besok
+O x|Dinkes buka hari Sabtu ga kak
+O x|Cara bayar pajak motor secara online
+O x|Pesawat ke Jakarta besok berangkat jam berapa?
+O x|Ada pengumuman beasiswa mahasiswa tahun ini?
+O x|Tolong buatkan surat permohonan pindah sekolah
+O x|Pukul berapa pelayanan Balai Kalibrasi dimulai
+O x|Apakah nomor WA pribadi kepala dinas boleh dibagikan
+O x|Bisa tolong ajukan izin usaha lewat bot ini
+O x|Berapa skor penilaian Dinas Pendidikan sekarang
+S s|Selamat malam admin, cara pakai chatbot gimana?
+S s|Halo SITAKEL boleh minta bantuan sebentar?
+S s|Pagi kak mau tanya sesuatu nih
+S s|Makasih min, informasinya berguna
+S s|Hai, apa yg bisa dibantu di sini?
+S s|Terima kasih ya Kak sudah dibantu
+S s|Butuh panduan asisten ini dong
+S s|Permisi admin saya baru pertama pakai chatbot
+S s|Halo min selamat siang juga
+S s|Thx ya min udah dibantuin
+A ?|Dinasnya yang mana itu tadi?
+A ?|Minta alamat unit itu aja
+A ?|Balai tu ikut dinas apa ya
+A ?|Yang di bawah OPD tadi apa?
+A ?|Alamat kantor yang saya maksud ada?
+A ?|Tolong cek siapa induknya ya kak
+A ?|Itu nama balainya apa ya?
+A ?|Bisa kirim Pergub yang barusan disebut?
+A ?|Saya lupa judul Perda yang kemarin
+A ?|Carikan peraturan yang tadi itu lagi pak
+A ?|Yang no 38 tu dokumen apa ya?
+A ?|File 56/2022 ada ga ya min
+A ?|Boleh minta link yang kemarin lagi?
+A ?|Aku cari itu yang tahun 2021 kak
+A ?|Tampilkan yang satunya lagi dong kak
+A ?|Tolong kasih tahu versi lengkapnya
+A ?|Kirim salinan yang tadi saya lihat
+A ?|Minta detailnya yang di Solok itu
+A ?|Yang mana tadi yg masih ada?
+A ?|Tolong cari dokumen tersebut ya

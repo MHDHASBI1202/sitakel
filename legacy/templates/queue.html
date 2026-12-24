@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}<small>BIRO ORGANISASI</small><h1>Evaluasi kematangan · {{g.today.year}}</h1>
+{% for r in rows %}<section class="row"><a href="/evaluasi/{{r.owner}}">{{r.org}} →</a><span>{{r.status}}</span></section>{% else %}<section>Belum ada penilaian yang dikirim OPD tahun ini.</section>{% endfor %}{% endblock %}

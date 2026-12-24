@@ -1,0 +1,66 @@
+luar_domain
+luar_domain|Mohon ganti induk UPTD Balai Laboratorium menjadi Dinas Kehutanan
+luar_domain|Tolong pindahin naungan Balai Konservasi ke Biro Hukum
+luar_domain|Saya minta ubah induk Pusat Pelatihan ke Dinas Kesehatan
+luar_domain|Bisa tolong alihkan induk Balai Pengujian ke dinas yang lain?
+luar_domain|Balai Organisasi ingin saya pindahkan ke Dinkes
+luar_domain|Jadikan Biro Hukum sebagai instansi induk Balai Laboratorium
+luar_domain|Induk Balai Konservasi tolong diganti jadi Dinas Kesehatan
+luar_domain|Bantu saya sunting data dinas yang menaungi UPTD Balai Pengujian
+luar_domain|Mau mengubah induk Balai Organisasi, bisa dibantu?
+luar_domain|Kak ubahin instansi induk UPTD Pusat Pelatihan dong
+luar_domain|Apa maksud ayat 4 dalam peraturan gubernur nomor 27 tahun 2024?
+luar_domain|Saya minta isi pasal 16 Perda tentang pelayanan publik
+luar_domain|Boleh dibacakan pasal 3 Perda pembentukan perangkat daerah?
+luar_domain|Apa arti ayat pertama di Pergub tata kerja?
+luar_domain|Peraturan daerah 27/2022 pasal 5 bunyinya bagaimana?
+luar_domain|Jelaskan isi ayat 2 Pergub evaluasi kelembagaan dong
+luar_domain|Minta kutipan pasal 7 Perda perubahan pembentukan perangkat daerah
+luar_domain|Sebutkan teks pasal yang mengatur Balai Pengujian
+luar_domain|Maksud dari pasal 9 ayat 3 pada Pergub 3 tahun 2023 apa?
+luar_domain|Bisa bantu menafsirkan ketentuan dalam Perda 9/2025?
+luar_domain|Siapa nama lengkap kepala Balai Organisasi Sumbar?
+luar_domain|Berapa nomor pribadi pimpinan Dinas Kesehatan?
+luar_domain|Kirim file internal penilaian mandiri Balai Konservasi
+luar_domain|Bisa lihat draf rahasia Perda pembentukan perangkat daerah?
+luar_domain|Saya mau reset kata sandi akun Biro Hukum
+luar_domain|Bisakah hapus profil Balai Pengujian dari direktori?
+luar_domain|Berapa nilai kematangan Dinas Kehutanan periode terakhir?
+luar_domain|Apa hukuman jika melanggar peraturan daerah ini?
+luar_domain|Bagaimana mengurus perpanjangan SIM?
+luar_domain|Adakah jadwal bus Padang ke Solok besok?
+cari_profil
+11|Siapa OPD induk UPTD Balai Pengujian saat ini?|Dinas Kesehatan
+13|Boleh cek nama instansi induk Balai Konservasi?|Dinas Kehutanan
+19|Sekarang Balai Organisasi ada di bawah dinas apa?|Biro Hukum
+14|Kak sebutkan nama perangkat daerah induk Balai Laboratorium|Dinas Kesehatan
+15|UPTD Pusat Pelatihan saat ini bernaung pada siapa?|Dinas Kehutanan
+11,14|Lihat semua UPTD dalam lingkup Dinas Kesehatan Sumbar|Dinas Kesehatan
+13,15|Dinas Kehutanan membawahi UPTD mana aja?|Dinas Kehutanan
+12|Minta informasi alamat kantor Biro Hukum Sumbar|Solok
+cari_perda
+1|Minta salinan resmi Perda 27/2022 tentang pembentukan perangkat daerah
+2|Judul Perda no 27 thn 2024 tolong ditampilkan
+4|Ada dokumen peraturan daerah mengenai pelayanan publik?
+3|Berapa nomor Perda terkait pengelolaan perikanan Sumbar?
+17|Bisa tolong cari Perda perubahan kedua atas tata kerja?
+-|File Perda 14 tahun 2019 tersedia?
+cari_pergub
+8|Saya ingin melihat PDF peraturan gubernur nomor 9 tahun 2025
+7|Pergub nomor berapa yang mengatur Balai Pengujian?
+18|Tolong carikan dokumen Pergub tata kerja tahun 2020
+6|Peraturan gubernur tentang susunan organisasi Dinkes ada tidak?
+5|Kak mau minta salinan Pergub 27/2022
+-|Bisa lihat Pergub 09 tahun 2024?
+cari_regulasi
+1,5|Tampilkan kedua jenis peraturan nomor 27 terbitan 2022
+3,7|Saya ingin melihat Perda dan Pergub tahun 2023 secara bersamaan
+16,18|Tahun 2020 ada produk hukum apa aja di Sumbar?
+2,6|Minta judul Perda maupun Pergub tahun 2024
+-|Ada regulasi tentang perhubungan laut?
+sapaan
+sapaan|Hai min saya baru menggunakan layanan ini
+sapaan|Permisi Kak boleh tanya cara mencari informasi?
+sapaan|Makasih untuk bantuan tadi ya
+sapaan|Selamat siang, apa yang bisa saya tanyakan?
+sapaan|Halo, saya masih bingung cara pakainya

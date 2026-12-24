@@ -1,0 +1,33 @@
+version: "3.1"
+nlu:
+- intent: luar_domain
+  examples: |
+    - saya ingin melamar kerja di dinas perdagangan
+    - syarat menjadi pegawai balai apa saja
+    - bagaimana alur pendaftaran pegawai dinas
+    - mau daftar sebagai staf di badan kepegawaian
+    - kapan penerimaan tenaga kontrak di dinas kesehatan
+    - prosedur jadi karyawan uptd
+    - disdik menerima lamaran kerja gak
+    - bagaimana cara masuk kerja di dishub
+    - adakah formasi pegawai baru di balai
+    - daftar pppk di pemprov lewat mana
+- intent: cari_profil
+  examples: |
+    - boleh tau lokasi kantor disdag bu
+    - dinas mana yang naungin unit itu
+    - letak kantor balai pengujian sebelah mana pak
+    - di bawah siapa balai latihan kerja tu
+    - alamat kantornya dinas perikanan dimana ya bu
+- intent: cari_perda
+  examples: |
+    - boleh lihat perdda ttg kebersihan
+    - perdda tata ruang ada tidak
+    - minta perdaa tentang sampah
+    - perrda no dua puluh tentang apa
+- intent: cari_pergub
+  examples: |
+    - cek perguub no12
+    - carikan pergubb thn 2020
+    - butuh link perguub ttg organisasi
+    - nomor perggub tentang tata kerja

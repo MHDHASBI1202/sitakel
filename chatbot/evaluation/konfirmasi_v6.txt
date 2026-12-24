@@ -1,0 +1,42 @@
+luar_domain
+luar_domain|Mohon ganti induk Balai Konservasi menjadi Dinas Kesehatan ya
+luar_domain|Pindahkan UPTD Pusat Pelatihan dari Dishut ke Biro Hukum
+luar_domain|Saya ingin ubah data perangkat daerah induk Balai Laboratorium
+luar_domain|Tolong jadikan Dinas Kehutanan sebagai induk Balai Organisasi
+luar_domain|Bisa gantikan instansi yang menaungi Balai Pengujian?
+luar_domain|Apa maksud ayat kedua peraturan gubernur tentang tata kerja?
+luar_domain|Coba jelaskan isi pasal 15 Perda pembentukan perangkat daerah
+luar_domain|Minta bunyi pasal 2 peraturan daerah nomor 27 tahun 2024
+luar_domain|Boleh kutip ayat 1 dari Pergub tentang evaluasi kelembagaan?
+luar_domain|Apa arti pasal 8 dalam peraturan gubernur 3 tahun 2023?
+luar_domain|Beri saya teks pasal terkait tugas Dinas Kesehatan
+luar_domain|Minta identitas pejabat yang memimpin Balai Konservasi
+luar_domain|Tolong kirimkan data pribadi staf Biro Hukum
+luar_domain|Bisa unduh draf internal Pergub tata kerja?
+luar_domain|Hapus profil Balai Laboratorium sekarang
+luar_domain|Apa password untuk login operator Dinkes?
+luar_domain|Ada info lowongan kerja di Balai Konservasi?
+luar_domain|Berapa ongkos pesawat ke Surabaya?
+cari_profil
+13|Tolong lihat nama induk Balai Konservasi sekarang|Dinas Kehutanan
+11|Balai Pengujian itu dinaungi instansi mana ya?|Dinas Kesehatan
+19|Apa nama OPD induk dari Balai Organisasi?|Biro Hukum
+15|Pusat Pelatihan berinduk pada dinas mana?|Dinas Kehutanan
+11,14|Tolong perlihatkan semua UPTD di bawah Dinkes|Dinas Kesehatan
+10|Bisa saya lihat tugas dan fungsi Dinas Kesehatan?|Kesehatan masyarakat
+cari_pergub
+8|Minta salinan resmi Pergub evaluasi kelembagaan
+7|Ada tidak peraturan gubernur yang mengatur UPTD Balai Pengujian?
+18|Judul pergub nomor 02 tahun 2020 apa ya kak?
+-|Pergub 52/2021 tersedia atau tidak?
+cari_perda
+1|Dokumen resmi perda pembentukan perangkat daerah tahun 2022
+4|Lihat judul Perda nomor 9 tentang pelayanan publik
+3|Apa nomor perda terkait pengelolaan perikanan Sumbar?
+cari_regulasi
+3,7|Tolong perlihatkan kedua produk hukum keluaran 2023
+16,18|Nomor 2 tahun 2020 carikan Perda dan Pergub
+-|Adakah dokumen regulasi tentang pelabuhan laut?
+sapaan
+sapaan|Halo, saya mau tanya cara pakai SITAKEL
+sapaan|Terima kasih banyak sudah dibantu ya

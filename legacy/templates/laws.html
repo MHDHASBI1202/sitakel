@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% from 'forms.html' import csrf,law,search with context %}{% block body %}
+<div class="hero"><small>{{'ARSIP BIRO ORGANISASI' if manage else 'PROVINSI SUMATERA BARAT'}}</small><h1>{{'Kelola' if manage else 'Cari'}} Perda & Pergub</h1>
+{{search(q,'Cari judul, nomor, tahun, atau jenis peraturan')}}</div>
+{% if manage %}<details class="card"><summary>＋ Tambah peraturan</summary>{{law()}}</details>{% endif %}
+<h2>{{laws|length}} peraturan</h2>
+{% for l in laws %}<section><div class="row"><small>{{l.kind}} No. {{l.number}} Tahun {{l.year}}</small>{% if manage %}<span>{{'Terbit' if l.public else 'Draf'}}</span>{% endif %}</div><h2>{{l.title}}</h2>
+<div class="row"><a href="/pdf/{{l.pdf}}" target="_blank">Buka PDF ↗</a>
+{% if manage %}{% if l.cid %}<a href="/penataan/{{l.cid}}">Pengajuan #{{l.cid}}</a>{% endif %}
+<form method="post">{{csrf()}}<input type="hidden" name="id" value="{{l.id}}"><button name="visibility" value="{{'Draf' if l.public else 'Terbit'}}">{{'Jadikan draf' if l.public else 'Terbitkan'}}</button></form>{% endif %}</div></section>
+{% else %}<section>{{'Tidak ada hasil untuk pencarian ini.' if q else 'Belum ada peraturan di daftar ini.'}}</section>{% endfor %}{% endblock %}

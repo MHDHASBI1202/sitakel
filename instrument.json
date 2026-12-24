@@ -1,0 +1,277 @@
+[
+  {
+    "name": "Perencanaan Pembangunan Daerah",
+    "levels": [
+      {
+        "indicator": "Penentuan kegiatan yang diprioritaskan dalam dokumen perencanaan tahunan (Renja/RKPD) dilakukan tanpa ada kriteria yang terukur.",
+        "evidence": "Belum ada dokumen, metode atau kriteria menentukan prioritas."
+      },
+      {
+        "indicator": "Penentuan kegiatan yang diprioritaskan dalam dokumen rencana tahunan dilakukan berdasarkan analisis terhadap hasil (outcome) apa yang akan dicapai kegiatan tersebut.",
+        "evidence": "Dokumen Renja dan RKA Perangkat Daerah berbasiskan hasil evaluasi kinerja"
+      },
+      {
+        "indicator": "Penentuan prioritas kegiatan dalam dokumen rencana tahunan dilakukan berdasarkan analisis hasil (outcome) dan analisis kemampuan kegiatan menghasilkan hasil (outcome).",
+        "evidence": "SDADokumen Cascading/Pohon Kinerja yang logis dan memuat Critical Success Factor"
+      },
+      {
+        "indicator": "Penentuan prioritas kegiatan dilakukan berdasarkan analisis yang membandingkan hasil (outcome) yang akan dicapai antara satu alternatif kegiatan dengan alternatif kegiatan yang lain.",
+        "evidence": "SDAPelaksanaan verifikasi Renja dengan melampirkan Kertas Kerja Hasil Verifikasi Renja"
+      },
+      {
+        "indicator": "Penentuan prioritas kegiatan dalam dokumen tahunan dilakukan dengan perbandingan hasil (outcome) antara satu alternatif kegiatan dengan alternatif kegiatan yang lain dan dibantu dengan teknologi informasi.",
+        "evidence": "SDADokumen screen shot aplikasi (Proses perencanaan memanfaatkan Sakato Plan, SAKINAH, dan SIPD)"
+      }
+    ]
+  },
+  {
+    "name": "Monitoring Dan Pengendalian Pelaksanaan Tugas Perangda",
+    "levels": [
+      {
+        "indicator": "Monitoring dan pengendalian dilakukan dengan cara sederhana dan tidak terstruktur.",
+        "evidence": "Dokumen undangan, daftar hadir dan notulensi rapat monitoring"
+      },
+      {
+        "indicator": "Monitoring dan pengendalian dilakukan secara berkala dengan fokus yang ditentukan.",
+        "evidence": "SDADokumen regulasi monitoring (waktu dan muatan), hasil monitoring (print-out realisasi fisik, keuangan dan kinerja)"
+      },
+      {
+        "indicator": "Monitoring dan pengendalian dilakukan secara berkala dengan kriteria penyimpangan yang terstandarisasi pada setiap tahap kegiatan.",
+        "evidence": "SDADokumen capaian realisasi fisik kegiatan ≤-5% dengan dilengkapi dokumen tindaklanjut"
+      },
+      {
+        "indicator": "Monitoring dan pengendalian dilakukan secara berkala dengan kriteria penyimpangan yang terstandarisasi dan diikuti dengan umpan balik berupa perbaikan yang terdokumentasi dengan baik.",
+        "evidence": "SDADokumen hasil tindaklanjut monitoring (laporan kepada Pimpinan berupa telaah/laporan, dokumen paket kegiatan yang tidak bisa dilaksanakan)"
+      },
+      {
+        "indicator": "Monitoring dan pengendalian dilakukan secara sistematis, terstandarisasi termasuk umpan balik yang didukung oleh penggunaan teknologi informasi berbasis internet.",
+        "evidence": "SDADokumen screen shot aplikasi (SIMBANGDA)"
+      }
+    ]
+  },
+  {
+    "name": "Penjaminan Mutu Layanan Perangkat Daerah",
+    "levels": [
+      {
+        "indicator": "Tidak ada penjaminan mutu atas produk yang dihasilkan dan atas proses kerja yang dilakukan.",
+        "evidence": "Tanpa dukungan data / dokumen"
+      },
+      {
+        "indicator": "Penjaminan mutu produk dan proses kerja dilakukan secara berkala namun tidak mempunyai standar mutu produk dan proses yang ditetapkan.",
+        "evidence": "SDADraft Dokumen Standar Pelayanan yang belum diformalisasikan/ditetapkan"
+      },
+      {
+        "indicator": "Mutu produk dan proses sudah distandarisasi dan dilakukan pengujian secara berkala secara internal.",
+        "evidence": "SDADokumen Standar Pelayanan yang telah diformalisasikan/ ditetapkan"
+      },
+      {
+        "indicator": "Penjaminan mutu produk dan proses sudah distandarisasi serta dilakukan pengukuran/ pengujian secara berkala oleh tenaga yang bersertifikat.",
+        "evidence": "SDADokumen Standar Pelayanan yang telah diformalisasikan/ ditetapkan dan dipublikasikan pada Media Elektronik/Non Elektronik"
+      },
+      {
+        "indicator": "Penjaminan mutu produk dan proses dilakukan terstandarisasi dan berkala oleh tenaga ahli bersertifikat serta didukung oleh teknologi informasi berbasis internet.",
+        "evidence": "SDADokumen Standar Pelayanan yang telah diformalisasikan/ ditetapkan dan dipublikasikan pada Media Elektronik/Non Elektronik serta aktif dalam penggunaan media informasi SIPPN ditandai dengan riwayat aktivitas di aplikasi SIPPN"
+      }
+    ]
+  },
+  {
+    "name": "Standar Operasional Prosedur (Sop) Pelayanan Perangkat Daerah",
+    "levels": [
+      {
+        "indicator": "Tidak ada definisi resmi proses pelaksanaan pekerjaan pada perangkat daerah.",
+        "evidence": "Tanpa dokumen yang dipersyaratkan"
+      },
+      {
+        "indicator": "Definisi proses organisasi sudah dituangkan dalam standar operasi prosedur (SOP).",
+        "evidence": "SDADokumen SOP OPD"
+      },
+      {
+        "indicator": "Definisi proses organisasi sudah dituangkan ke dalam SOP dan telah dilakukan evaluasi berkala terhadap penerapan SOP.",
+        "evidence": "SDALaporan/Berita Acara Pelaksanaan Evaluasi SOP secara berkala"
+      },
+      {
+        "indicator": "Definisi proses organisasi sudah dituangkan dalam SOP, sudah dievaluasi secara berkala dan dilakukan tindak lanjut terhadap hasil evaluasi penerapan SOP berupa tindakan koreksi atau perbaikan SOP.",
+        "evidence": "SDADokumen SOP yang direvisi/rekap SOP yang direvisi"
+      },
+      {
+        "indicator": "Definisi proses organisasi sudah dituangkan dalam SOP dan sudah dilakukan evaluasi serta tindak lanjut, kemudian disesuaikan dengan kebutuhan/keluhan pelanggan serta didukung oleh teknologi berbasis internet.",
+        "evidence": "SDABerita Acara Verifikasi atau evaluasi SOP/screenshot SOP yang ada pada website OPD"
+      }
+    ]
+  },
+  {
+    "name": "Pendidikan Dan Pelatihan Aparatur",
+    "levels": [
+      {
+        "indicator": "Belum ada dokumen resmi rencana kebutuhan pendidikan dan pelatihan pada perangkat daerah yang bersangkutan.",
+        "evidence": "Belum ada dokumen"
+      },
+      {
+        "indicator": "Dokumen rencana kebutuhan pengembangan pegawai sudah tersusun secara parsial untuk jabatan tertentu.",
+        "evidence": "Dokumen HCDP, Dokumen AKP, Sertifikat pengembangan kompetensi + Rekapitulasi JP pegawai yang mengikuti pengembangan kompetensi min. 20 JP per tahun sebesar 0-25%"
+      },
+      {
+        "indicator": "Dokumen rencana kebutuhan pengembangan pegawai disusun untuk seluruh jabatan.",
+        "evidence": "Dokumen HCDP, Dokumen AKP, Sertifikat pengembangan kompetensi + Rekapitulasi JP pegawai yang mengikuti pengembangan kompetensi min. 20 JP per tahun sebesar 25,01-50%"
+      },
+      {
+        "indicator": "Rencana pengembangan pegawai dievaluasi secara regular dan seluruh pengembangan pegawai sudah dilaksanakan sesuai dengan dokumen rencana pengembangan pegawai yang sudah ditetapkan.",
+        "evidence": "Dokumen HCDP, Dokumen AKP, Sertifikat pengembangan kompetensi + Rekapitulasi JP pegawai yang mengikuti pengembangan kompetensi min. 20 JP per tahun sebesar 50,01-75%"
+      },
+      {
+        "indicator": "Hasil (outcome) pengembangan pegawai dievalusi secara regular sebagai umpan balik.",
+        "evidence": "Dokumen HCDP, Dokumen AKP, Sertifikat pengembangan kompetensi + Rekapitulasi JP pegawai yang mengikuti pengembangan kompetensi min. 20 JP per tahun sebesar 75,01-100%"
+      }
+    ]
+  },
+  {
+    "name": "Analisis Kebijakan Dan Pemecahan Masalah Tugas Perangkat Daerah",
+    "levels": [
+      {
+        "indicator": "Analisis kebijakan dan pemecahan masalah dilakukan secara sederhana dan dengan metode yang tidak terukur.",
+        "evidence": "Sampel dokumen Nota Dinas/Telaahan Staf/Policy Brief yang berisikan kebijakan"
+      },
+      {
+        "indicator": "Analisis kebijakan yang berdampak ke publik dilakukan oleh tim internal perangkat daerah yang bersangkutan.",
+        "evidence": "SDASK Kegiatan/SK Tim Kerja yang keanggotanya hanya berasal dari internal OPD"
+      },
+      {
+        "indicator": "Analisis kebijakan dan pemecahan masalah yang berdampak ke publik dilakukan menggunakan metode/teknik ilmiah oleh tim internal dengan melibatkan instansi pemerintah terkait.",
+        "evidence": "SDASK Tim Kerja/SK Kegiatan yang melibatkan OPD /Instansi lain (lintas OPD/Instansi) dalam susunan keanggotaannya"
+      },
+      {
+        "indicator": "Analisis kebijakan dan pemecahan masalah yang bersifat strategis/berdampak ke publik melibatkan tim ahli.",
+        "evidence": "SDADokumen SK Tim Kerja/SK Kegiatan yang melibatkan Tenaga Ahli dalam susunan keanggotaannya"
+      },
+      {
+        "indicator": "Analisis kebijakan dan pemecahan masalah strategis/berdampak ke publik melibatkan tim ahli dengan melakukan konsultasi publik dan analisis umpan balik yang terukur dan terdokumentasi.",
+        "evidence": "SDADokumen SK Tim Kerja/SK Kegiatan yang melibatkan Tenaga Ahli dalam susunan keanggotaannya + dokumen laporan kajian menggunakan konsultasi publik dan analisis feedback"
+      }
+    ]
+  },
+  {
+    "name": "Manajemen Sumber Daya Yang Terukur",
+    "levels": [
+      {
+        "indicator": "Penggunaan sumber daya dilakukan hanya berdasarkan ketentuan formal yang berlaku.",
+        "evidence": "Dokumen Draft Usulan Rencana Kebutuhan Barang Milik Daerah (RKBMD)"
+      },
+      {
+        "indicator": "Penentuan penggunaan input proyek dilakukanberdasarkan analisis kebutuhan bahan/ sumberdaya yang sudah ditetapkan.",
+        "evidence": "SDABerita Acara Verifikasi RKBMD OPD"
+      },
+      {
+        "indicator": "Analisis kebutuhan input / sumber daya proyeksudah distandarisasi dengan proses uji coba secaraterbuka dan menggunakan metode ilmiah.",
+        "evidence": "SDASK RKBMD dan RKPBMD"
+      },
+      {
+        "indicator": "Penyediaan sumber daya dalam pelaksanaanproyek dimonitor secara ketat berdasarkan standar input sumberdaya, SOP dan prosedur penjaminan mutu produk.",
+        "evidence": "SDADaftar Inventaris Barang/Kartu Inventaris Barang (KIP) OPD"
+      },
+      {
+        "indicator": "Penyediaan sumber daya dan pelaksanaan proyek dimonitor secara ketat berdasarkan SOP dan prosedur penjaminan mutu produk dan didukungoleh teknologi informasi berbasis internet.",
+        "evidence": "SDASreen shot integrasi evaluasi penggunaan sumber daya dengan teknologi informasi. (SIMBAR (Sistem Informasi Manajemen Barang) / SIPAGA)"
+      }
+    ]
+  },
+  {
+    "name": "Manajemen Resiko Pelaksanaan Tugas Aparatur",
+    "levels": [
+      {
+        "indicator": "Belum ada manajemen resiko dalam pelaksanaan tugas pada perangkat daerah.",
+        "evidence": "Belum ada dokumen tentang manajemen resiko pada PD yang bersangkutan"
+      },
+      {
+        "indicator": "Sudah ada sebagian pegawai yang melakukan analisis resiko dalam pelaksanaan tugasnya, namun hanya bersifat individu.",
+        "evidence": "SDADokumen identifikasi dan analisis risiko individual (Rencana Tindak Pengendalian unit kerja di bawah OPD)"
+      },
+      {
+        "indicator": "Perangkat daerah sudah menetapkan prosedur pengelolaan resiko dalam pelaksanaan tugas tertentu yang dipandang mempunyai resiko tinggi.",
+        "evidence": "SDASK Tim Asesor SPIP/Register Risiko."
+      },
+      {
+        "indicator": "Perangkat daerah sudah menetapkan prosedur pengelolaan resiko untuk seluruh tugas pada perangkat daerah yang bersangkutan, namun belum dilakukan evaluasi secara berkala.",
+        "evidence": "SDADokumen Manajemen Risiko"
+      },
+      {
+        "indicator": "Perangkat Daerah sudah menetapkan prosedur pengelolaan resiko dalam pelaksanaan tugas serta semua resiko dapat dikendalikan tanpa ada kerugian baik bagi pegawai maupun instansi.",
+        "evidence": "SDALaporan Pengelolaan Risiko"
+      }
+    ]
+  },
+  {
+    "name": "Pengukuran Kinerja Perangkat Daerah Dan Aparatur",
+    "levels": [
+      {
+        "indicator": "Belum ada target/rencana kinerja perangkat daerah yang terukur.",
+        "evidence": "Tanpa dokumen yang dipersyaratkan"
+      },
+      {
+        "indicator": "Sudah ada target kinerja perangkat daerah, tapi belum konsisten mengacu dokumen perencanaan daerah.",
+        "evidence": "SDAPemenuhan Dokumen Renstra Strategis, PK, Rencana Aksi dan Matrik TL"
+      },
+      {
+        "indicator": "Sudah ada target kinerja perangkat daerah yang konsisten dengan dokumen perencanaan.",
+        "evidence": "SDAPemenuhan dan Kualitas Dokumen Renstra Strategis, PK, Rencana Aksi dan Matrik TL"
+      },
+      {
+        "indicator": "Target kinerja perangkat daerah sudah dilakukan pengukuran pencapaiannya.",
+        "evidence": "SDAPemenuhan dan Kualitas Dokumen Renstra Strategis, PK, Rencana Aksi dan Matrik TL, Realisasi Rencana Aksi per tw, LKJip"
+      },
+      {
+        "indicator": "Pencapaian target kinerja perangkat daerah sudah diukur dan sudah tercapai dengan baik (diatas 90%) serta telah dilakukan evaluasi pencapaian target kinerja serta didukung dengan teknologi informasi.",
+        "evidence": "SDA Pemenuhan dan Kualitas Dokumen Renstra Strategis, PK, Rencana Aksi dan Matrik TL, Realisasi Rencana Aksi per tw, LKJip, capaian Kinerja 90%, Nilai SAKIP A, Notulen Rapat Evaluasi Kinerja pertriwulan, screen shot aplikasi kinerja (e-SAKIP dan e-Kinerja)"
+      }
+    ]
+  },
+  {
+    "name": "Pengembangan Inovasi Pelayanan Perangkat Daerah",
+    "levels": [
+      {
+        "indicator": "Belum ada rencana pengembangan produk yang akan dilakukan secara sistematis.",
+        "evidence": "Belum ada dokumen rencana inovasi pelayanan pada Perangkat Daerah yang bersangkutan (SK Gubernur tentang Inovasi/Usulan Inovasi dari Inovator"
+      },
+      {
+        "indicator": "Pengembangan produk dilakukan dengan mengadopsi inovasi yang dikembangkan oleh daerah lain (replikasi inovasi).",
+        "evidence": "SDASurat Keterangan Replikasi Inovasi"
+      },
+      {
+        "indicator": "Telah disusun rencana pengembangan inovasi baik jenis, mutu maupun metodenya.",
+        "evidence": "SDAdokumen rencana pengembangan Inovasi"
+      },
+      {
+        "indicator": "Telah ada inovasi yang dikembangkan sendiri oleh perangkat daerah yang bersangkutan.",
+        "evidence": "SDAdokumen inovasi oleh perangkat daerah"
+      },
+      {
+        "indicator": "Perangkat daerah sudah mempunyai program pengkajian dan inovasi secara terencana dan berkelanjutan.",
+        "evidence": "SDAadanya kegiatan penelitian / uji coba inovasi yang berkelanjutan / Dokumen Road map pengembangan inovasi"
+      }
+    ]
+  },
+  {
+    "name": "Budaya Organisasi Perangkat Daerah",
+    "levels": [
+      {
+        "indicator": "Belum ada budaya organisasi pada perangkat daerah.",
+        "evidence": "Belum ada dokumen penerapan nilai budaya tertentu pada PD yang bersangkutan"
+      },
+      {
+        "indicator": "Sudah ada slogan-slogan yang menggambarkan nilai organisasi pada perangkat daerah yang bersangkutan.",
+        "evidence": "Dokumen slogan terkait nilai organisasi tertuang dalam bentuk media cetak dan non cetak/Terdapat Himbauan/Banner mengenai Budaya Organisasi di lingkungan Perangkat Daerah (Dokumentasi)"
+      },
+      {
+        "indicator": "Sudah ada dokumen budaya organisasi yang resmi menggambarkan nilai-nilai, sikap dan perilaku di perangkat daerah yang bersangkutan.",
+        "evidence": "SDARapor Kinerja pada aplikasi Si Randai Tahun 2025 (Indikator Implementasi Budaya Kerja)."
+      },
+      {
+        "indicator": "Sudah ada program internalisasi budaya organisasi yang berkelanjutan berdasarkan dokumen resmi.",
+        "evidence": "SDADokumen Program Internalisasi Budaya Kerja Perangkat Daerah 2025-2030 yang ditandatangani oleh Kepala Perangkat Daerah"
+      },
+      {
+        "indicator": "Budaya organisasi sudah tercermin dalam sikap dan perilaku pegawai pada perangkat daerah yang bersangkutan berdasarkan hasil evaluasi secara rutin dan berkelanjutan.",
+        "evidence": "SDAScreenshot Nilai Tingkat Implementasi Budaya Kerja Perangkat Daerah di atas 70 pada Aplikasi Sumbar BerAkhlak dan Laporan Pelaksanaan Program KerjaInternalisasi Budaya Kerja Perangkat Daerah (1. Screenshot Nilai Budaya Kerja Tahun 2025 pada aplikasi Sirandai 2. Laporan Pelaksanaan Program Internalisasi Budaya Kerja Tahun 2025)"
+      }
+    ]
+  }
+]

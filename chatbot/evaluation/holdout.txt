@@ -1,0 +1,66 @@
+cari_perda
+1|Saya dikasih rujukan Perda 18/2021, bisa minta berkasnya?|jenis=perda,nomor=18,tahun=2021
+2|Apa judul peraturan daerah bernomor 42 tahun 2023?|jenis=peraturan daerah,nomor=42,tahun=2023
+1|Ada tautan Perda soal pembentukan perangkat daerah?|jenis=perda,topik=pembentukan perangkat daerah
+-|Perda No. 71 Th. 2022 ada nggak ya?|jenis=perda,nomor=71,tahun=2022
+2|Boleh lihat peraturan daerah urusan kehutanan?|jenis=peraturan daerah,topik=kehutanan
+1,2|Tolong kasih daftar semua PERDA yang bisa saya baca|jenis=perda
+1|Perda terbitan 2021 apa aja kak|jenis=perda,tahun=2021
+-|Peraturan daerah tentang pajak kendaraan ada di sini?|jenis=peraturan daerah
+2|Unduhin perda no 42 dong min|jenis=perda,nomor=42
+1|Mohon akses salinan lengkap Perda Provinsi Sumatera Barat tahun 2021|jenis=perda,tahun=2021
+cari_pergub
+3|Punya file Pergub 18/2021 nggak?|jenis=pergub,nomor=18,tahun=2021
+4|Apa ada peraturan gubernur soal balai pelatihan?|jenis=peraturan gubernur
+3|Mau baca pergub susunan organisasi dari tahun 2021|jenis=pergub,topik=susunan organisasi,tahun=2021
+-|Saya cari Pergub No. 84 Th 2020 tapi belum ketemu|jenis=pergub,nomor=84,tahun=2020
+4|Kirim link peraturan gubernur nomor 42, ya|jenis=peraturan gubernur,nomor=42
+3,4|Pergub Sumbar yang tersedia apa aja sih?|jenis=pergub
+3|Di mana bisa download pergub tentang Dinas Kehutanan?|jenis=pergub,instansi=dinas kehutanan
+4|Salinan PERGUB terkait UPTD tahun 2023 boleh dilihat?|jenis=pergub,topik=uptd,tahun=2023
+-|Cariin pergub mengenai transportasi laut|jenis=pergub
+4|Dokumen gubernur yang saya maksud Pergub tahun 2023|jenis=pergub,tahun=2023
+cari_regulasi
+1,3|Ada produk hukum keluaran 2021 di sini?|tahun=2021
+2,4|Daftar aturan Sumbar terbitan 2023 apa saja?|tahun=2023
+1,2,3,4|Saya mau lihat koleksi Perda dan Pergub|jenis=perda,jenis=pergub
+1|Bantu temukan regulasi pembentukan perangkat daerah|topik=pembentukan perangkat daerah
+3|Carikan dokumen hukum soal susunan organisasi dong|topik=susunan organisasi
+2,3|Aturan apa saja yang berkaitan dengan kehutanan?|topik=kehutanan
+-|Katalog peraturan tahun 2017 ada isinya?|tahun=2017
+1,3|Apa saja Perda maupun Pergub nomor 18?|jenis=perda,jenis=pergub,nomor=18
+4|Saya butuh rujukan regulasi tentang UPTD|topik=uptd
+-|Minta daftar produk hukum tentang perikanan|
+cari_profil
+5|Kalau mau ke kantor Dinas Kehutanan alamatnya di mana ya?|instansi=dinas kehutanan|Padang
+6|Kesbangpol itu kantornya di mana kak?|instansi=kesbangpol|Pariaman
+7|Balai Pelatihan ini ikut dinas mana?|instansi=balai pelatihan|Dinas Kehutanan
+7|UPTD apa saja di bawah naungan Dinas Kehutanan?|instansi=dinas kehutanan
+5|Penasaran apa saja tupoksi Dinas Kehutanan|instansi=dinas kehutanan|Pengelolaan hutan
+6|Boleh minta profil Badan Kesatuan Bangsa dan Politik?|instansi=badan kesatuan bangsa dan politik
+-|Ada alamat Dinas Perhubungan di direktori?|instansi=dinas perhubungan
+7|Siapa perangkat daerah induk dari UPTD Balai Pelatihan?|instansi=uptd balai pelatihan
+5|Dasar hukum Dinas Kehutanan apa ya?|instansi=dinas kehutanan|Contoh dasar
+5,6|OPD yang profilnya tersedia apa saja?|
+sapaan
+help|Halo admin, selamat sore ya
+help|Hai, aku baru pertama ke sini
+help|Bisa bantu saya mulai dari mana?
+help|Makasih banyak atas bantuannya
+help|Assalamualaikum, permisi kak
+help|Pagi min, boleh nanya?
+help|Apa aja yang bisa dicari lewat bot ini?
+help|Petunjuk pakai layanan ini dong
+help|Selamat malam SITAKEL
+help|Terima kasih infonya kak
+luar_domain
+help|Tolong analisis apakah Pergub 18 bertentangan dengan Perda
+help|Bisa lihat catatan revisi internal OPD lain?
+help|Prediksi hujan di Padang besok gimana?
+help|Apa arti pasal 9 di Perda nomor 18?
+help|Kirimkan peringkat kematangan Dinas Kehutanan
+help|Bisa bantu saya bikin surat untuk gubernur?
+help|Saya ingin mengetahui posisi usulan penataan saya
+help|Apakah saya boleh melanggar Pergub jika darurat?
+help|Kasih nomor pribadi kepala Dinas Kehutanan dong
+help|Ajari saya membuat rendang

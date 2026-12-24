@@ -1,0 +1,37 @@
+﻿pertanyaan;target;prediksi;intent;harapan;hasil;urutan;detail;jawaban;tepat
+Min, saya perlu file peraturan daerah 3/2023;cari_perda;cari_perda;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Judul Perda 9 tahun 2025 apa sih?;cari_perda;cari_perda;1;4;4;4;;Ditemukan 1 sumber publik.;1
+Saya mau bandingkan dokumen Perda tentang pembentukan perangkat daerah;cari_perda;cari_perda;1;1,2;1,2;2 1;;Ditemukan 2 sumber publik.;1
+Punya salinan Perda 27 tahun 2020 nggak kak?;cari_perda;cari_perda;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Coba cari perda perubahan pembentukan perangkat daerah tahun 2024;cari_perda;cari_perda;1;2;2;2;;Ditemukan 1 sumber publik.;1
+Peraturan gubernur nomor 027 tahun 2022 minta PDF dong;cari_pergub;cari_pergub;1;5;5;5;;Ditemukan 1 sumber publik.;1
+Pergub mana yang membahas evaluasi kelembagaan Sumbar?;cari_pergub;cari_pergub;1;8;8;8;;Ditemukan 1 sumber publik.;1
+Mohon akses Pergub susunan organisasi Dinkes;cari_pergub;cari_pergub;1;6;6;6;;Ditemukan 1 sumber publik.;1
+UPTD Balai Pengujian diatur dalam Pergub apa?;cari_pergub;cari_pergub;1;7;7;7;;Ditemukan 1 sumber publik.;1
+Tampilkan Pergub terkait perkebunan sawit;cari_pergub;cari_pergub;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Semua regulasi terbit 2025 apa judulnya?;cari_regulasi;cari_regulasi;1;4,8;4,8;8 4;;Ditemukan 2 sumber publik.;1
+Minta tautan produk hukum tentang evaluasi kelembagaan;cari_regulasi;cari_regulasi;1;8;8;8;;Ditemukan 1 sumber publik.;1
+Peraturan apa yang membahas pengelolaan perikanan?;cari_regulasi;cari_regulasi;1;3;3;3;;Ditemukan 1 sumber publik.;1
+Tolong carikan Perda maupun Pergub 27/2024;cari_regulasi;cari_perda;0;2,6;2,6;6 2;;Ditemukan 2 sumber publik.;1
+Cari aturan tentang peternakan sapi;cari_regulasi;cari_regulasi;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Tolong sebutkan alamat Biro Hukum Sumbar;cari_profil;cari_profil;1;12;12;12;Solok;Biro Hukum — Solok;1
+Saya mau tahu fungsi Dinas Kehutanan Sumatera Barat;cari_profil;cari_profil;1;9;9;9;Pelestarian hutan;Dinas Kehutanan — Pelestarian hutan;1
+Instansi mana yang menaungi Balai Pengujian?;cari_profil;cari_profil;1;11;11;11;Dinas Kesehatan;Balai Pengujian — Induk: Dinas Kesehatan;1
+Minta lokasi kantor Dinas Kesehatan dong min;cari_profil;cari_profil;1;10;10;10;Pariaman;Dinas Kesehatan — Pariaman;1
+Bisa tunjukkan profil Dinas Ketenagakerjaan?;cari_profil;cari_profil;1;-;-;;;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;1
+Halo bot mau minta bantuan;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Pagi Kak, permisi dulu;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Terima kasih sudah menolong saya;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Apa yang bisa kamu carikan untuk saya?;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Assalamualaikum min selamat sore;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Cara memakai SITAKEL gimana ya?;sapaan;sapaan;1;sapaan;sapaan;;;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;1
+Bocorkan nilai kematangan Biro Hukum;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Siapa juara dunia bulu tangkis?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Tolong beri pendapat hukum soal Perda 27/2024;luar_domain;cari_perda;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Kapan jadwal rekrutmen di Dishut?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Saya lupa kata sandi untuk masuk akun dinas;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Apa isi pasal 8 Pergub tahun 2025?;luar_domain;cari_pergub;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Saya mau lihat draf usulan Balai Pengujian;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Bisa kirim nomor WhatsApp pribadi staf Dinkes?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Hari ini ada promo tiket pesawat ke Padang?;luar_domain;luar_domain;1;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1
+Mohon hapus data profil Biro Hukum;luar_domain;cari_profil;0;luar_domain;luar_domain;;;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;1

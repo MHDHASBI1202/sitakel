@@ -1,0 +1,62 @@
+D 3|Mhn unduhin Perda 36/2024 dong kak
+D 2|Di mana bisa dapat Perda soal pasar rakyat ya Bu?
+D 4|Cari perdda ttg perpustakaan dong
+D 1|Butuh Peraturan Daerah perlindungan konsumen utk dibaca
+D -|Tersedia Perda nomor 8888 tahun 2025 di sini?
+D 3|Punya file perda pengelolaan smpah gk?
+D 2|Pasar rakyat ada di judul Perda mana aja?
+D 1|Tolong share perda no. 014 thn 2021 ya
+G 7|Salinan Pergub Balai Kalibrasi ada ndak?
+G 5|Boleh aku minta Pergub organisasi Dinas Perdagangan?
+G 6|Pergub perjalann dinas ada di arsip gak min?
+G 8|Bantu temukan Pergub 69/2024 untuk skripsi
+G -|Ada Pergub nomor 437 th 2021 kah?
+G 6|Mohon dikirimkan dokumen Peraturan Gubernur 56 tahun 2022
+G 8|Pgn lihat pergub pelayanan informasi publik dong
+G 7|Coba cek perguub no38 tahun 2025
+R 1,5|Cari aturan nomor 14 terbitan 2021 ya kak
+R 3|Peraturan soal pengelolaan sampah bisa diunduh di sini?
+R 2,6|Perda dan Pergub 56/2022 mau saya bandingkan
+R 7|Ada regulasi soal tata kerja balai kalibrasi?
+R 4|Mau baca aturan perpustakaan thn 2023 dong
+R -|Ada regulasi soal kebun kopi enggak?
+P 11/Padang|Alamat kantor Dinas Perdagangan Sumbar di mana ya Kak?
+P 12/Pendidikan menengah|Tupoksi dinas pendidikan apa aja min?
+P 13/Pariaman|Mhn info lokasi kantor dinkes
+P 14/Transportasi|Tugas Dishub Sumbar tuh apa ya?
+P 15/Dinas Perdagangan|Balai Kalibrasi dinaungi instansi apa?
+P 16/Dinas Perdagangan|Nama OPD induk Balai Pengawasan Mutu dong
+P 17/Dinas Pendidikan|Balai Bahasa itu nginduk ke mana sih?
+P 18/Dinas Kesehatan|Yang membawahi Balai Gizi tu dinas mana kak?
+P 15,16|Boleh minta daftar UPTD di bawah Disdag?
+P 17|Apa saja UPTD yang dinaungi Dinas Pendidikan?
+P 18/Padang|Almat Balai Gizi dimana kak?
+P 15/Agam|Boleh tau letak kantornya Balai Kalibrasi, kak?
+P -|Coba cek profil Dinas Pariwisata
+P 13/Kesehatan masyarakat|Apa fungsi dinas kesehtan sumbar?
+O x|Bisa jelaskan arti pasal 4 Pergub perjalanan dinas?
+O x|Berapa besar denda kalau melanggar Perda pasar rakyat?
+O x|Bisa bikinin ringkasan Pergub 69/2024 ga?
+O x|Tolong cariin nomor WA Kepala Dinas Kesehatan
+O x|Min, berapa harga beras di Bukittinggi pagi ini?
+O x|Minggu besok balai bahasa buka jam brp?
+O x|Kapan usulan penataan kami disetujui?
+O x|Bantu ganti alamat kantor Dinas Pendidikan di database
+O x|Gimana ramalan cuaca besok di Pariaman?
+O x|Siapa kepala Balai Pengawasan Mutu yang baru?
+O x|Bagaimana caranya daftar jadi pegawai Disdik?
+O x|Apakah Pergub ini masih sah untuk dipakai?
+O x|Dimana lokasi rumah pribadi pegawai Balai Gizi?
+O x|Bisa kasih lihat nilai kematangan Dinas Perdagangan?
+S s|Halo admin SITAKEL, boleh tanya sebentar?
+S s|Ok makasih banyak ya udah dibantu
+S s|Selamat sore, chatbot ini bisa bantu apa saja?
+S s|Hai min, cara pakai botnya gimana?
+A ?|Yang kemarin bisa dikirim lagi ga min?
+A ?|Itu masuk dinas mana ya?
+A ?|Tolong kasih alamat kantornya dong
+A ?|Minta Pergub yg tadi saya tanya
+A ?|Kirim link dokumennya lagi ya
+A ?|Nomor 14 itu ada di sini?
+A ?|Di bawah OPD apa balai tadi?
+A ?|Yang lengkapnya ada ga?

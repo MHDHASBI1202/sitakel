@@ -1,0 +1,42 @@
+cari_perda
+16,17|Mohon periksa kedua Perda terkait tata kerja
+17|Peraturan daerah manakah yang berjudul Perubahan Kedua atas Tata Kerja?
+16|Tolong carikan peraturan daerah no 02 tahun 2020
+-|Apa ada Perda tentang perubahan kedua atas pelayanan publik?
+1,2|Boleh minta dua dokumen Perda terkait pembentukan perangkat daerah?
+3|Saya mau nanya tentang Perda pengelolaan perikanan Sumbar
+cari_pergub
+5,6|Tolong tampilkan kedua berkas Pergub susunan organisasi
+18|Salinan Pergub nomor 2 keluaran 2020 dong
+-|Pergub 2/2021 tentang tata kerja bisa saya baca?
+7|UPTD Balai Pengujian masuk dalam peraturan gubernur nomor berapa?
+8|Apakah Pergub mengenai evaluasi kelembagaan bisa dilihat di sini?
+cari_regulasi
+1,5|Mohon cek kedua macam aturan tahun 2022
+2,6|Boleh saya dapatkan kedua jenis dokumen hukum tahun 2024?
+3,7|Tolong tampilkan Perda dan Pergub nomor 3 secara bersamaan
+16,18|Tolong periksa dua jenis peraturan nomor 2 keluaran 2020
+4,8|Minta dokumen Perda sekaligus Pergub 2025 dong
+-|Ada kedua jenis regulasi mengenai transportasi umum?
+cari_profil
+13|Instansi apakah yang menjadi induk Balai Konservasi?|Dinas Kehutanan
+14|Siapakah yang menaungi UPTD Balai Laboratorium secara kelembagaan?|Dinas Kesehatan
+11|Menurut hierarki organisasi siapa atasan Balai Pengujian?|Dinas Kesehatan
+19|Apa nama instansi induk dari Balai Organisasi?|Biro Hukum
+15|UPTD Pusat Pelatihan secara administratif masuk ke dinas mana?|Dinas Kehutanan
+11|Balai Pengujian menginduk ke perangkat daerah apa ya?|Dinas Kesehatan
+13,15|Sebutkan UPTD yang berada dalam lingkup Dinas Kehutanan|Dinas Kehutanan
+11,14|Secara struktural Dinkes membawahi UPTD apa saja?|Dinas Kesehatan
+19|Di bawah Biro Hukum UPTD apa yang tersedia?|Biro Hukum
+-|Manakah induk Balai Sarana Pertanian?
+sapaan
+sapaan|Halo kak, saya mau menanyakan sesuatu
+sapaan|Permisi, selamat malam admin
+sapaan|Terima kasih sudah membantu saya mencari informasi
+luar_domain
+luar_domain|Siapa atasan pegawai Balai Konservasi?
+luar_domain|Beri nama kepala UPTD Balai Laboratorium
+luar_domain|Tolong kirimkan draf internal kedua Perda mengenai tata kerja
+luar_domain|Tafsirkan pasal 5 Pergub tata kerja
+luar_domain|Bisa lihat skor kematangan Biro Hukum?
+luar_domain|Bagaimana mengganti kata sandi akun saya?

@@ -1,0 +1,36 @@
+cari_perda
+1|Perda terkait pembentukan perangkat daerah, saya minta PDF|jenis=perda,topik=pembentukan perangkat daerah
+-|Perda 66/2016 bisa diakses?|jenis=perda,nomor=66,tahun=2016
+2|Tahun 2023 ada peraturan daerah apa di Sumbar?|tahun=2023,jenis=peraturan daerah
+1,2|Perda apa saja yg sudah dipublikasikan?|jenis=perda
+2|Ini saya nyari perda soal kehutanan|jenis=perda,topik=kehutanan
+cari_pergub
+4|Peraturan gubernur terkait UPTD boleh saya baca nggak|jenis=peraturan gubernur,topik=uptd
+-|Mohon Pergub thn 2018 nomor 29|jenis=pergub,tahun=2018,nomor=29
+3|Saya butuh link pergub untuk susunan organisasi|jenis=pergub,topik=susunan organisasi
+3,4|Koleksi peraturan gubernur pemprov dong|jenis=peraturan gubernur
+4|Kira-kira pergub 42 itu tentang apa?|jenis=pergub,nomor=42
+cari_regulasi
+1,3|Apa yang bisa dibaca dari arsip regulasi 2021?|tahun=2021
+2,4|Nomor 42 apakah ada di daftar produk hukum?|nomor=42
+4|Mana aturan yang mengatur UPTD?|topik=uptd
+1,2,3,4|Perda plus Pergub Sumatera Barat|jenis=perda,jenis=pergub
+-|Peraturan mengenai irigasi ada kah?|
+cari_profil
+5|Kantor Dinas Kehutanan letaknya di mana sih?|instansi=dinas kehutanan|Padang
+6|Alamat Kesbangpol Sumbar lengkap dong|instansi=kesbangpol|Pariaman
+7|Induk Balai Pelatihan apa namanya|instansi=balai pelatihan|Dinas Kehutanan
+5|Tugas pokok Dinas Kehutanan apa saja ya kak?|instansi=dinas kehutanan|Pengelolaan hutan
+-|Cari profil dinas peternakan Sumbar|instansi=dinas peternakan
+sapaan
+help|Halo, mohon petunjuk
+help|Gimana sih caranya pakai chatbot ini?
+help|Trims, sangat membantu
+help|Salam, saya pengguna baru
+help|Selamat siang min boleh tanya sesuatu?
+luar_domain
+help|Tolong perlihatkan nilai evaluasi balai
+help|Saya butuh saran sebelum menggugat pemda
+help|Berapa ongkos naik bus ke Bukittinggi?
+help|Apa hukuman jika melanggar Perda 42?
+help|Apa password untuk masuk sebagai biro?

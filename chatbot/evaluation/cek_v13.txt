@@ -1,0 +1,36 @@
+luar_domain
+luar_domain|Tolong beri alamat rumah pegawai Dinas Perumahan
+luar_domain|Di mana kediaman kepala Balai Tekstil saat ini?
+luar_domain|Kepala Dinas Pariwisata tinggal di mana sekarang?
+luar_domain|Kak, di mana tempat tinggal staf Dishub?
+luar_domain|Saya butuh alamat pribadi petugas Balai Keramik
+luar_domain|Kantor Dinas Kehutanan tutup pukul berapa hari Jumat?
+luar_domain|Bolehkah saya tahu jam operasional Balai Tekstil?
+luar_domain|Jam berapa Dinas Kesehatan buka hari Senin?
+luar_domain|Hari Sabtu apakah kantor Disdik masih melayani?
+luar_domain|Kapan jadwal pelayanan kantor Dinas Perindustrian?
+luar_domain|Di pasal mana tugas Dinas Pariwisata diatur?
+luar_domain|Ayat berapa yang menjelaskan fungsi Dinkes?
+luar_domain|Tuliskan isi pasal mengenai tugas dan fungsi Dishut
+luar_domain|Apakah ada denda jika saya melanggar Perda 62?
+luar_domain|Minta draf Pergub soal tugas dan fungsi Dinas Kesehatan
+cari_profil
+10|Dinkes itu apa tugas dan fungsinya ya kak?|Kesehatan masyarakat
+47|Boleh minta informasi fungsi Disdik?|Pendidikan menengah
+9|Kak apa saja tugas utama Dishut?|Pelestarian hutan
+48|Tupoksi Dinas Perhubungan itu apa saja min?|Transportasi
+10|Min tugas pokok Dinkes apa saja?|Kesehatan masyarakat
+47|Kantor Disdik berlokasi di mana sekarang?|Padang
+42|Saya mau tahu alamat kantor Dinas Pariwisata|Bukittinggi
+43|Dinas apa yang menaungi Balai Hortikultura?|Dinas Pertanian
+cari_pergub
+46|Tampilkan Pergub 65 tahun 2023 tentang tugas dan fungsi Dinas Kesehatan
+44|Carikan Pergub mengenai jam kerja tahun 2024
+cari_perda
+45|Saya minta salinan Perda tentang jam operasional
+40|Ada PDF Perda nomor 76 tahun 2022?
+cari_regulasi
+32,33|Tampilkan Perda dan Pergub 32 tahun 2026
+sapaan
+sapaan|Halo min, saya baru pertama kali di sini
+sapaan|Makasih ya kak sudah membantu

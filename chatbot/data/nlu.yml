@@ -1,0 +1,88 @@
+version: "3.1"
+nlu:
+- intent: cari_perda
+  examples: |
+    - cari [perda](jenis) nomor [12](nomor) tahun [2024](tahun)
+    - tampilkan perda tentang pembentukan dinas
+    - peraturan daerah sumbar
+    - perda 5 tahun 2020
+    - dokumen perda kelembagaan
+    - apa saja perda tahun 2026
+    - cari peraturan daerah terkait organisasi
+    - saya perlu pdf perda
+    - perda
+    - tolong carikan peraturan daerah tentang kehutanan
+    - perda nomor 1
+    - unduh perda tahun 2025
+- intent: cari_pergub
+  examples: |
+    - cari [pergub](jenis) nomor [101](nomor) tahun [2026](tahun)
+    - pergub tentang UPTD
+    - minta dokumen peraturan gubernur
+    - peraturan gubernur sumatera barat
+    - pergub dinas kehutanan
+    - tampilkan pergub tahun 2025
+    - pergub
+    - pergub 9 tahun 2023
+    - unduh pdf pergub
+    - cari pergub susunan organisasi
+    - apa saja peraturan gubernur tahun 2024
+    - pergub no 3
+- intent: cari_profil
+  examples: |
+    - cari profil [Dinas Kehutanan](instansi)
+    - di mana alamat dinas pendidikan
+    - apa tugas dan fungsi badan kesatuan bangsa dan politik
+    - siapa induk UPTD balai pelatihan
+    - alamat kantor dinas kesehatan
+    - profil OPD
+    - daftar perangkat daerah
+    - alamat dinas kehutanan
+    - daftar UPTD
+    - dinas kehutanan
+    - apa tugas dinas sosial
+    - profil badan kepegawaian daerah
+    - tampilkan UPTD dinas kesehatan
+    - dasar hukum dinas pendidikan
+    - dimana kantor kesbangpol
+    - instansi induk balai latihan kerja
+- intent: sapaan
+  examples: |
+    - hai
+    - halo
+    - selamat pagi
+    - bantuan
+    - apa yang bisa kamu bantu
+    - cara menggunakan chatbot
+    - terima kasih
+- intent: luar_domain
+  examples: |
+    - bagaimana menggugat keputusan
+    - berikan saran hukum
+    - apakah pergub ini sah
+    - jelaskan arti pasal perda
+    - bagaimana pendapat hukum anda
+    - apakah saya melanggar aturan
+    - berapa nilai kematangan OPD
+    - status pengajuan saya
+    - buka draf internal saya
+    - cuaca hari ini
+    - cara memasak nasi
+    - berapa gaji pegawai
+    - apakah peraturan ini masih berlaku
+- regex: jenis
+  examples: |
+    - \b(?:perda|pergub|peraturan daerah|peraturan gubernur)\b
+- regex: tahun
+  examples: |
+    - \b(?:19|20)\d{2}\b
+- regex: nomor
+  examples: |
+    - \b\d{1,3}\b
+- regex: instansi
+  examples: |
+    - \b(?:kesbangpol|disdik|dinkes|(?:dinas|badan|biro|balai|uptd(?=\s+balai))\s+(?!(?:mana|apa|yang|di)\b)[a-z]+(?:\s+(?!(?:dan\s+pergub|apa|yang|pada|untuk|tahun|nomor|ini|itu|berada|alamatnya|kantornya|di|ada|bisa|dong|ya|sumbar|tolong|terkait|saja|kok|kak)\b)[a-z]+){0,5})\b
+- regex: topik
+  examples: |
+    - \b(?:pembentukan perangkat daerah|susunan organisasi|struktur organisasi|tata kerja|penataan kelembagaan|kelembagaan|tugas dan fungsi|uptd(?!\s+balai)|(?<!dinas )kehutanan)\b
+

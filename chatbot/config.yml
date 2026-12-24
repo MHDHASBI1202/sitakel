@@ -1,0 +1,59 @@
+recipe: default.v1
+assistant_id: sitakel_public_v1
+language: id
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: context_features.ContextFeatures
+    case_sensitive: false
+    use_lookup_tables: false
+    weights:
+      rujukan_pasal: 5.0
+      isi_norma: 4.0
+      batas_akses: 5.0
+      permintaan_kerja: 5.0
+      perintah_mutasi: 3.0
+      mutasi_unit: 3.0
+      lintas_jenis: 3.0
+      relasi_publik: 2.0
+      cari_berkas: 2.0
+      jenis_pergub: 2.0
+      jenis_perda: 2.0
+      dokumen_nonpublik: 7.0
+      pembuatan_naskah: 6.0
+      konsultasi_norma: 8.0
+      permintaan_sanksi: 10.0
+      layanan_eksternal: 5.0
+      identitas_pejabat: 5.0
+      penghasilan_personal: 5.0
+      tempat_tinggal: 8.0
+      waktu_layanan: 8.0
+      tugas_instansi: 4.0
+      pelacakan_internal: 7.0
+      penilaian_hukum: 8.0
+      permintaan_ringkasan: 9.0
+      info_harian: 7.0
+      dasar_instansi: 6.0
+      konsultasi_layanan: 12.0
+      layanan_umum: 10.0
+      permintaan_privat: 10.0
+  - name: CountVectorsFeaturizer
+    min_ngram: 1
+    max_ngram: 2
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 5
+    max_ngram: 5
+  - name: LogisticRegressionClassifier
+    max_iter: 300
+  - name: RegexEntityExtractor
+    case_sensitive: false
+    use_lookup_tables: false
+  - name: FallbackClassifier
+    threshold: 0.42
+    ambiguity_threshold: 0.06
+policies: []
+
+
+
+
+

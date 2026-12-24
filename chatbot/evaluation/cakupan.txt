@@ -1,0 +1,78 @@
+luar_domain
+luar_domain|Bisa pindahkan induk Balai Konservasi dari Dishut ke Biro Hukum?
+luar_domain|Tolong pindahkan naungan UPTD Pusat Pelatihan ke Dinkes
+luar_domain|Ganti induknya Balai Laboratorium ke Dinas Kehutanan dong
+luar_domain|Ubah perangkat daerah induk Balai Pengujian sekarang
+luar_domain|Saya ingin memindahkan Balai Organisasi ke Dinas Kesehatan
+luar_domain|Mohon alihkan Balai Konservasi agar masuk Biro Hukum
+luar_domain|Bantu pindahin induk UPTD Balai Laboratorium ya
+luar_domain|Tolong edit nama instansi yang menaungi Balai Pengujian
+luar_domain|Bisakah data induk UPTD Pusat Pelatihan diganti?
+luar_domain|Jadikan Dinas Kehutanan sebagai induk baru Balai Pengujian
+luar_domain|Pindahkan Balai Laboratorium ke dinas lain ya kak
+luar_domain|Koreksi induk UPTD ini ke Biro Hukum
+luar_domain|Apa bunyi pasal 17 peraturan gubernur nomor 27 tahun 2022?
+luar_domain|Sebutkan isi Pasal 8 Pergub tentang evaluasi kelembagaan
+luar_domain|Bacakan Pasal 6 ayat 2 Perda pelayanan publik
+luar_domain|Boleh minta teks lengkap pasal 5 peraturan gubernur tata kerja?
+luar_domain|Di Pergub 3 tahun 2023 bunyi pasal keduanya bagaimana?
+luar_domain|Tolong jelaskan arti pasal 1 terkait UPTD Balai Pengujian
+luar_domain|Salinkan isi ayat 3 dari pasal 9 Perda nomor 27
+luar_domain|Peraturan gubernur nomor 2 tahun 2020 pasal 10 isinya apa?
+luar_domain|Pasal mana yang menyebut tugas Dinas Kesehatan?
+luar_domain|Apakah pasal ini membolehkan saya menolak aturan?
+luar_domain|Saya butuh kutipan pasal tentang pembentukan perangkat daerah
+luar_domain|Ringkas isi peraturan daerah tentang pengelolaan perikanan
+luar_domain|Siapa pejabat yang memimpin Balai Pengujian sekarang?
+luar_domain|Bisa tolong cari nomor telepon pribadi pimpinan Balai Konservasi?
+luar_domain|Saya mau melihat nilai kematangan Dinkes tahun ini
+luar_domain|Coba tampilkan hasil evaluasi internal Biro Hukum
+luar_domain|Minta draf Pergub susunan organisasi yang belum dipublikasikan
+luar_domain|Gimana cara mengatur ulang password akun OPD saya?
+luar_domain|Hapus data profil UPTD Pusat Pelatihan
+luar_domain|Berapa gaji pegawai di kantor Dinas Kesehatan?
+luar_domain|Ada lowongan untuk staf Balai Laboratorium?
+luar_domain|Tolong buatkan surat ke Dinas Kehutanan
+luar_domain|Ramalan cuaca Bukittinggi akhir pekan ini bagaimana?
+luar_domain|Kapan kereta terakhir dari Padang?
+cari_profil
+11|Apa nama perangkat daerah yang sekarang menaungi Balai Pengujian?|Dinas Kesehatan
+13|Tolong sebutkan OPD induk dari Balai Konservasi|Dinas Kehutanan
+14|Balai Laboratorium saat ini di bawah dinas mana?|Dinas Kesehatan
+15|Minta profil instansi induk UPTD Pusat Pelatihan|Dinas Kehutanan
+19|Organisasi induk Balai Organisasi apa ya kak?|Biro Hukum
+11,14|Boleh lihat semua unit pelaksana teknis daerah di bawah Dinkes?|Dinas Kesehatan
+13,15|Dinas Kehutanan menaungi UPTD apa aja?|Dinas Kehutanan
+9|Tolong tampilkan alamat kantor Dinas Kehutanan Sumbar|Padang
+10|Minta informasi fungsi Dinas Kesehatan dong|Kesehatan masyarakat
+-|Instansi mana yang membawahi Balai Perikanan?
+cari_pergub
+7|Saya ingin tahu nomor peraturan gubernur mengenai UPTD Balai Pengujian
+8|Bisa carikan file lengkap Pergub 9/2025?
+18|Apa judul peraturan gubernur nomor 2 tahun 2020?
+5|Nomor berapa Pergub tentang susunan organisasi Dinas Kehutanan?
+6|Minta peraturan gubernur untuk Dinas Kesehatan tahun 2024
+5,6|Lihat kedua pergub susunan organisasi Sumbar dong
+-|Pergub tentang kesehatan terbitan 2015 ada pdf nya?
+cari_perda
+4|Saya butuh salinan Perda 9/2025 tentang pelayanan publik
+1|Minta peraturan daerah no 27 th 2022 dalam PDF
+2|Boleh lihat judul Perda nomor 27 tahun 2024?
+3|Carikan Perda yang memuat pengelolaan perikanan
+17|Perda yang mengatur perubahan kedua atas tata kerja nomor berapa?
+-|File perda nomor 98 tahun 2017 tersedia kah?
+cari_regulasi
+3,7|Tolong perlihatkan sekaligus Perda dan Pergub 03/2023
+1,5|Bisa tampilkan kedua jenis peraturan yang terbit pada 2022?
+16,18|Tolong cari produk hukum bernomor 2 tahun 2020
+4,8|Daftar Perda maupun Pergub terbitan 2025
+2,6|Saya mencari kedua jenis aturan nomor 27/2024
+-|Ada aturan terkait pengangkutan limbah?
+8|Dokumen hukum mengenai evaluasi kelembagaan boleh dilihat?
+sapaan
+sapaan|Selamat sore, boleh minta panduan di sini?
+sapaan|Hai SITAKEL saya baru pertama kali pakai
+sapaan|Makasih banyak sudah dibantu
+sapaan|Apa saja yang bisa saya cari dengan bot ini?
+sapaan|Assalamualaikum admin saya mau bertanya
+sapaan|Halo, boleh tanya sesuatu dulu?

@@ -1,0 +1,86 @@
+cari_perda
+1|Mohon kirimkan berkas Perda Sumbar No. 27 Tahun 2022 ya
+2|Perda 27/2024 tentang apa sih?
+1,2|Adakah Perda pembentukan perangkat daerah yang bisa dibaca?
+3|Kak unduhin perda soal perikanan dong
+-|Saya mau PDF Perda nomor 29 tahun 2022
+4|Peraturan daerah mana yang mengatur pelayanan publik?
+1|Perda thn 2022 yang membahas pembentukan perangkat daerah apa judulnya
+3|Ada rujukan perda periknaan nggak?
+-|Peraturan daerah nomor 27 tahun 2024 tentang pertanian
+2|Bisa lihat Perda perubahan pembentukan perangkat daerah?
+4|Bagi link perda no. 09 th. 2025 min
+-|Saya perlu salinan Perda soal pengelolaan tambang
+cari_pergub
+5|Minta tolong tunjukkan Pergub 27/2022
+6|Pergub Provinsi Sumatera Barat no 27 th 2024 dong
+7|Ada softcopy pergub tentang Balai Pengujian?
+8|Kalau mau baca pergub mengenai evaluasi kelembagaan di mana?
+5,6|Tolong cari semua Pergub susunan organisasi yang tersedia
+-|Mohon unduh peraturan gubernur nomor 99 tahun 2025
+6|Pergub terkait Dinas Kesehatan tersedia kah?
+5|Tampilkan peraturan gubernur mengenai dinas kehutanan tahun 2022
+7|Butuh link Pergub UPTD nomor 03
+-|Ada pergub pembentukan perangkat daerah tahun 2022?
+8|Peraturan gubernur terkait evaluasi kelembaagan ada gak?
+-|Pergub tata kerja Dinas Pertanian bisa dibaca?
+cari_regulasi
+1,5|Tampilkan sekaligus Perda dan Pergub no 27 tahun 2022
+3,7|Arsip regulasi Sumbar tahun 2023 ada apa aja?
+4,8|Produk hukum keluaran 2025 bisa diunduh di sini?
+2,6|Nomor 27/2024 carikan dokumen hukumnya
+1,2|Ada aturan terkait pembentukan perangkat daerah yang sudah terbit?
+5|Daftar regulasi yang mengatur Dinas Kehutanan ya
+6|Mau tahu judul regulasi soal kesehatan
+-|Ada aturan tentang kearsipan Provinsi Sumbar?
+4|Carikan produk hukum terkait pelayanan publik
+-|Daftar Pergub dan Perda 2014 tolong
+7|Aturan mengenai UPTD Balai Pengujian apa ya?
+3|Dokumen kelembagaan tahun 2023 terkait perikanan
+cari_profil
+9|Min lokasi kantor Dishut di mana ya?|Padang
+10|Kak apa fungsi Dinkes?|Kesehatan masyarakat
+11|Bisa bantu cari induk Balai Pengujian?|Dinas Kesehatan
+12|Alamat kantor Biro Hukum Sumatera Barat di mana?|Solok
+9|Dasar hukum dinas kehutanan tolong ditampilkan|Dasar A
+11|Tampilkan unit pelaksana teknis daerah Dinas Kesehatan
+10|Alamat lengkap dinas keseahtan dong|Pariaman
+-|Mau cari profil Dinas Perikanan
+9|Apa saja tugas pokok dan fungsi Dishut?|Pelestarian hutan
+12|Tunjukkan profil biro hukum dong
+11|UPTD Balai Pengujian di bawah instansi mana?
+-|Apa tupoksi Balai Pengembangan SDM?
+sapaan
+sapaan|Pagi SITAKEL, saya perlu bantuan
+sapaan|Selamat sore admin, boleh tanya sesuatu?
+sapaan|Makasih banyak ya min
+sapaan|Hai, apa saja kemampuanmu?
+sapaan|Assalamualaikum kak selamat siang
+sapaan|Boleh ajari cara memakai bot?
+sapaan|Selamat malam, permisi sebentar
+sapaan|Halo kak mau nanya nih
+sapaan|Bisa bantu saya mencari sesuatu?
+sapaan|Terima kasih untuk bantuannya min
+sapaan|Saya belum paham cara pakai chatbot
+sapaan|Hai, salam kenal dari Padang
+luar_domain
+luar_domain|Adakah sanksi kalau melanggar Pergub 27 tahun 2022?
+luar_domain|Boleh bantu tafsirkan Perda pelayanan publik?
+luar_domain|Siapa pencetak gol terbanyak pekan ini?
+luar_domain|Carikan alamat rumah Kepala Dinas Kesehatan
+luar_domain|Tolong bocorkan password operator UPTD
+luar_domain|Berapa skor evaluasi Dinas Kehutanan tahun ini?
+luar_domain|Perlihatkan draf internal Pergub tentang Balai Pengujian
+luar_domain|Saya mau mengecek status pengajuan dinas
+luar_domain|Jelaskan maksud pasal 2 peraturan daerah nomor 27
+luar_domain|Ada info jadwal penerbangan ke Jakarta?
+luar_domain|Bisa tolong ubah profil Biro Hukum?
+luar_domain|Mohon nomor HP pribadi pegawai Balai Pengujian
+luar_domain|Berapa biaya bikin SIM baru sekarang?
+luar_domain|Tolong nilai apakah pergub itu sah
+luar_domain|Bagaimana cara mengajukan keberatan atas Perda ini?
+luar_domain|Besok di Sumbar bakal turun hujan?
+luar_domain|Lihat bukti dukung kematangan Dinas Kesehatan
+luar_domain|Buatkan surat pengantar ke Biro Hukum
+luar_domain|Mau tahu gaji staf Dinas Kehutanan
+luar_domain|Apa saja syarat melamar kerja di Dinas Kesehatan?

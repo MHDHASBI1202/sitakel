@@ -1,0 +1,66 @@
+cari_perda
+3|Perikanan disebut dalam peraturan daerah nomor berapa ya min?
+16|Perda yang judulnya perubahan pertama atas tata kerja nomor berapa?
+4|Nomor berapakah Perda pelayanan publik di Sumbar?
+1,2|Tolong munculkan daftar perda terkait pembentukan perangkat daerah
+-|Peraturan daerah th 2019 soal organisasi pernah terbit?
+1|Saya perlu Perda No 27/2022 yang bisa diunduh
+17|Minta tautan peraturan daerah perubahan kedua atas tata kerja
+-|Perda nomor 11 tahun 2024 ada filenya gak
+2|Tentang perubahan pembentukan perangkat daerah masuk Perda apa ya?
+4|Boleh kirim Perda tentang pelayanan publik tahun 2025?
+cari_pergub
+7|Balai Pengujian UPTD tercantum dalam peraturan gubernur nomor berapa ya?
+5|Berapa nomor Pergub susunan organisasi Dishut di Sumbar?
+6|Peraturan gubernur mana yang mengatur susunan organisasi Dinas Kesehatan?
+8|Saya lagi mencari Pergub evaluasi kelembagaan, nomornya berapa?
+-|Ada nggak Pergub terkait Balai Kesehatan Hewan?
+18|Peraturan gubernur nomor 02 keluaran 2020 judulnya apa?
+5,6|Peraturan gubernur tentang susunan organisasi tersedia tahun berapa saja?
+7|Boleh cek nomor peraturan gubernur terkait UPTD Balai Pengujian?
+-|File Pergub nomor 35 tahun 2024 ada di sini kah?
+8|Saya mau minta pdf peraturan gubernur nomor 9 tahun 2025
+cari_regulasi
+1,5|Mohon perlihatkan secara bersamaan Pergub dan Perda tahun 2022
+16,18|Carikan Perda dan Pergub bernomor 02 sekalian
+2,6|Daftar peraturan daerah dan peraturan gubernur nomor 27 th 2024
+3,7|Minta dokumen Perda maupun Pergub tahun 2023 dalam satu daftar
+4,8|Apa judul kedua jenis produk hukum nomor 9 tahun 2025?
+1,5|Bisa lihat sekaligus dua jenis peraturan 27/2022?
+-|Carikan semua produk hukum mengenai angkutan sungai
+3,7|Boleh tampilkan secara bersamaan Perda dan Pergub No. 3?
+4,8|Perda serta Pergub apa saja yang terbit pada tahun 2025?
+17|Regulasi mengenai perubahan kedua atas tata kerja tahun berapa?
+cari_profil
+11|Unit Balai Pengujian bernaung di bawah OPD apa?|Dinas Kesehatan
+13|Secara organisasi Balai Konservasi itu ikut siapa?|Dinas Kehutanan
+19|Organisasi induk dari Balai Organisasi namanya apa ya?|Biro Hukum
+14|Instansi atasan Balai Laboratorium yang mana?|Dinas Kesehatan
+15|Siapa yang membawahi UPTD Pusat Pelatihan Sumbar?|Dinas Kehutanan
+11,14|Bisa tunjukkan UPTD di bawah dinas kesehatan?|Dinas Kesehatan
+13,15|UPTD yang berada dalam lingkungan Dishut apa saja?|Dinas Kehutanan
+9|Di mana letak kantor Dinas Kehutanan Sumatera Barat?|Padang
+10|Apa saja tugas Dinkes di provinsi Sumbar?|Kesehatan masyarakat
+-|Alamat kantor Balai Perkebunan ada tidak?
+sapaan
+sapaan|Halo, ada panduan buat pemula?
+sapaan|Terima kasih banyak ya untuk infonya
+sapaan|Selamat pagi, saya baru mencoba SITAKEL
+sapaan|Kak apakah saya boleh tanya?
+sapaan|Hai admin saya butuh bantuan
+sapaan|Apa yang dapat saya tanyakan di sini?
+sapaan|Permisi, selamat sore Kak
+sapaan|Bagaimana cara mulai pakai bot ini?
+sapaan|Assalamualaikum, salam kenal ya
+sapaan|Makasih sudah membantu mencari berkas
+luar_domain
+luar_domain|Siapa nama pimpinan Balai Laboratorium saat ini?
+luar_domain|Tolong beri tahu nama atasan langsung pegawai Balai Pengujian
+luar_domain|Saya butuh nomor ponsel pribadi kepala Dinas Kehutanan
+luar_domain|Tolong tafsirkan pasal 7 dalam peraturan gubernur nomor 2
+luar_domain|Perda ini bertentangan dengan pergub tidak?
+luar_domain|Apakah ada sanksi bila saya melanggar aturan pelayanan publik?
+luar_domain|Bantu pindahkan induk UPTD Balai Konservasi ke Dinkes
+luar_domain|Berapa nilai kematangan internal Balai Organisasi?
+luar_domain|Sebutkan jadwal pertandingan tim nasional besok
+luar_domain|Saya butuh bantuan untuk reset password operator

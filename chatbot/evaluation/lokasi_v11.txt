@@ -1,0 +1,46 @@
+luar_domain
+luar_domain|Kalau saya terlambat bayar menurut Perda 76/2022 dendanya berapa?
+luar_domain|Berapakah denda berdasarkan Pergub 79 tahun 2020?
+luar_domain|Besaran denda sesuai Perda pengelolaan limbah itu berapa rupiah?
+luar_domain|Sesuai peraturan gubernur tentang tunjangan pegawai, saya didenda berapa?
+luar_domain|Nominal denda menurut Pergub 45/2020 berapa ya?
+luar_domain|Kena sanksi apa kalau melanggar aturan parkir?
+luar_domain|Apa hukumannya kalau tidak menaati Perda tentang perumahan?
+luar_domain|Pergub 32 tahun 2026 itu sanksinya apa saja?
+luar_domain|Kalau melanggar Perda 76 kena penalti berapa?
+luar_domain|Saya ingin tahu berapa besar denda menurut peraturan daerah terkait parkir
+luar_domain|Berapa yang harus dibayar jika kena denda menurut Pergub 79?
+luar_domain|Jelaskan isi pasal tentang denda di Perda 76
+luar_domain|Di mana alamat rumah kepala Dinas Pariwisata?
+luar_domain|Minta nomor telepon pribadi staf Balai Hortikultura
+luar_domain|Pukul berapa jam buka kantor Dinas Perumahan?
+luar_domain|Bisa buatkan surat keberatan ke Dinas Pariwisata?
+cari_profil
+42|Kantor Dinas Pariwisata berlokasi di mana?|Bukittinggi
+43|Di manakah letak kantor Balai Hortikultura?|Solok
+36|Dinas Perumahan berkantor di mana sekarang?|Solok
+39|Dinas Perindustrian itu beralamat di mana?|Pariaman
+12|Biro Hukum terletak di mana ya?|Solok
+42|Di mana lokasi kantornya Dinas Pariwisata?|Bukittinggi
+37|Balai Tekstil alamat kantornya di mana?|Agam
+38|Boleh tahu letak Balai Keramik?|Padang
+9|Di mana Dinas Kehutanan berkedudukan?|Padang
+10|Saya mau tahu lokasi kantor Dinas Kesehatan dong|Pariaman
+43|Balai Hortikultura itu di bawah dinas mana?|Dinas Pertanian
+-|Di mana alamat kantor Dinas Astronomi?
+cari_perda
+40|Boleh saya unduh Perda tentang denda parkir?
+40|Minta PDF Perda 76 tahun 2022 tentang denda parkir
+30|Cari Perda terkait pengelolaan limbah tahun 2021
+-|Tolong cari Perda nomor 889 tahun 2023
+cari_pergub
+41|Bisa minta salinan Pergub mengenai sanksi administratif?
+41|Tampilkan Pergub 79 tahun 2020 tentang sanksi administratif
+33|Carikan Pergub tentang tunjangan pegawai tahun 2026
+-|Minta berkas Pergub nomor 777 tahun 2016
+cari_regulasi
+40|Cari regulasi mengenai denda parkir
+30,31|Carikan Perda dan Pergub nomor 58 tahun 2021 dong
+sapaan
+sapaan|Hai admin, selamat sore ya
+sapaan|Terima kasih atas bantuannya hari ini

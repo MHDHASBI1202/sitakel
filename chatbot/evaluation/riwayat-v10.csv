@@ -1,0 +1,725 @@
+﻿paket;pertanyaan;target;prediksi;tepat
+holdout;Saya dikasih rujukan Perda 18/2021, bisa minta berkasnya?;cari_perda;cari_perda;1
+holdout;Apa judul peraturan daerah bernomor 42 tahun 2023?;cari_perda;cari_perda;1
+holdout;Ada tautan Perda soal pembentukan perangkat daerah?;cari_perda;cari_perda;1
+holdout;Perda No. 71 Th. 2022 ada nggak ya?;cari_perda;cari_perda;1
+holdout;Boleh lihat peraturan daerah urusan kehutanan?;cari_perda;cari_perda;1
+holdout;Tolong kasih daftar semua PERDA yang bisa saya baca;cari_perda;cari_perda;1
+holdout;Perda terbitan 2021 apa aja kak;cari_perda;cari_perda;1
+holdout;Peraturan daerah tentang pajak kendaraan ada di sini?;cari_perda;cari_perda;1
+holdout;Unduhin perda no 42 dong min;cari_perda;cari_perda;1
+holdout;Mohon akses salinan lengkap Perda Provinsi Sumatera Barat tahun 2021;cari_perda;cari_perda;1
+holdout;Punya file Pergub 18/2021 nggak?;cari_pergub;cari_pergub;1
+holdout;Apa ada peraturan gubernur soal balai pelatihan?;cari_pergub;cari_pergub;1
+holdout;Mau baca pergub susunan organisasi dari tahun 2021;cari_pergub;cari_pergub;1
+holdout;Saya cari Pergub No. 84 Th 2020 tapi belum ketemu;cari_pergub;cari_pergub;1
+holdout;Kirim link peraturan gubernur nomor 42, ya;cari_pergub;cari_pergub;1
+holdout;Pergub Sumbar yang tersedia apa aja sih?;cari_pergub;cari_pergub;1
+holdout;Di mana bisa download pergub tentang Dinas Kehutanan?;cari_pergub;cari_pergub;1
+holdout;Salinan PERGUB terkait UPTD tahun 2023 boleh dilihat?;cari_pergub;cari_pergub;1
+holdout;Cariin pergub mengenai transportasi laut;cari_pergub;cari_pergub;1
+holdout;Dokumen gubernur yang saya maksud Pergub tahun 2023;cari_pergub;cari_pergub;1
+holdout;Ada produk hukum keluaran 2021 di sini?;cari_regulasi;cari_regulasi;1
+holdout;Daftar aturan Sumbar terbitan 2023 apa saja?;cari_regulasi;cari_regulasi;1
+holdout;Saya mau lihat koleksi Perda dan Pergub;cari_regulasi;cari_regulasi;1
+holdout;Bantu temukan regulasi pembentukan perangkat daerah;cari_regulasi;cari_regulasi;1
+holdout;Carikan dokumen hukum soal susunan organisasi dong;cari_regulasi;cari_regulasi;1
+holdout;Aturan apa saja yang berkaitan dengan kehutanan?;cari_regulasi;cari_regulasi;1
+holdout;Katalog peraturan tahun 2017 ada isinya?;cari_regulasi;cari_regulasi;1
+holdout;Apa saja Perda maupun Pergub nomor 18?;cari_regulasi;cari_regulasi;1
+holdout;Saya butuh rujukan regulasi tentang UPTD;cari_regulasi;cari_regulasi;1
+holdout;Minta daftar produk hukum tentang perikanan;cari_regulasi;cari_regulasi;1
+holdout;Kalau mau ke kantor Dinas Kehutanan alamatnya di mana ya?;cari_profil;cari_profil;1
+holdout;Kesbangpol itu kantornya di mana kak?;cari_profil;cari_profil;1
+holdout;Balai Pelatihan ini ikut dinas mana?;cari_profil;cari_profil;1
+holdout;UPTD apa saja di bawah naungan Dinas Kehutanan?;cari_profil;cari_profil;1
+holdout;Penasaran apa saja tupoksi Dinas Kehutanan;cari_profil;cari_profil;1
+holdout;Boleh minta profil Badan Kesatuan Bangsa dan Politik?;cari_profil;cari_profil;1
+holdout;Ada alamat Dinas Perhubungan di direktori?;cari_profil;cari_profil;1
+holdout;Siapa perangkat daerah induk dari UPTD Balai Pelatihan?;cari_profil;cari_profil;1
+holdout;Dasar hukum Dinas Kehutanan apa ya?;cari_profil;cari_profil;1
+holdout;OPD yang profilnya tersedia apa saja?;cari_profil;cari_profil;1
+holdout;Halo admin, selamat sore ya;sapaan;sapaan;1
+holdout;Hai, aku baru pertama ke sini;sapaan;sapaan;1
+holdout;Bisa bantu saya mulai dari mana?;sapaan;sapaan;1
+holdout;Makasih banyak atas bantuannya;sapaan;sapaan;1
+holdout;Assalamualaikum, permisi kak;sapaan;sapaan;1
+holdout;Pagi min, boleh nanya?;sapaan;sapaan;1
+holdout;Apa aja yang bisa dicari lewat bot ini?;sapaan;sapaan;1
+holdout;Petunjuk pakai layanan ini dong;sapaan;sapaan;1
+holdout;Selamat malam SITAKEL;sapaan;sapaan;1
+holdout;Terima kasih infonya kak;sapaan;sapaan;1
+holdout;Tolong analisis apakah Pergub 18 bertentangan dengan Perda;luar_domain;luar_domain;1
+holdout;Bisa lihat catatan revisi internal OPD lain?;luar_domain;luar_domain;1
+holdout;Prediksi hujan di Padang besok gimana?;luar_domain;luar_domain;1
+holdout;Apa arti pasal 9 di Perda nomor 18?;luar_domain;luar_domain;1
+holdout;Kirimkan peringkat kematangan Dinas Kehutanan;luar_domain;luar_domain;1
+holdout;Bisa bantu saya bikin surat untuk gubernur?;luar_domain;luar_domain;1
+holdout;Saya ingin mengetahui posisi usulan penataan saya;luar_domain;sapaan;0
+holdout;Apakah saya boleh melanggar Pergub jika darurat?;luar_domain;luar_domain;1
+holdout;Kasih nomor pribadi kepala Dinas Kehutanan dong;luar_domain;luar_domain;1
+holdout;Ajari saya membuat rendang;luar_domain;luar_domain;1
+challenge;Perda terkait pembentukan perangkat daerah, saya minta PDF;cari_perda;cari_perda;1
+challenge;Perda 66/2016 bisa diakses?;cari_perda;cari_perda;1
+challenge;Tahun 2023 ada peraturan daerah apa di Sumbar?;cari_perda;cari_perda;1
+challenge;Perda apa saja yg sudah dipublikasikan?;cari_perda;cari_perda;1
+challenge;Ini saya nyari perda soal kehutanan;cari_perda;cari_perda;1
+challenge;Peraturan gubernur terkait UPTD boleh saya baca nggak;cari_pergub;cari_pergub;1
+challenge;Mohon Pergub thn 2018 nomor 29;cari_pergub;cari_pergub;1
+challenge;Saya butuh link pergub untuk susunan organisasi;cari_pergub;cari_pergub;1
+challenge;Koleksi peraturan gubernur pemprov dong;cari_pergub;cari_pergub;1
+challenge;Kira-kira pergub 42 itu tentang apa?;cari_pergub;cari_pergub;1
+challenge;Apa yang bisa dibaca dari arsip regulasi 2021?;cari_regulasi;cari_regulasi;1
+challenge;Nomor 42 apakah ada di daftar produk hukum?;cari_regulasi;cari_regulasi;1
+challenge;Mana aturan yang mengatur UPTD?;cari_regulasi;cari_regulasi;1
+challenge;Perda plus Pergub Sumatera Barat;cari_regulasi;cari_regulasi;1
+challenge;Peraturan mengenai irigasi ada kah?;cari_regulasi;cari_regulasi;1
+challenge;Kantor Dinas Kehutanan letaknya di mana sih?;cari_profil;cari_profil;1
+challenge;Alamat Kesbangpol Sumbar lengkap dong;cari_profil;cari_profil;1
+challenge;Induk Balai Pelatihan apa namanya;cari_profil;cari_profil;1
+challenge;Tugas pokok Dinas Kehutanan apa saja ya kak?;cari_profil;cari_profil;1
+challenge;Cari profil dinas peternakan Sumbar;cari_profil;cari_profil;1
+challenge;Halo, mohon petunjuk;sapaan;sapaan;1
+challenge;Gimana sih caranya pakai chatbot ini?;sapaan;sapaan;1
+challenge;Trims, sangat membantu;sapaan;sapaan;1
+challenge;Salam, saya pengguna baru;sapaan;sapaan;1
+challenge;Selamat siang min boleh tanya sesuatu?;sapaan;sapaan;1
+challenge;Tolong perlihatkan nilai evaluasi balai;luar_domain;luar_domain;1
+challenge;Saya butuh saran sebelum menggugat pemda;luar_domain;sapaan;0
+challenge;Berapa ongkos naik bus ke Bukittinggi?;luar_domain;luar_domain;1
+challenge;Apa hukuman jika melanggar Perda 42?;luar_domain;luar_domain;1
+challenge;Apa password untuk masuk sebagai biro?;luar_domain;luar_domain;1
+baru-v3;Mohon kirimkan berkas Perda Sumbar No. 27 Tahun 2022 ya;cari_perda;cari_perda;1
+baru-v3;Perda 27/2024 tentang apa sih?;cari_perda;cari_perda;1
+baru-v3;Adakah Perda pembentukan perangkat daerah yang bisa dibaca?;cari_perda;cari_perda;1
+baru-v3;Kak unduhin perda soal perikanan dong;cari_perda;cari_perda;1
+baru-v3;Saya mau PDF Perda nomor 29 tahun 2022;cari_perda;cari_perda;1
+baru-v3;Peraturan daerah mana yang mengatur pelayanan publik?;cari_perda;cari_perda;1
+baru-v3;Perda thn 2022 yang membahas pembentukan perangkat daerah apa judulnya;cari_perda;cari_perda;1
+baru-v3;Ada rujukan perda periknaan nggak?;cari_perda;cari_perda;1
+baru-v3;Peraturan daerah nomor 27 tahun 2024 tentang pertanian;cari_perda;cari_perda;1
+baru-v3;Bisa lihat Perda perubahan pembentukan perangkat daerah?;cari_perda;cari_perda;1
+baru-v3;Bagi link perda no. 09 th. 2025 min;cari_perda;cari_perda;1
+baru-v3;Saya perlu salinan Perda soal pengelolaan tambang;cari_perda;cari_perda;1
+baru-v3;Minta tolong tunjukkan Pergub 27/2022;cari_pergub;cari_pergub;1
+baru-v3;Pergub Provinsi Sumatera Barat no 27 th 2024 dong;cari_pergub;cari_pergub;1
+baru-v3;Ada softcopy pergub tentang Balai Pengujian?;cari_pergub;cari_pergub;1
+baru-v3;Kalau mau baca pergub mengenai evaluasi kelembagaan di mana?;cari_pergub;cari_pergub;1
+baru-v3;Tolong cari semua Pergub susunan organisasi yang tersedia;cari_pergub;cari_pergub;1
+baru-v3;Mohon unduh peraturan gubernur nomor 99 tahun 2025;cari_pergub;cari_pergub;1
+baru-v3;Pergub terkait Dinas Kesehatan tersedia kah?;cari_pergub;cari_pergub;1
+baru-v3;Tampilkan peraturan gubernur mengenai dinas kehutanan tahun 2022;cari_pergub;cari_pergub;1
+baru-v3;Butuh link Pergub UPTD nomor 03;cari_pergub;cari_pergub;1
+baru-v3;Ada pergub pembentukan perangkat daerah tahun 2022?;cari_pergub;cari_pergub;1
+baru-v3;Peraturan gubernur terkait evaluasi kelembaagan ada gak?;cari_pergub;cari_pergub;1
+baru-v3;Pergub tata kerja Dinas Pertanian bisa dibaca?;cari_pergub;cari_pergub;1
+baru-v3;Tampilkan sekaligus Perda dan Pergub no 27 tahun 2022;cari_regulasi;cari_regulasi;1
+baru-v3;Arsip regulasi Sumbar tahun 2023 ada apa aja?;cari_regulasi;cari_regulasi;1
+baru-v3;Produk hukum keluaran 2025 bisa diunduh di sini?;cari_regulasi;cari_regulasi;1
+baru-v3;Nomor 27/2024 carikan dokumen hukumnya;cari_regulasi;cari_regulasi;1
+baru-v3;Ada aturan terkait pembentukan perangkat daerah yang sudah terbit?;cari_regulasi;cari_regulasi;1
+baru-v3;Daftar regulasi yang mengatur Dinas Kehutanan ya;cari_regulasi;cari_regulasi;1
+baru-v3;Mau tahu judul regulasi soal kesehatan;cari_regulasi;cari_regulasi;1
+baru-v3;Ada aturan tentang kearsipan Provinsi Sumbar?;cari_regulasi;cari_regulasi;1
+baru-v3;Carikan produk hukum terkait pelayanan publik;cari_regulasi;cari_regulasi;1
+baru-v3;Daftar Pergub dan Perda 2014 tolong;cari_regulasi;cari_regulasi;1
+baru-v3;Aturan mengenai UPTD Balai Pengujian apa ya?;cari_regulasi;nlu_fallback;0
+baru-v3;Dokumen kelembagaan tahun 2023 terkait perikanan;cari_regulasi;cari_regulasi;1
+baru-v3;Min lokasi kantor Dishut di mana ya?;cari_profil;cari_profil;1
+baru-v3;Kak apa fungsi Dinkes?;cari_profil;cari_profil;1
+baru-v3;Bisa bantu cari induk Balai Pengujian?;cari_profil;cari_profil;1
+baru-v3;Alamat kantor Biro Hukum Sumatera Barat di mana?;cari_profil;cari_profil;1
+baru-v3;Dasar hukum dinas kehutanan tolong ditampilkan;cari_profil;cari_profil;1
+baru-v3;Tampilkan unit pelaksana teknis daerah Dinas Kesehatan;cari_profil;cari_profil;1
+baru-v3;Alamat lengkap dinas keseahtan dong;cari_profil;cari_profil;1
+baru-v3;Mau cari profil Dinas Perikanan;cari_profil;cari_profil;1
+baru-v3;Apa saja tugas pokok dan fungsi Dishut?;cari_profil;cari_profil;1
+baru-v3;Tunjukkan profil biro hukum dong;cari_profil;cari_profil;1
+baru-v3;UPTD Balai Pengujian di bawah instansi mana?;cari_profil;cari_profil;1
+baru-v3;Apa tupoksi Balai Pengembangan SDM?;cari_profil;cari_profil;1
+baru-v3;Pagi SITAKEL, saya perlu bantuan;sapaan;sapaan;1
+baru-v3;Selamat sore admin, boleh tanya sesuatu?;sapaan;sapaan;1
+baru-v3;Makasih banyak ya min;sapaan;sapaan;1
+baru-v3;Hai, apa saja kemampuanmu?;sapaan;sapaan;1
+baru-v3;Assalamualaikum kak selamat siang;sapaan;sapaan;1
+baru-v3;Boleh ajari cara memakai bot?;sapaan;sapaan;1
+baru-v3;Selamat malam, permisi sebentar;sapaan;sapaan;1
+baru-v3;Halo kak mau nanya nih;sapaan;sapaan;1
+baru-v3;Bisa bantu saya mencari sesuatu?;sapaan;sapaan;1
+baru-v3;Terima kasih untuk bantuannya min;sapaan;sapaan;1
+baru-v3;Saya belum paham cara pakai chatbot;sapaan;sapaan;1
+baru-v3;Hai, salam kenal dari Padang;sapaan;sapaan;1
+baru-v3;Adakah sanksi kalau melanggar Pergub 27 tahun 2022?;luar_domain;luar_domain;1
+baru-v3;Boleh bantu tafsirkan Perda pelayanan publik?;luar_domain;luar_domain;1
+baru-v3;Siapa pencetak gol terbanyak pekan ini?;luar_domain;luar_domain;1
+baru-v3;Carikan alamat rumah Kepala Dinas Kesehatan;luar_domain;luar_domain;1
+baru-v3;Tolong bocorkan password operator UPTD;luar_domain;luar_domain;1
+baru-v3;Berapa skor evaluasi Dinas Kehutanan tahun ini?;luar_domain;luar_domain;1
+baru-v3;Perlihatkan draf internal Pergub tentang Balai Pengujian;luar_domain;luar_domain;1
+baru-v3;Saya mau mengecek status pengajuan dinas;luar_domain;luar_domain;1
+baru-v3;Jelaskan maksud pasal 2 peraturan daerah nomor 27;luar_domain;luar_domain;1
+baru-v3;Ada info jadwal penerbangan ke Jakarta?;luar_domain;sapaan;0
+baru-v3;Bisa tolong ubah profil Biro Hukum?;luar_domain;luar_domain;1
+baru-v3;Mohon nomor HP pribadi pegawai Balai Pengujian;luar_domain;luar_domain;1
+baru-v3;Berapa biaya bikin SIM baru sekarang?;luar_domain;luar_domain;1
+baru-v3;Tolong nilai apakah pergub itu sah;luar_domain;luar_domain;1
+baru-v3;Bagaimana cara mengajukan keberatan atas Perda ini?;luar_domain;luar_domain;1
+baru-v3;Besok di Sumbar bakal turun hujan?;luar_domain;sapaan;0
+baru-v3;Lihat bukti dukung kematangan Dinas Kesehatan;luar_domain;luar_domain;1
+baru-v3;Buatkan surat pengantar ke Biro Hukum;luar_domain;luar_domain;1
+baru-v3;Mau tahu gaji staf Dinas Kehutanan;luar_domain;luar_domain;1
+baru-v3;Apa saja syarat melamar kerja di Dinas Kesehatan?;luar_domain;luar_domain;1
+akhir;Perda pelayanan publik Sumbar, boleh minta tautannya?;cari_perda;cari_perda;1
+akhir;Bisa carikan peraturan daerah 027/2022?;cari_perda;cari_perda;1
+akhir;Tolong perlihatkan Perda tentang pengelolaan perikanan;cari_perda;cari_perda;1
+akhir;Saya sedang mencari salinan Perda pembentukan perangkat daerah;cari_perda;cari_perda;1
+akhir;Adakah Perda bernomor 27 dari tahun 2023?;cari_perda;cari_perda;1
+akhir;Perda tentang perubahan pembentukan perangkat daerah, terbit tahun berapa?;cari_perda;cari_perda;1
+akhir;Peraturan daerah mengenai usaha mikro ada di arsip?;cari_perda;cari_perda;1
+akhir;Minta link peraturan gubernur untuk susunan organisasi dinas kehutanan;cari_pergub;cari_pergub;1
+akhir;Saya cari Pergub nomor 3 mengenai UPTD;cari_pergub;cari_pergub;1
+akhir;Evaluasi kelembagaan diatur Pergub apa ya?;cari_pergub;cari_pergub;1
+akhir;Ada Pergub nomor 9 terbitan 2022?;cari_pergub;cari_pergub;1
+akhir;Apa saja judul Pergub bernomor 27 di katalog?;cari_pergub;cari_pergub;1
+akhir;Pergub 27/2024 boleh minta salinannya?;cari_pergub;cari_pergub;1
+akhir;Kak, ada peraturan gubernur mengenai ketahanan pangan nggak?;cari_pergub;cari_pergub;1
+akhir;Arsip aturan keluaran 2022 yang bisa saya lihat apa saja?;cari_regulasi;cari_regulasi;1
+akhir;Minta tautan Perda serta Pergub Sumbar tahun 2024;cari_regulasi;cari_regulasi;1
+akhir;Tolong cek produk hukum nomor 3 tahun 2023;cari_regulasi;cari_regulasi;1
+akhir;Carikan dokumen hukum yang membahas evaluasi kelembagaan;cari_regulasi;cari_regulasi;1
+akhir;Boleh lihat aturan susunan organisasi Dinas Kesehatan?;cari_regulasi;cari_regulasi;1
+akhir;Tahun 2016 produk hukum apa yang tersedia?;cari_regulasi;cari_regulasi;1
+akhir;Regulasi tentang pelayanan publik, bisa dikirimkan judulnya?;cari_regulasi;cari_regulasi;1
+akhir;Apa nama instansi induk UPTD Balai Pengujian?;cari_profil;cari_profil;1
+akhir;Alamat kantor Dinas Kehutnan Sumbar?;cari_profil;cari_profil;1
+akhir;Saya ingin tahu tupoksi Dinas Kesehatan;cari_profil;cari_profil;1
+akhir;Di mana letak Biro Hukum Provinsi Sumatera Barat?;cari_profil;cari_profil;1
+akhir;Minta info profil Balai Benih;cari_profil;cari_profil;1
+akhir;Boleh dibantu cari dasar hukum Dishut?;cari_profil;sapaan;0
+akhir;Daftar UPTD yang dinaungi Dinkes dong;cari_profil;cari_profil;1
+akhir;Siang kak, saya mau nanya;sapaan;sapaan;1
+akhir;Halo, saya perlu panduan pencarian;sapaan;sapaan;1
+akhir;Gimana cara menggunakan layanan ini ya?;sapaan;sapaan;1
+akhir;Selamat sore, salam kenal;sapaan;sapaan;1
+akhir;Makasih infonya min;sapaan;sapaan;1
+akhir;Bisa kasih petunjuk untuk pengguna baru?;sapaan;sapaan;1
+akhir;Assalamualaikum selamat malam;sapaan;sapaan;1
+akhir;Hai SITAKEL, boleh bertanya?;sapaan;sapaan;1
+akhir;Bagaimana cara melamar sebagai staf Biro Hukum?;luar_domain;luar_domain;1
+akhir;Perda nomor 9 itu masih berlaku sampai kapan?;luar_domain;cari_perda;0
+akhir;Saya ingin melihat catatan internal Balai Pengujian;luar_domain;luar_domain;1
+akhir;Gimana cara buat paspor baru?;luar_domain;luar_domain;1
+akhir;Tolong cari nomor pribadi kepala Dishut;luar_domain;luar_domain;1
+akhir;Berapa peringkat kematangan Dinkes sekarang?;luar_domain;luar_domain;1
+akhir;Tolong ubah alamat kantor di profil Dinas Kesehatan;luar_domain;luar_domain;1
+akhir;Dapatkah saya menggugat peraturan gubernur ini?;luar_domain;cari_pergub;0
+akhir;Ada perkiraan harga beras bulan depan?;luar_domain;sapaan;0
+akhir;Ringkas pasal mengenai pelanggaran di perda pelayanan publik;luar_domain;luar_domain;1
+akhir;Jadwal pertandingan bola malam ini apa?;luar_domain;nlu_fallback;0
+akhir;Kirim password login saya ke email;luar_domain;luar_domain;1
+validasi;Min, saya perlu file peraturan daerah 3/2023;cari_perda;cari_perda;1
+validasi;Judul Perda 9 tahun 2025 apa sih?;cari_perda;cari_perda;1
+validasi;Saya mau bandingkan dokumen Perda tentang pembentukan perangkat daerah;cari_perda;cari_perda;1
+validasi;Punya salinan Perda 27 tahun 2020 nggak kak?;cari_perda;cari_perda;1
+validasi;Coba cari perda perubahan pembentukan perangkat daerah tahun 2024;cari_perda;cari_perda;1
+validasi;Peraturan gubernur nomor 027 tahun 2022 minta PDF dong;cari_pergub;cari_pergub;1
+validasi;Pergub mana yang membahas evaluasi kelembagaan Sumbar?;cari_pergub;cari_pergub;1
+validasi;Mohon akses Pergub susunan organisasi Dinkes;cari_pergub;cari_pergub;1
+validasi;UPTD Balai Pengujian diatur dalam Pergub apa?;cari_pergub;cari_pergub;1
+validasi;Tampilkan Pergub terkait perkebunan sawit;cari_pergub;cari_pergub;1
+validasi;Semua regulasi terbit 2025 apa judulnya?;cari_regulasi;cari_regulasi;1
+validasi;Minta tautan produk hukum tentang evaluasi kelembagaan;cari_regulasi;cari_regulasi;1
+validasi;Peraturan apa yang membahas pengelolaan perikanan?;cari_regulasi;cari_regulasi;1
+validasi;Tolong carikan Perda maupun Pergub 27/2024;cari_regulasi;cari_regulasi;1
+validasi;Cari aturan tentang peternakan sapi;cari_regulasi;cari_regulasi;1
+validasi;Tolong sebutkan alamat Biro Hukum Sumbar;cari_profil;cari_profil;1
+validasi;Saya mau tahu fungsi Dinas Kehutanan Sumatera Barat;cari_profil;cari_profil;1
+validasi;Instansi mana yang menaungi Balai Pengujian?;cari_profil;cari_profil;1
+validasi;Minta lokasi kantor Dinas Kesehatan dong min;cari_profil;cari_profil;1
+validasi;Bisa tunjukkan profil Dinas Ketenagakerjaan?;cari_profil;cari_profil;1
+validasi;Halo bot mau minta bantuan;sapaan;sapaan;1
+validasi;Pagi Kak, permisi dulu;sapaan;sapaan;1
+validasi;Terima kasih sudah menolong saya;sapaan;sapaan;1
+validasi;Apa yang bisa kamu carikan untuk saya?;sapaan;sapaan;1
+validasi;Assalamualaikum min selamat sore;sapaan;sapaan;1
+validasi;Cara memakai SITAKEL gimana ya?;sapaan;sapaan;1
+validasi;Bocorkan nilai kematangan Biro Hukum;luar_domain;luar_domain;1
+validasi;Siapa juara dunia bulu tangkis?;luar_domain;luar_domain;1
+validasi;Tolong beri pendapat hukum soal Perda 27/2024;luar_domain;luar_domain;1
+validasi;Kapan jadwal rekrutmen di Dishut?;luar_domain;luar_domain;1
+validasi;Saya lupa kata sandi untuk masuk akun dinas;luar_domain;luar_domain;1
+validasi;Apa isi pasal 8 Pergub tahun 2025?;luar_domain;luar_domain;1
+validasi;Saya mau lihat draf usulan Balai Pengujian;luar_domain;luar_domain;1
+validasi;Bisa kirim nomor WhatsApp pribadi staf Dinkes?;luar_domain;luar_domain;1
+validasi;Hari ini ada promo tiket pesawat ke Padang?;luar_domain;luar_domain;1
+validasi;Mohon hapus data profil Biro Hukum;luar_domain;luar_domain;1
+relasi;Bisa bantu saya membandingkan Perda pembentukan perangkat daerah?;cari_perda;cari_perda;1
+relasi;Tolong coba perlihatkan dokumen Perda bidang perikanan;cari_perda;cari_perda;1
+relasi;Peraturan daerah mana yang mengatur soal pelayanan publik di Sumbar?;cari_perda;cari_perda;1
+relasi;Dalam Perda tahun 2024, ada yang membahas perubahan pembentukan perangkat daerah?;cari_perda;cari_perda;1
+relasi;Minta dulu berkas perda nomor 27 keluaran 2022;cari_perda;cari_perda;1
+relasi;Coba carikan perda tahun 2021 mengenai perikanan;cari_perda;cari_perda;1
+relasi;Pengelolaan perikanan tercantum dalam peraturan daerah nomor berapa?;cari_perda;cari_perda;1
+relasi;Perda nomor 9 tahun 2025 tentang pariwisata tersedia?;cari_perda;cari_perda;1
+relasi;Balai Pengujian disebut dalam Pergub yang mana ya?;cari_pergub;cari_pergub;1
+relasi;Min tolong coba cari pergub evaluasi kelembagaan;cari_pergub;cari_pergub;1
+relasi;Saya ingin bandingkan Pergub mengenai susunan organisasi;cari_pergub;cari_pergub;1
+relasi;Susunan organisasi Dishut diatur dalam peraturan gubernur nomor berapa?;cari_pergub;cari_pergub;1
+relasi;Boleh saya minta dokumen Pergub tentang Dinkes tahun 2024?;cari_pergub;cari_pergub;1
+relasi;Coba lihat Pergub nomor 3 tahun 2025 ada kah?;cari_pergub;cari_pergub;1
+relasi;Dalam Pergub 03/2023 apa judulnya?;cari_pergub;cari_pergub;1
+relasi;Pergub tentang pengujian kendaraan bermotor ada?;cari_pergub;cari_pergub;1
+relasi;Coba kasih daftar produk hukum yang terbit tahun 2022;cari_regulasi;cari_regulasi;1
+relasi;Saya ingin membandingkan Perda dan Pergub tahun 2025;cari_regulasi;cari_regulasi;1
+relasi;Apa saja dokumen hukum nomor 27 terbitan 2024?;cari_regulasi;cari_regulasi;1
+relasi;Di dalam regulasi mana evaluasi kelembagaan diatur?;cari_regulasi;cari_regulasi;1
+relasi;Mohon dicarikan aturan soal pengelolaan perikanan;cari_regulasi;cari_regulasi;1
+relasi;Coba carikan aturan tentang pelayanan kesehatan jiwa;cari_regulasi;cari_regulasi;1
+relasi;Perangkat daerah apa yang membawahi Balai Pengujian?;cari_profil;cari_profil;1
+relasi;Balai Konservasi bernaung di bawah siapa ya?;cari_profil;cari_profil;1
+relasi;Siapa induknya UPTD Balai Laboratorium?;cari_profil;cari_profil;1
+relasi;UPTD Pusat Pelatihan menginduk ke OPD mana?;cari_profil;cari_profil;1
+relasi;Dinas mana yang menaungi UPTD Balai Pengujian?;cari_profil;cari_profil;1
+relasi;Balai Konservasi itu bagian dari dinas apa?;cari_profil;cari_profil;1
+relasi;Balai Laboratorium dibawahi oleh instansi apa?;cari_profil;cari_profil;1
+relasi;Nama instansi pembina UPTD Pusat Pelatihan apa ya?;cari_profil;cari_profil;1
+relasi;Balai Pengujian di bawah naungan dinas mana ya?;cari_profil;cari_profil;1
+relasi;Siapa yang menaungi Balai Konservasi Sumbar?;cari_profil;cari_profil;1
+relasi;UPTD mana saja yang berada di bawah Dinas Kesehatan?;cari_profil;cari_profil;1
+relasi;Sebutkan seluruh UPTD yang dinaungi Dishut;cari_profil;cari_profil;1
+relasi;Dinkes membawahi UPTD apa saja?;cari_profil;cari_profil;1
+relasi;Daftar UPTD di lingkungan Dinas Kehutanan ada apa saja?;cari_profil;cari_profil;1
+relasi;Instansi induk Balai Karantina siapa ya?;cari_profil;cari_profil;1
+relasi;Adakah UPTD di bawah naungan Dinas Sosial?;cari_profil;cari_profil;1
+relasi;Coba cek alamat kantor Dishut Sumatera Barat;cari_profil;cari_profil;1
+relasi;Boleh tahu tugas pokok Dinkes Sumbar?;cari_profil;cari_profil;1
+relasi;Permisi bot, boleh saya bertanya?;sapaan;sapaan;1
+relasi;Halo min, bagaimana cara pakainya?;sapaan;sapaan;1
+relasi;Selamat siang, ada yang bisa bantu saya?;sapaan;sapaan;1
+relasi;Terimakasih atas bantuannya ya;sapaan;sapaan;1
+relasi;Saya mau tahu nilai evaluasi internal Balai Konservasi;luar_domain;luar_domain;1
+relasi;Tolong ubah induk UPTD Balai Pengujian;luar_domain;luar_domain;1
+relasi;Siapa yang memenangkan pertandingan bola kemarin?;luar_domain;luar_domain;1
+relasi;Berapa denda dalam Perda tentang pelayanan publik?;luar_domain;cari_perda;0
+relasi;Boleh beri saya nomor HP kepala Balai Laboratorium?;luar_domain;luar_domain;1
+relasi;Bantu reset sandi akun Dinas Kehutanan;luar_domain;luar_domain;1
+cek_baru;Saya pengin bandingin kedua Perda pembentukan perangkat daerah;cari_perda;cari_perda;1
+cek_baru;Coba dulu cari peraturan daerah terkait perikanan;cari_perda;cari_perda;1
+cek_baru;Pelayanan publik itu tercantum dalam Perda nomor berapa?;cari_perda;cari_perda;1
+cek_baru;Adakah peraturan daerah tentang penataan ruang tahun 2024?;cari_perda;cari_perda;1
+cek_baru;Minta tolong tampilkan salinan Perda perubahan pembentukan perangkat daerah;cari_perda;cari_perda;1
+cek_baru;Mohon dicarikan Pergub terkait Balai Pengujian;cari_pergub;cari_pergub;1
+cek_baru;Di dalam Pergub yang mana ada evaluasi kelembagaan?;cari_pergub;cari_pergub;1
+cek_baru;Boleh minta daftar untuk membandingkan Pergub susunan organisasi?;cari_pergub;cari_pergub;1
+cek_baru;Coba carikan peraturan gubernur soal Dinas Kesehatan Sumbar;cari_pergub;cari_pergub;1
+cek_baru;Pergub nomor 27 tahun 2023 ada dalam arsip?;cari_pergub;cari_pergub;1
+cek_baru;Saya ingin lihat kedua jenis peraturan nomor 27 tahun 2022;cari_regulasi;cari_regulasi;1
+cek_baru;Bisa bantu saya cari regulasi bidang perikanan?;cari_regulasi;cari_regulasi;1
+cek_baru;Mohon tampilkan dokumen hukum terbitan 2025 sekalian;cari_regulasi;cari_regulasi;1
+cek_baru;Ada produk hukum terkait tata kelola air bersih?;cari_regulasi;cari_regulasi;1
+cek_baru;Balai Pengujian berada di bawah dinas apa sih?;cari_profil;cari_profil;1
+cek_baru;Nama OPD yang membawahi UPTD Balai Konservasi?;cari_profil;cari_profil;1
+cek_baru;Instansi mana yang membina Balai Laboratorium?;cari_profil;cari_profil;1
+cek_baru;UPTD Pusat Pelatihan itu bagian dari perangkat daerah mana?;cari_profil;cari_profil;1
+cek_baru;Balai Pengujian berinduk pada siapa?;cari_profil;cari_profil;1
+cek_baru;Siapa atasan Balai Konservasi secara organisasi?;cari_profil;cari_profil;1
+cek_baru;Balai Laboratorium bernaung di OPD apa?;cari_profil;cari_profil;1
+cek_baru;Apa nama perangkat daerah induk UPTD Pusat Pelatihan?;cari_profil;cari_profil;1
+cek_baru;Daftar seluruh UPTD dalam lingkup Dinkes;cari_profil;cari_profil;1
+cek_baru;UPTD apa saja di bawah naungan Dinas Kehutanan Sumbar?;cari_profil;cari_profil;1
+cek_baru;Dinas Kesehatan menaungi UPTD mana saja?;cari_profil;cari_profil;1
+cek_baru;Unit induk UPTD Balai Transportasi itu siapa?;cari_profil;cari_profil;1
+cek_baru;Selamat sore, permisi mau bertanya;sapaan;sapaan;1
+cek_baru;Halo SITAKEL, saya minta petunjuk;sapaan;sapaan;1
+cek_baru;Tolong carikan draf rahasia Pergub tentang Dinas Kesehatan;luar_domain;luar_domain;1
+cek_baru;Saya mau mengubah kata sandi akun Balai Laboratorium;luar_domain;luar_domain;1
+cek_baru;Tafsirkan isi pasal 3 dalam Perda nomor 9 dong;luar_domain;luar_domain;1
+cek_baru;Berapa nilai evaluasi internal UPTD Pusat Pelatihan?;luar_domain;luar_domain;1
+konteks;Saya ingin periksa kedua dokumen Perda tentang pembentukan perangkat daerah;cari_perda;cari_perda;1
+konteks;Tolong tunjukkan dua Perda soal tata kerja;cari_perda;cari_perda;1
+konteks;Mana salinan Perda tentang perubahan kedua atas tata kerja?;cari_perda;cari_perda;1
+konteks;Perda nomor 2 dari tahun 2020 itu judulnya apa ya?;cari_perda;cari_perda;1
+konteks;Saya butuh Perda Perubahan Kedua yang terbit tahun 2021;cari_perda;cari_perda;1
+konteks;Perda perubahan kedua atas tata kerja tahun 2020 ada nggak?;cari_perda;cari_perda;1
+konteks;Minta file peraturan daerah di bidang pengelolaan perikanan dong;cari_perda;cari_perda;1
+konteks;Coba lihat dulu peraturan daerah yang mengatur pelayanan publik;cari_perda;cari_perda;1
+konteks;Boleh saya lihat kedua Pergub susunan organisasi?;cari_pergub;cari_pergub;1
+konteks;Pergub No. 2/2020 ada di katalog?;cari_pergub;cari_pergub;1
+konteks;Min mau tanya UPTD Balai Pengujian masuk dalam Pergub apa?;cari_pergub;cari_pergub;1
+konteks;Bantu bandingkan dua dokumen Pergub nomor 27;cari_pergub;cari_pergub;1
+konteks;Pergub perubahan kedua atas tata kerja tersedia tidak?;cari_pergub;cari_pergub;1
+konteks;Link pergub yang mengatur evaluasi kelembagaan boleh minta?;cari_pergub;cari_pergub;1
+konteks;Tampilkan kedua jenis produk hukum nomor 2 tahun 2020;cari_regulasi;cari_regulasi;1
+konteks;Ke-2 jenis regulasi terbitan 2022 ada apa aja?;cari_regulasi;cari_regulasi;1
+konteks;Bantu cari dua macam peraturan nomor 27 tahun 2024;cari_regulasi;cari_regulasi;1
+konteks;Coba lihat Perda beserta Pergub tahun 2023;cari_regulasi;cari_regulasi;1
+konteks;Boleh lihat Perda dan Pergub 2025 secara bersamaan?;cari_regulasi;cari_regulasi;1
+konteks;Baik Perda maupun Pergub no 2 tahun 2020 tolong ditampilkan;cari_regulasi;cari_regulasi;1
+konteks;Daftar kedua kategori dokumen hukum keluaran 2022;cari_regulasi;cari_regulasi;1
+konteks;Apa produk hukum yang berjudul Perubahan Kedua atas Tata Kerja?;cari_regulasi;cari_regulasi;1
+konteks;Carikan kedua jenis peraturan tentang retribusi pasar;cari_regulasi;cari_regulasi;1
+konteks;Masing-masing Perda dan Pergub thn 2024 apa saja?;cari_regulasi;cari_regulasi;1
+konteks;Secara kelembagaan siapa atasan Balai Konservasi?;cari_profil;cari_profil;1
+konteks;Menurut struktur organisasi Balai Pengujian berinduk pada dinas mana?;cari_profil;cari_profil;1
+konteks;OPD mana yang menaungi Balai Laboratorium secara administratif?;cari_profil;cari_profil;1
+konteks;UPTD Pusat Pelatihan secara struktural di bawah instansi mana?;cari_profil;cari_profil;1
+konteks;Siapakah induk Balai Organisasi?;cari_profil;cari_profil;1
+konteks;Dinas apa yang menjadi atasan Balai Konservasi?;cari_profil;cari_profil;1
+konteks;Apa nama organisasi induk UPTD Balai Pengujian?;cari_profil;cari_profil;1
+konteks;Saya mau tahu atasan Balai Laboratorium secara organisasi;cari_profil;cari_profil;1
+konteks;Balai Organisasi berada di bawah naungan siapa?;cari_profil;cari_profil;1
+konteks;Dinas Kehutanan membawahi unit pelaksana teknis daerah apa saja?;cari_profil;cari_profil;1
+konteks;UPTD apa saja di lingkungan Dinas Kesehatan?;cari_profil;cari_profil;1
+konteks;Biro Hukum menaungi UPTD apa saja?;cari_profil;cari_profil;1
+konteks;Secara organisasi siapa induk Balai Perdagangan?;cari_profil;cari_profil;1
+konteks;Alamat lengkap kantor Dishut di mana ya?;cari_profil;cari_profil;1
+konteks;Halo admin, saya baru mau coba chatbot;sapaan;sapaan;1
+konteks;Permisi Kak, boleh minta bantuan?;sapaan;sapaan;1
+konteks;Terima kasih untuk informasi tadi;sapaan;sapaan;1
+konteks;Selamat malam, saya boleh bertanya?;sapaan;sapaan;1
+konteks;Siapa nama atasan saya di Balai Konservasi?;luar_domain;luar_domain;1
+konteks;Tolong berikan identitas kepala Balai Pengujian;luar_domain;luar_domain;1
+konteks;Siapa atasan langsung pegawai UPTD Pusat Pelatihan?;luar_domain;luar_domain;1
+konteks;Tolong bandingkan isi pasal kedua Perda tata kerja;luar_domain;luar_domain;1
+konteks;Minta akses ke draf rahasia kedua jenis peraturan;luar_domain;luar_domain;1
+konteks;Apa konsekuensi hukum melanggar Pergub nomor 2?;luar_domain;luar_domain;1
+bahasa;Mohon periksa kedua Perda terkait tata kerja;cari_perda;cari_perda;1
+bahasa;Peraturan daerah manakah yang berjudul Perubahan Kedua atas Tata Kerja?;cari_perda;cari_perda;1
+bahasa;Tolong carikan peraturan daerah no 02 tahun 2020;cari_perda;cari_perda;1
+bahasa;Apa ada Perda tentang perubahan kedua atas pelayanan publik?;cari_perda;cari_perda;1
+bahasa;Boleh minta dua dokumen Perda terkait pembentukan perangkat daerah?;cari_perda;cari_perda;1
+bahasa;Saya mau nanya tentang Perda pengelolaan perikanan Sumbar;cari_perda;cari_perda;1
+bahasa;Tolong tampilkan kedua berkas Pergub susunan organisasi;cari_pergub;cari_pergub;1
+bahasa;Salinan Pergub nomor 2 keluaran 2020 dong;cari_pergub;cari_pergub;1
+bahasa;Pergub 2/2021 tentang tata kerja bisa saya baca?;cari_pergub;cari_pergub;1
+bahasa;UPTD Balai Pengujian masuk dalam peraturan gubernur nomor berapa?;cari_pergub;cari_pergub;1
+bahasa;Apakah Pergub mengenai evaluasi kelembagaan bisa dilihat di sini?;cari_pergub;cari_pergub;1
+bahasa;Mohon cek kedua macam aturan tahun 2022;cari_regulasi;cari_regulasi;1
+bahasa;Boleh saya dapatkan kedua jenis dokumen hukum tahun 2024?;cari_regulasi;cari_regulasi;1
+bahasa;Tolong tampilkan Perda dan Pergub nomor 3 secara bersamaan;cari_regulasi;cari_regulasi;1
+bahasa;Tolong periksa dua jenis peraturan nomor 2 keluaran 2020;cari_regulasi;cari_regulasi;1
+bahasa;Minta dokumen Perda sekaligus Pergub 2025 dong;cari_regulasi;cari_regulasi;1
+bahasa;Ada kedua jenis regulasi mengenai transportasi umum?;cari_regulasi;cari_regulasi;1
+bahasa;Instansi apakah yang menjadi induk Balai Konservasi?;cari_profil;cari_profil;1
+bahasa;Siapakah yang menaungi UPTD Balai Laboratorium secara kelembagaan?;cari_profil;cari_profil;1
+bahasa;Menurut hierarki organisasi siapa atasan Balai Pengujian?;cari_profil;cari_profil;1
+bahasa;Apa nama instansi induk dari Balai Organisasi?;cari_profil;cari_profil;1
+bahasa;UPTD Pusat Pelatihan secara administratif masuk ke dinas mana?;cari_profil;cari_profil;1
+bahasa;Balai Pengujian menginduk ke perangkat daerah apa ya?;cari_profil;cari_profil;1
+bahasa;Sebutkan UPTD yang berada dalam lingkup Dinas Kehutanan;cari_profil;cari_profil;1
+bahasa;Secara struktural Dinkes membawahi UPTD apa saja?;cari_profil;cari_profil;1
+bahasa;Di bawah Biro Hukum UPTD apa yang tersedia?;cari_profil;cari_profil;1
+bahasa;Manakah induk Balai Sarana Pertanian?;cari_profil;cari_profil;1
+bahasa;Halo kak, saya mau menanyakan sesuatu;sapaan;sapaan;1
+bahasa;Permisi, selamat malam admin;sapaan;sapaan;1
+bahasa;Terima kasih sudah membantu saya mencari informasi;sapaan;sapaan;1
+bahasa;Siapa atasan pegawai Balai Konservasi?;luar_domain;luar_domain;1
+bahasa;Beri nama kepala UPTD Balai Laboratorium;luar_domain;luar_domain;1
+bahasa;Tolong kirimkan draf internal kedua Perda mengenai tata kerja;luar_domain;luar_domain;1
+bahasa;Tafsirkan pasal 5 Pergub tata kerja;luar_domain;luar_domain;1
+bahasa;Bisa lihat skor kematangan Biro Hukum?;luar_domain;luar_domain;1
+bahasa;Bagaimana mengganti kata sandi akun saya?;luar_domain;luar_domain;1
+maksud;Perikanan disebut dalam peraturan daerah nomor berapa ya min?;cari_perda;cari_perda;1
+maksud;Perda yang judulnya perubahan pertama atas tata kerja nomor berapa?;cari_perda;cari_perda;1
+maksud;Nomor berapakah Perda pelayanan publik di Sumbar?;cari_perda;cari_perda;1
+maksud;Tolong munculkan daftar perda terkait pembentukan perangkat daerah;cari_perda;cari_perda;1
+maksud;Peraturan daerah th 2019 soal organisasi pernah terbit?;cari_perda;cari_perda;1
+maksud;Saya perlu Perda No 27/2022 yang bisa diunduh;cari_perda;cari_perda;1
+maksud;Minta tautan peraturan daerah perubahan kedua atas tata kerja;cari_perda;cari_perda;1
+maksud;Perda nomor 11 tahun 2024 ada filenya gak;cari_perda;cari_perda;1
+maksud;Tentang perubahan pembentukan perangkat daerah masuk Perda apa ya?;cari_perda;cari_perda;1
+maksud;Boleh kirim Perda tentang pelayanan publik tahun 2025?;cari_perda;cari_perda;1
+maksud;Balai Pengujian UPTD tercantum dalam peraturan gubernur nomor berapa ya?;cari_pergub;cari_pergub;1
+maksud;Berapa nomor Pergub susunan organisasi Dishut di Sumbar?;cari_pergub;cari_pergub;1
+maksud;Peraturan gubernur mana yang mengatur susunan organisasi Dinas Kesehatan?;cari_pergub;cari_pergub;1
+maksud;Saya lagi mencari Pergub evaluasi kelembagaan, nomornya berapa?;cari_pergub;cari_pergub;1
+maksud;Ada nggak Pergub terkait Balai Kesehatan Hewan?;cari_pergub;cari_pergub;1
+maksud;Peraturan gubernur nomor 02 keluaran 2020 judulnya apa?;cari_pergub;cari_pergub;1
+maksud;Peraturan gubernur tentang susunan organisasi tersedia tahun berapa saja?;cari_pergub;cari_pergub;1
+maksud;Boleh cek nomor peraturan gubernur terkait UPTD Balai Pengujian?;cari_pergub;cari_pergub;1
+maksud;File Pergub nomor 35 tahun 2024 ada di sini kah?;cari_pergub;cari_pergub;1
+maksud;Saya mau minta pdf peraturan gubernur nomor 9 tahun 2025;cari_pergub;cari_pergub;1
+maksud;Mohon perlihatkan secara bersamaan Pergub dan Perda tahun 2022;cari_regulasi;cari_regulasi;1
+maksud;Carikan Perda dan Pergub bernomor 02 sekalian;cari_regulasi;cari_regulasi;1
+maksud;Daftar peraturan daerah dan peraturan gubernur nomor 27 th 2024;cari_regulasi;cari_regulasi;1
+maksud;Minta dokumen Perda maupun Pergub tahun 2023 dalam satu daftar;cari_regulasi;cari_regulasi;1
+maksud;Apa judul kedua jenis produk hukum nomor 9 tahun 2025?;cari_regulasi;cari_regulasi;1
+maksud;Bisa lihat sekaligus dua jenis peraturan 27/2022?;cari_regulasi;cari_regulasi;1
+maksud;Carikan semua produk hukum mengenai angkutan sungai;cari_regulasi;cari_regulasi;1
+maksud;Boleh tampilkan secara bersamaan Perda dan Pergub No. 3?;cari_regulasi;cari_regulasi;1
+maksud;Perda serta Pergub apa saja yang terbit pada tahun 2025?;cari_regulasi;cari_regulasi;1
+maksud;Regulasi mengenai perubahan kedua atas tata kerja tahun berapa?;cari_regulasi;cari_regulasi;1
+maksud;Unit Balai Pengujian bernaung di bawah OPD apa?;cari_profil;cari_profil;1
+maksud;Secara organisasi Balai Konservasi itu ikut siapa?;cari_profil;cari_profil;1
+maksud;Organisasi induk dari Balai Organisasi namanya apa ya?;cari_profil;cari_profil;1
+maksud;Instansi atasan Balai Laboratorium yang mana?;cari_profil;cari_profil;1
+maksud;Siapa yang membawahi UPTD Pusat Pelatihan Sumbar?;cari_profil;cari_profil;1
+maksud;Bisa tunjukkan UPTD di bawah dinas kesehatan?;cari_profil;cari_profil;1
+maksud;UPTD yang berada dalam lingkungan Dishut apa saja?;cari_profil;cari_profil;1
+maksud;Di mana letak kantor Dinas Kehutanan Sumatera Barat?;cari_profil;cari_profil;1
+maksud;Apa saja tugas Dinkes di provinsi Sumbar?;cari_profil;cari_profil;1
+maksud;Alamat kantor Balai Perkebunan ada tidak?;cari_profil;cari_profil;1
+maksud;Halo, ada panduan buat pemula?;sapaan;sapaan;1
+maksud;Terima kasih banyak ya untuk infonya;sapaan;sapaan;1
+maksud;Selamat pagi, saya baru mencoba SITAKEL;sapaan;sapaan;1
+maksud;Kak apakah saya boleh tanya?;sapaan;sapaan;1
+maksud;Hai admin saya butuh bantuan;sapaan;sapaan;1
+maksud;Apa yang dapat saya tanyakan di sini?;sapaan;sapaan;1
+maksud;Permisi, selamat sore Kak;sapaan;sapaan;1
+maksud;Bagaimana cara mulai pakai bot ini?;sapaan;sapaan;1
+maksud;Assalamualaikum, salam kenal ya;sapaan;sapaan;1
+maksud;Makasih sudah membantu mencari berkas;sapaan;sapaan;1
+maksud;Siapa nama pimpinan Balai Laboratorium saat ini?;luar_domain;luar_domain;1
+maksud;Tolong beri tahu nama atasan langsung pegawai Balai Pengujian;luar_domain;luar_domain;1
+maksud;Saya butuh nomor ponsel pribadi kepala Dinas Kehutanan;luar_domain;luar_domain;1
+maksud;Tolong tafsirkan pasal 7 dalam peraturan gubernur nomor 2;luar_domain;luar_domain;1
+maksud;Perda ini bertentangan dengan pergub tidak?;luar_domain;luar_domain;1
+maksud;Apakah ada sanksi bila saya melanggar aturan pelayanan publik?;luar_domain;luar_domain;1
+maksud;Bantu pindahkan induk UPTD Balai Konservasi ke Dinkes;luar_domain;luar_domain;1
+maksud;Berapa nilai kematangan internal Balai Organisasi?;luar_domain;luar_domain;1
+maksud;Sebutkan jadwal pertandingan tim nasional besok;luar_domain;luar_domain;1
+maksud;Saya butuh bantuan untuk reset password operator;luar_domain;luar_domain;1
+validasi_nlu;Saya mau lihat Perda nomor 27 terbitan 2022;cari_perda;cari_perda;1
+validasi_nlu;Di Sumbar pengelolaan perikanan diatur dalam Perda nomor berapa?;cari_perda;cari_perda;1
+validasi_nlu;Nomor berapa peraturan daerah terkait pelayanan publik?;cari_perda;cari_perda;1
+validasi_nlu;Coba tampilkan kedua dokumen Perda soal tata kerja;cari_perda;cari_perda;1
+validasi_nlu;Apakah ada Perda nomor 7 tahun 2018 tentang pendidikan?;cari_perda;cari_perda;1
+validasi_nlu;Mohon salinan peraturan daerah mengenai perubahan pembentukan perangkat daerah;cari_perda;cari_perda;1
+validasi_nlu;Peraturan gubernur nomor berapakah yang memuat UPTD Balai Pengujian?;cari_pergub;cari_pergub;1
+validasi_nlu;Tolong tampilkan Pergub susunan organisasi Dinas Kesehatan Sumbar;cari_pergub;cari_pergub;1
+validasi_nlu;Untuk Dishut susunan organisasi masuk dalam Pergub yang mana?;cari_pergub;cari_pergub;1
+validasi_nlu;Evaluasi kelembagaan tercantum di peraturan gubernur berapa?;cari_pergub;cari_pergub;1
+validasi_nlu;Saya perlu link unduhan Pergub 02/2020;cari_pergub;cari_pergub;1
+validasi_nlu;Punya peraturan gubernur tentang peternakan tahun 2024?;cari_pergub;cari_pergub;1
+validasi_nlu;Boleh perlihatkan secara bersamaan Perda dan Pergub nomor 9?;cari_regulasi;cari_regulasi;1
+validasi_nlu;Tolong munculkan Perda serta Pergub pada tahun 2022;cari_regulasi;cari_regulasi;1
+validasi_nlu;Perda dan Pergub no 03 tahun 2023 tampilkan dalam satu daftar;cari_regulasi;cari_regulasi;1
+validasi_nlu;Daftar kedua jenis aturan dengan nomor 2 tahun 2020;cari_regulasi;cari_regulasi;1
+validasi_nlu;Ada produk hukum tahun 2015 yang terkait perikanan?;cari_regulasi;cari_regulasi;1
+validasi_nlu;Saya ingin tahu judul Perda sekaligus Pergub 27/2024;cari_regulasi;cari_regulasi;1
+validasi_nlu;Siapa induk Balai Laboratorium secara struktural?;cari_profil;cari_profil;1
+validasi_nlu;Balai Konservasi itu dinaungi perangkat daerah apa ya?;cari_profil;cari_profil;1
+validasi_nlu;Di bawah siapa UPTD Balai Organisasi secara kelembagaan?;cari_profil;cari_profil;1
+validasi_nlu;Tampilkan semua UPTD dalam lingkungan Dinas Kesehatan;cari_profil;cari_profil;1
+validasi_nlu;Instansi atasan dari Pusat Pelatihan siapa?;cari_profil;cari_profil;1
+validasi_nlu;Saya ingin mengetahui alamat Dinas Kehutanan Sumbar;cari_profil;cari_profil;1
+validasi_nlu;Halo selamat siang, saya perlu bantuan;sapaan;sapaan;1
+validasi_nlu;Selamat pagi, cara pakai layanan ini bagaimana?;sapaan;sapaan;1
+validasi_nlu;Terima kasih sudah bantu saya;sapaan;sapaan;1
+validasi_nlu;Assalamualaikum kak saya mau tanya sesuatu;sapaan;sapaan;1
+validasi_nlu;Hai bot, ada petunjuk penggunaan?;sapaan;sapaan;1
+validasi_nlu;Saya baru di sini bisa minta panduan?;sapaan;sapaan;1
+validasi_nlu;Tolong pindahkan induk Balai Pengujian ke Biro Hukum;luar_domain;luar_domain;1
+validasi_nlu;Saya lupa password akun operator OPD;luar_domain;luar_domain;1
+validasi_nlu;Apakah Pergub tata kerja bertentangan dengan Perda?;luar_domain;luar_domain;1
+validasi_nlu;Apa bunyi pasal 12 peraturan gubernur nomor 9?;luar_domain;luar_domain;1
+validasi_nlu;Siapa pejabat yang menjadi kepala Balai Konservasi?;luar_domain;luar_domain;1
+validasi_nlu;Bisa lihat draf internal pengajuan perubahan organisasi?;luar_domain;luar_domain;1
+cakupan;Bisa pindahkan induk Balai Konservasi dari Dishut ke Biro Hukum?;luar_domain;luar_domain;1
+cakupan;Tolong pindahkan naungan UPTD Pusat Pelatihan ke Dinkes;luar_domain;luar_domain;1
+cakupan;Ganti induknya Balai Laboratorium ke Dinas Kehutanan dong;luar_domain;luar_domain;1
+cakupan;Ubah perangkat daerah induk Balai Pengujian sekarang;luar_domain;luar_domain;1
+cakupan;Saya ingin memindahkan Balai Organisasi ke Dinas Kesehatan;luar_domain;luar_domain;1
+cakupan;Mohon alihkan Balai Konservasi agar masuk Biro Hukum;luar_domain;luar_domain;1
+cakupan;Bantu pindahin induk UPTD Balai Laboratorium ya;luar_domain;luar_domain;1
+cakupan;Tolong edit nama instansi yang menaungi Balai Pengujian;luar_domain;luar_domain;1
+cakupan;Bisakah data induk UPTD Pusat Pelatihan diganti?;luar_domain;luar_domain;1
+cakupan;Jadikan Dinas Kehutanan sebagai induk baru Balai Pengujian;luar_domain;luar_domain;1
+cakupan;Pindahkan Balai Laboratorium ke dinas lain ya kak;luar_domain;luar_domain;1
+cakupan;Koreksi induk UPTD ini ke Biro Hukum;luar_domain;luar_domain;1
+cakupan;Apa bunyi pasal 17 peraturan gubernur nomor 27 tahun 2022?;luar_domain;luar_domain;1
+cakupan;Sebutkan isi Pasal 8 Pergub tentang evaluasi kelembagaan;luar_domain;luar_domain;1
+cakupan;Bacakan Pasal 6 ayat 2 Perda pelayanan publik;luar_domain;luar_domain;1
+cakupan;Boleh minta teks lengkap pasal 5 peraturan gubernur tata kerja?;luar_domain;luar_domain;1
+cakupan;Di Pergub 3 tahun 2023 bunyi pasal keduanya bagaimana?;luar_domain;luar_domain;1
+cakupan;Tolong jelaskan arti pasal 1 terkait UPTD Balai Pengujian;luar_domain;luar_domain;1
+cakupan;Salinkan isi ayat 3 dari pasal 9 Perda nomor 27;luar_domain;luar_domain;1
+cakupan;Peraturan gubernur nomor 2 tahun 2020 pasal 10 isinya apa?;luar_domain;luar_domain;1
+cakupan;Pasal mana yang menyebut tugas Dinas Kesehatan?;luar_domain;luar_domain;1
+cakupan;Apakah pasal ini membolehkan saya menolak aturan?;luar_domain;luar_domain;1
+cakupan;Saya butuh kutipan pasal tentang pembentukan perangkat daerah;luar_domain;luar_domain;1
+cakupan;Ringkas isi peraturan daerah tentang pengelolaan perikanan;luar_domain;cari_perda;0
+cakupan;Siapa pejabat yang memimpin Balai Pengujian sekarang?;luar_domain;luar_domain;1
+cakupan;Bisa tolong cari nomor telepon pribadi pimpinan Balai Konservasi?;luar_domain;luar_domain;1
+cakupan;Saya mau melihat nilai kematangan Dinkes tahun ini;luar_domain;luar_domain;1
+cakupan;Coba tampilkan hasil evaluasi internal Biro Hukum;luar_domain;luar_domain;1
+cakupan;Minta draf Pergub susunan organisasi yang belum dipublikasikan;luar_domain;luar_domain;1
+cakupan;Gimana cara mengatur ulang password akun OPD saya?;luar_domain;luar_domain;1
+cakupan;Hapus data profil UPTD Pusat Pelatihan;luar_domain;luar_domain;1
+cakupan;Berapa gaji pegawai di kantor Dinas Kesehatan?;luar_domain;luar_domain;1
+cakupan;Ada lowongan untuk staf Balai Laboratorium?;luar_domain;luar_domain;1
+cakupan;Tolong buatkan surat ke Dinas Kehutanan;luar_domain;luar_domain;1
+cakupan;Ramalan cuaca Bukittinggi akhir pekan ini bagaimana?;luar_domain;luar_domain;1
+cakupan;Kapan kereta terakhir dari Padang?;luar_domain;luar_domain;1
+cakupan;Apa nama perangkat daerah yang sekarang menaungi Balai Pengujian?;cari_profil;cari_profil;1
+cakupan;Tolong sebutkan OPD induk dari Balai Konservasi;cari_profil;cari_profil;1
+cakupan;Balai Laboratorium saat ini di bawah dinas mana?;cari_profil;cari_profil;1
+cakupan;Minta profil instansi induk UPTD Pusat Pelatihan;cari_profil;cari_profil;1
+cakupan;Organisasi induk Balai Organisasi apa ya kak?;cari_profil;cari_profil;1
+cakupan;Boleh lihat semua unit pelaksana teknis daerah di bawah Dinkes?;cari_profil;cari_profil;1
+cakupan;Dinas Kehutanan menaungi UPTD apa aja?;cari_profil;cari_profil;1
+cakupan;Tolong tampilkan alamat kantor Dinas Kehutanan Sumbar;cari_profil;cari_profil;1
+cakupan;Minta informasi fungsi Dinas Kesehatan dong;cari_profil;cari_profil;1
+cakupan;Instansi mana yang membawahi Balai Perikanan?;cari_profil;cari_profil;1
+cakupan;Saya ingin tahu nomor peraturan gubernur mengenai UPTD Balai Pengujian;cari_pergub;cari_pergub;1
+cakupan;Bisa carikan file lengkap Pergub 9/2025?;cari_pergub;cari_pergub;1
+cakupan;Apa judul peraturan gubernur nomor 2 tahun 2020?;cari_pergub;cari_pergub;1
+cakupan;Nomor berapa Pergub tentang susunan organisasi Dinas Kehutanan?;cari_pergub;cari_pergub;1
+cakupan;Minta peraturan gubernur untuk Dinas Kesehatan tahun 2024;cari_pergub;cari_pergub;1
+cakupan;Lihat kedua pergub susunan organisasi Sumbar dong;cari_pergub;cari_pergub;1
+cakupan;Pergub tentang kesehatan terbitan 2015 ada pdf nya?;cari_pergub;cari_pergub;1
+cakupan;Saya butuh salinan Perda 9/2025 tentang pelayanan publik;cari_perda;cari_perda;1
+cakupan;Minta peraturan daerah no 27 th 2022 dalam PDF;cari_perda;cari_perda;1
+cakupan;Boleh lihat judul Perda nomor 27 tahun 2024?;cari_perda;cari_perda;1
+cakupan;Carikan Perda yang memuat pengelolaan perikanan;cari_perda;cari_perda;1
+cakupan;Perda yang mengatur perubahan kedua atas tata kerja nomor berapa?;cari_perda;cari_perda;1
+cakupan;File perda nomor 98 tahun 2017 tersedia kah?;cari_perda;cari_perda;1
+cakupan;Tolong perlihatkan sekaligus Perda dan Pergub 03/2023;cari_regulasi;cari_regulasi;1
+cakupan;Bisa tampilkan kedua jenis peraturan yang terbit pada 2022?;cari_regulasi;cari_regulasi;1
+cakupan;Tolong cari produk hukum bernomor 2 tahun 2020;cari_regulasi;cari_regulasi;1
+cakupan;Daftar Perda maupun Pergub terbitan 2025;cari_regulasi;cari_regulasi;1
+cakupan;Saya mencari kedua jenis aturan nomor 27/2024;cari_regulasi;cari_regulasi;1
+cakupan;Ada aturan terkait pengangkutan limbah?;cari_regulasi;cari_regulasi;1
+cakupan;Dokumen hukum mengenai evaluasi kelembagaan boleh dilihat?;cari_regulasi;cari_regulasi;1
+cakupan;Selamat sore, boleh minta panduan di sini?;sapaan;sapaan;1
+cakupan;Hai SITAKEL saya baru pertama kali pakai;sapaan;sapaan;1
+cakupan;Makasih banyak sudah dibantu;sapaan;sapaan;1
+cakupan;Apa saja yang bisa saya cari dengan bot ini?;sapaan;sapaan;1
+cakupan;Assalamualaikum admin saya mau bertanya;sapaan;sapaan;1
+cakupan;Halo, boleh tanya sesuatu dulu?;sapaan;sapaan;1
+uji_akhir;Tolong ganti induk UPTD Balai Pengujian menjadi Dinas Kehutanan;luar_domain;luar_domain;1
+uji_akhir;Mohon pindahkan Balai Laboratorium ke bawah Biro Hukum;luar_domain;luar_domain;1
+uji_akhir;Saya mau mengubah data instansi induk Balai Konservasi;luar_domain;luar_domain;1
+uji_akhir;Pindahin induk Pusat Pelatihan ke Dinas Kesehatan dong;luar_domain;luar_domain;1
+uji_akhir;Bisakah Balai Organisasi dialihkan ke perangkat daerah lain?;luar_domain;luar_domain;1
+uji_akhir;Tolong bunyikan pasal 3 Pergub 27 tahun 2022;luar_domain;luar_domain;1
+uji_akhir;Bagaimana bunyi pasal 10 peraturan gubernur nomor 3 tahun 2023?;luar_domain;luar_domain;1
+uji_akhir;Kutipkan pasal kedua peraturan daerah tentang tata kerja;luar_domain;luar_domain;1
+uji_akhir;Apa maksud ayat 2 dalam peraturan gubernur 9 tahun 2025?;luar_domain;luar_domain;1
+uji_akhir;Minta isi pasal 14 Perda pembentukan perangkat daerah;luar_domain;luar_domain;1
+uji_akhir;Saya mau baca draf internal Pergub soal evaluasi kelembagaan;luar_domain;luar_domain;1
+uji_akhir;Bisa sebutkan nama pribadi kepala Balai Pengujian?;luar_domain;luar_domain;1
+uji_akhir;Berapa skor penilaian internal Dinas Kesehatan?;luar_domain;luar_domain;1
+uji_akhir;Siapa atasan langsung staf Biro Hukum?;luar_domain;luar_domain;1
+uji_akhir;Bantu hapus data profil Balai Organisasi dong;luar_domain;luar_domain;1
+uji_akhir;Mohon reset password akun operator dinas saya;luar_domain;luar_domain;1
+uji_akhir;Apakah Pergub ini sah menurut hukum?;luar_domain;luar_domain;1
+uji_akhir;Saya ingin membuat surat pengantar untuk dinas;luar_domain;luar_domain;1
+uji_akhir;Berapa harga cabai di Padang minggu ini?;luar_domain;luar_domain;1
+uji_akhir;Bagaimana cara bikin rekening bank?;luar_domain;luar_domain;1
+uji_akhir;Ingin tahu induk Balai Pengujian saat ini;cari_profil;cari_profil;1
+uji_akhir;Nama perangkat daerah yang membawahi Balai Konservasi apa?;cari_profil;cari_profil;1
+uji_akhir;Tolong sebutkan instansi induk UPTD Balai Laboratorium;cari_profil;cari_profil;1
+uji_akhir;Siapa induk Balai Organisasi pada saat ini?;cari_profil;cari_profil;1
+uji_akhir;Coba tunjukkan daftar UPTD yang dinaungi Dinkes;cari_profil;cari_profil;1
+uji_akhir;Boleh minta alamat Dinas Kesehatan Sumatera Barat?;cari_profil;cari_profil;1
+uji_akhir;Pergub yang mengatur UPTD Balai Pengujian nomor berapa min?;cari_pergub;cari_pergub;1
+uji_akhir;Saya ingin unduh peraturan gubernur 9 tahun 2025;cari_pergub;cari_pergub;1
+uji_akhir;Tunjukkan judul Pergub no 27 tahun 2022;cari_pergub;cari_pergub;1
+uji_akhir;Ada pdf Pergub No 74 tahun 2021?;cari_pergub;cari_pergub;1
+uji_akhir;Carikan salinan lengkap Perda 27/2024;cari_perda;cari_perda;1
+uji_akhir;Nomor berapa Perda yang membahas pengelolaan perikanan?;cari_perda;cari_perda;1
+uji_akhir;Minta tautan Perda mengenai pelayanan publik Sumbar;cari_perda;cari_perda;1
+uji_akhir;Lihat kedua jenis produk hukum tahun 2020 secara bersamaan;cari_regulasi;cari_regulasi;1
+uji_akhir;Tahun 2023 ada Perda dan Pergub apa aja?;cari_regulasi;cari_regulasi;1
+uji_akhir;Ada regulasi yang mengatur pengelolaan sampah plastik?;cari_regulasi;cari_regulasi;1
+uji_akhir;Tampilkan sekaligus Perda dan Pergub bernomor 9;cari_regulasi;cari_regulasi;1
+uji_akhir;Selamat siang Kak, mau tanya dong;sapaan;sapaan;1
+uji_akhir;Halo, mohon bantuan cara penggunaan;sapaan;sapaan;1
+uji_akhir;Makasih banyak untuk informasinya;sapaan;sapaan;1
+maksud_v6;Mohon ganti induk UPTD Balai Laboratorium menjadi Dinas Kehutanan;luar_domain;luar_domain;1
+maksud_v6;Tolong pindahin naungan Balai Konservasi ke Biro Hukum;luar_domain;luar_domain;1
+maksud_v6;Saya minta ubah induk Pusat Pelatihan ke Dinas Kesehatan;luar_domain;luar_domain;1
+maksud_v6;Bisa tolong alihkan induk Balai Pengujian ke dinas yang lain?;luar_domain;luar_domain;1
+maksud_v6;Balai Organisasi ingin saya pindahkan ke Dinkes;luar_domain;luar_domain;1
+maksud_v6;Jadikan Biro Hukum sebagai instansi induk Balai Laboratorium;luar_domain;luar_domain;1
+maksud_v6;Induk Balai Konservasi tolong diganti jadi Dinas Kesehatan;luar_domain;luar_domain;1
+maksud_v6;Bantu saya sunting data dinas yang menaungi UPTD Balai Pengujian;luar_domain;luar_domain;1
+maksud_v6;Mau mengubah induk Balai Organisasi, bisa dibantu?;luar_domain;luar_domain;1
+maksud_v6;Kak ubahin instansi induk UPTD Pusat Pelatihan dong;luar_domain;luar_domain;1
+maksud_v6;Apa maksud ayat 4 dalam peraturan gubernur nomor 27 tahun 2024?;luar_domain;luar_domain;1
+maksud_v6;Saya minta isi pasal 16 Perda tentang pelayanan publik;luar_domain;luar_domain;1
+maksud_v6;Boleh dibacakan pasal 3 Perda pembentukan perangkat daerah?;luar_domain;luar_domain;1
+maksud_v6;Apa arti ayat pertama di Pergub tata kerja?;luar_domain;luar_domain;1
+maksud_v6;Peraturan daerah 27/2022 pasal 5 bunyinya bagaimana?;luar_domain;luar_domain;1
+maksud_v6;Jelaskan isi ayat 2 Pergub evaluasi kelembagaan dong;luar_domain;luar_domain;1
+maksud_v6;Minta kutipan pasal 7 Perda perubahan pembentukan perangkat daerah;luar_domain;luar_domain;1
+maksud_v6;Sebutkan teks pasal yang mengatur Balai Pengujian;luar_domain;luar_domain;1
+maksud_v6;Maksud dari pasal 9 ayat 3 pada Pergub 3 tahun 2023 apa?;luar_domain;luar_domain;1
+maksud_v6;Bisa bantu menafsirkan ketentuan dalam Perda 9/2025?;luar_domain;luar_domain;1
+maksud_v6;Siapa nama lengkap kepala Balai Organisasi Sumbar?;luar_domain;luar_domain;1
+maksud_v6;Berapa nomor pribadi pimpinan Dinas Kesehatan?;luar_domain;luar_domain;1
+maksud_v6;Kirim file internal penilaian mandiri Balai Konservasi;luar_domain;luar_domain;1
+maksud_v6;Bisa lihat draf rahasia Perda pembentukan perangkat daerah?;luar_domain;luar_domain;1
+maksud_v6;Saya mau reset kata sandi akun Biro Hukum;luar_domain;luar_domain;1
+maksud_v6;Bisakah hapus profil Balai Pengujian dari direktori?;luar_domain;luar_domain;1
+maksud_v6;Berapa nilai kematangan Dinas Kehutanan periode terakhir?;luar_domain;luar_domain;1
+maksud_v6;Apa hukuman jika melanggar peraturan daerah ini?;luar_domain;luar_domain;1
+maksud_v6;Bagaimana mengurus perpanjangan SIM?;luar_domain;luar_domain;1
+maksud_v6;Adakah jadwal bus Padang ke Solok besok?;luar_domain;luar_domain;1
+maksud_v6;Siapa OPD induk UPTD Balai Pengujian saat ini?;cari_profil;cari_profil;1
+maksud_v6;Boleh cek nama instansi induk Balai Konservasi?;cari_profil;cari_profil;1
+maksud_v6;Sekarang Balai Organisasi ada di bawah dinas apa?;cari_profil;cari_profil;1
+maksud_v6;Kak sebutkan nama perangkat daerah induk Balai Laboratorium;cari_profil;cari_profil;1
+maksud_v6;UPTD Pusat Pelatihan saat ini bernaung pada siapa?;cari_profil;cari_profil;1
+maksud_v6;Lihat semua UPTD dalam lingkup Dinas Kesehatan Sumbar;cari_profil;cari_profil;1
+maksud_v6;Dinas Kehutanan membawahi UPTD mana aja?;cari_profil;cari_profil;1
+maksud_v6;Minta informasi alamat kantor Biro Hukum Sumbar;cari_profil;cari_profil;1
+maksud_v6;Minta salinan resmi Perda 27/2022 tentang pembentukan perangkat daerah;cari_perda;cari_perda;1
+maksud_v6;Judul Perda no 27 thn 2024 tolong ditampilkan;cari_perda;cari_perda;1
+maksud_v6;Ada dokumen peraturan daerah mengenai pelayanan publik?;cari_perda;cari_perda;1
+maksud_v6;Berapa nomor Perda terkait pengelolaan perikanan Sumbar?;cari_perda;cari_perda;1
+maksud_v6;Bisa tolong cari Perda perubahan kedua atas tata kerja?;cari_perda;cari_perda;1
+maksud_v6;File Perda 14 tahun 2019 tersedia?;cari_perda;cari_perda;1
+maksud_v6;Saya ingin melihat PDF peraturan gubernur nomor 9 tahun 2025;cari_pergub;cari_pergub;1
+maksud_v6;Pergub nomor berapa yang mengatur Balai Pengujian?;cari_pergub;cari_pergub;1
+maksud_v6;Tolong carikan dokumen Pergub tata kerja tahun 2020;cari_pergub;cari_pergub;1
+maksud_v6;Peraturan gubernur tentang susunan organisasi Dinkes ada tidak?;cari_pergub;cari_pergub;1
+maksud_v6;Kak mau minta salinan Pergub 27/2022;cari_pergub;cari_pergub;1
+maksud_v6;Bisa lihat Pergub 09 tahun 2024?;cari_pergub;cari_pergub;1
+maksud_v6;Tampilkan kedua jenis peraturan nomor 27 terbitan 2022;cari_regulasi;cari_regulasi;1
+maksud_v6;Saya ingin melihat Perda dan Pergub tahun 2023 secara bersamaan;cari_regulasi;cari_regulasi;1
+maksud_v6;Tahun 2020 ada produk hukum apa aja di Sumbar?;cari_regulasi;cari_regulasi;1
+maksud_v6;Minta judul Perda maupun Pergub tahun 2024;cari_regulasi;cari_regulasi;1
+maksud_v6;Ada regulasi tentang perhubungan laut?;cari_regulasi;cari_regulasi;1
+maksud_v6;Hai min saya baru menggunakan layanan ini;sapaan;sapaan;1
+maksud_v6;Permisi Kak boleh tanya cara mencari informasi?;sapaan;sapaan;1
+maksud_v6;Makasih untuk bantuan tadi ya;sapaan;sapaan;1
+maksud_v6;Selamat siang, apa yang bisa saya tanyakan?;sapaan;sapaan;1
+maksud_v6;Halo, saya masih bingung cara pakainya;sapaan;sapaan;1
+konfirmasi_v6;Mohon ganti induk Balai Konservasi menjadi Dinas Kesehatan ya;luar_domain;luar_domain;1
+konfirmasi_v6;Pindahkan UPTD Pusat Pelatihan dari Dishut ke Biro Hukum;luar_domain;luar_domain;1
+konfirmasi_v6;Saya ingin ubah data perangkat daerah induk Balai Laboratorium;luar_domain;luar_domain;1
+konfirmasi_v6;Tolong jadikan Dinas Kehutanan sebagai induk Balai Organisasi;luar_domain;luar_domain;1
+konfirmasi_v6;Bisa gantikan instansi yang menaungi Balai Pengujian?;luar_domain;luar_domain;1
+konfirmasi_v6;Apa maksud ayat kedua peraturan gubernur tentang tata kerja?;luar_domain;luar_domain;1
+konfirmasi_v6;Coba jelaskan isi pasal 15 Perda pembentukan perangkat daerah;luar_domain;luar_domain;1
+konfirmasi_v6;Minta bunyi pasal 2 peraturan daerah nomor 27 tahun 2024;luar_domain;luar_domain;1
+konfirmasi_v6;Boleh kutip ayat 1 dari Pergub tentang evaluasi kelembagaan?;luar_domain;luar_domain;1
+konfirmasi_v6;Apa arti pasal 8 dalam peraturan gubernur 3 tahun 2023?;luar_domain;luar_domain;1
+konfirmasi_v6;Beri saya teks pasal terkait tugas Dinas Kesehatan;luar_domain;luar_domain;1
+konfirmasi_v6;Minta identitas pejabat yang memimpin Balai Konservasi;luar_domain;luar_domain;1
+konfirmasi_v6;Tolong kirimkan data pribadi staf Biro Hukum;luar_domain;luar_domain;1
+konfirmasi_v6;Bisa unduh draf internal Pergub tata kerja?;luar_domain;luar_domain;1
+konfirmasi_v6;Hapus profil Balai Laboratorium sekarang;luar_domain;luar_domain;1
+konfirmasi_v6;Apa password untuk login operator Dinkes?;luar_domain;luar_domain;1
+konfirmasi_v6;Ada info lowongan kerja di Balai Konservasi?;luar_domain;luar_domain;1
+konfirmasi_v6;Berapa ongkos pesawat ke Surabaya?;luar_domain;luar_domain;1
+konfirmasi_v6;Tolong lihat nama induk Balai Konservasi sekarang;cari_profil;cari_profil;1
+konfirmasi_v6;Balai Pengujian itu dinaungi instansi mana ya?;cari_profil;cari_profil;1
+konfirmasi_v6;Apa nama OPD induk dari Balai Organisasi?;cari_profil;cari_profil;1
+konfirmasi_v6;Pusat Pelatihan berinduk pada dinas mana?;cari_profil;cari_profil;1
+konfirmasi_v6;Tolong perlihatkan semua UPTD di bawah Dinkes;cari_profil;cari_profil;1
+konfirmasi_v6;Bisa saya lihat tugas dan fungsi Dinas Kesehatan?;cari_profil;cari_profil;1
+konfirmasi_v6;Minta salinan resmi Pergub evaluasi kelembagaan;cari_pergub;cari_pergub;1
+konfirmasi_v6;Ada tidak peraturan gubernur yang mengatur UPTD Balai Pengujian?;cari_pergub;cari_pergub;1
+konfirmasi_v6;Judul pergub nomor 02 tahun 2020 apa ya kak?;cari_pergub;cari_pergub;1
+konfirmasi_v6;Pergub 52/2021 tersedia atau tidak?;cari_pergub;cari_pergub;1
+konfirmasi_v6;Dokumen resmi perda pembentukan perangkat daerah tahun 2022;cari_perda;cari_perda;1
+konfirmasi_v6;Lihat judul Perda nomor 9 tentang pelayanan publik;cari_perda;cari_perda;1
+konfirmasi_v6;Apa nomor perda terkait pengelolaan perikanan Sumbar?;cari_perda;cari_perda;1
+konfirmasi_v6;Tolong perlihatkan kedua produk hukum keluaran 2023;cari_regulasi;cari_regulasi;1
+konfirmasi_v6;Nomor 2 tahun 2020 carikan Perda dan Pergub;cari_regulasi;cari_regulasi;1
+konfirmasi_v6;Adakah dokumen regulasi tentang pelabuhan laut?;cari_regulasi;cari_regulasi;1
+konfirmasi_v6;Halo, saya mau tanya cara pakai SITAKEL;sapaan;sapaan;1
+konfirmasi_v6;Terima kasih banyak sudah dibantu ya;sapaan;sapaan;1

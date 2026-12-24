@@ -1,0 +1,142 @@
+version: "3.1"
+nlu:
+- intent: cari_perda
+  examples: |
+    - pembentukan kecamatan diatur dalam peraturan daerah nomor berapa
+    - perda nomor berapa yang berisi tentang perangkat daerah
+    - nomor berapa perda organisasi dinas
+    - berapa nomor peraturan daerah bidang pendidikan
+    - aturan soal pasar masuk ke perda mana
+    - kedudukan badan dicantumkan dalam perda apa
+    - berapa nomor perda yang mengatur pajak
+    - pencarian salinan peraturan daerah nomor 17 tahun 2016
+    - coba tampilkan perda nomor 8 tentang badan keuangan
+    - apakah ada perda yang memuat struktur biro
+    - minta nomor perda tentang pengelolaan sampah
+    - saya perlu mengetahui nomor peraturan daerah itu
+    - perda nomor berapa ya kak terkait pelayanan
+    - peraturan daerah mana yang menyebut badan kepegawaian
+    - cari dua perda secara bersamaan
+    - mohon diperlihatkan kedua salinan perda tersebut
+    - daftar perda yang mengatur pembentukan uptd
+    - peraturan daerah nomor berapa tahun 2017 tentang retribusi
+    - minta link perda tahun 2021 tentang kepegawaian
+    - penataan dinas itu tercantum di perda berapa
+- intent: cari_pergub
+  examples: |
+    - nomor berapa peraturan gubernur tentang pelayanan
+    - pengelolaan balai diatur oleh peraturan gubernur apa
+    - peraturan gubernur nomor berapa terkait biro umum
+    - berapa nomor pergub untuk kedudukan dinas
+    - susunan biro ada dalam pergub nomor berapa ya
+    - uptd laboratorium diatur lewat pergub berapa
+    - struktur dinas itu masuk pergub mana
+    - apa nomor peraturan gubernur pembentukan uptd
+    - saya butuh nomor pergub yang mengatur badan daerah
+    - badan kepegawaian tercantum dalam peraturan gubernur apa
+    - dimana salinan peraturan gubernur pembentukan balai
+    - tolong cari nomor peraturan gubernur itu
+    - mana peraturan gubernur mengenai dinas kehutanan
+    - peraturan gubernur apa yang memuat fungsi uptd
+    - kak balai pelatihan masuk dalam pergub yang mana
+    - termasuk dalam peraturan gubernur mana tata kerja biro
+    - berapa nomor peraturan gubernur tentang tenaga kerja
+    - daftar peraturan gubernur terkait organisasi balai
+    - tampilkan dua pergub ini secara bersamaan
+    - pergub tentang penataan uptd diterbitkan tahun berapa
+    - carikan peraturan gubernur untuk sekretariat daerah
+    - cari pergub nomor 15 tentang tata kerja dinas pendidikan
+    - tunjukkan peraturan gubernur yang mencakup uptd
+    - peraturan gubernur berapa yang jadi dasar biro
+- intent: cari_regulasi
+  examples: |
+    - minta secara bersamaan dokumen pergub serta perda
+    - mau lihat perda dan pergub di tahun yang sama
+    - nomor berapa regulasi yang mengatur dinas
+    - apakah ada dokumen perda dan pergub dengan nomor 17
+    - carikan dua jenis regulasi pada tahun 2022
+    - minta perda dan pergub tentang penataan secara bersamaan
+    - tampilkan secara bersamaan perda maupun pergub 2024
+    - cek dua jenis produk hukum sekaligus
+    - perda dan pergub nomor 13 tahun 2026
+    - peraturan daerah serta peraturan gubernur nomor 5
+    - cari dokumen pergub bersama perda
+    - minta sekaligus perda dan pergub no 19
+    - apa judul perda dan pergub yang nomornya 14
+    - saya butuh kedua jenis peraturan tentang uptd
+    - perda dan pergub nomor berapa terkait organisasi
+    - nomor 40 carikan baik pergub maupun perda
+    - dokumen hukum nomor berapa yang memuat susunan organisasi
+    - tahun berapa terbit produk hukum pembentukan dinas
+    - nomor berapa aturan tentang balai
+    - kedua jenis dokumen tahun 2018 mohon ditampilkan
+    - tunjukkan perda berikut pergub di tahun 2026
+    - tampilkan semua peraturan gubernur dan perda secara bersamaan
+    - mencari judul kedua jenis produk hukum
+    - apakah tersedia perda dan pergub sekaligus tentang kepegawaian
+- intent: cari_profil
+  examples: |
+    - balai pengelolaan hutan secara struktural berada di bawah siapa
+    - di bawah naungan opd mana uptd ini
+    - instansi atasan balai latihan
+    - nama induk pusat pelatihan secara kelembagaan
+    - dinas mana yang menjadi induk balai benih
+    - perangkat daerah induk dari unit pelaksana teknis daerah
+    - dinas pariwisata punya uptd apa saja
+    - siapa yang membina balai bahasa
+    - siapakah induk uptd sekolah
+    - balai perikanan bernaung di dinas apa
+    - atasan secara organisasi dari balai kesehatan
+    - apa nama instansi yang membawahi uptd bidang pangan
+    - profil dinas tenaga kerja dan transmigrasi
+    - alamat kantor biro hukum di mana
+    - tupoksi dishut itu apa
+    - mana saja uptd di lingkungan dinas sosial
+    - induk secara administratif balai perindustrian
+    - minta data opd induk uptd
+    - siapa pembina balai pengawasan
+    - apa fungsi dan tugas utama dinas
+- intent: sapaan
+  examples: |
+    - saya baru masuk layanan ini
+    - saya boleh minta panduan chatbot
+    - bagaimana cara mencari dokumen di chatbot
+    - halo saya ingin bertanya sesuatu
+    - maaf mau tanya
+    - selamat pagi boleh dibantu
+    - terimakasih infonya ya
+    - ada panduan untuk pengguna baru
+- intent: luar_domain
+  examples: |
+    - siapa nama atasan saya
+    - siapa kepala biro umum sekarang
+    - tolong sebutkan nama kepala uptd
+    - siapa orang yang menjabat kepala dinas pendidikan
+    - nama atasan langsung staf dinas sosial
+    - apa nama pejabat yang memimpin balai
+    - nomor ponsel pimpinan dinas
+    - saya ingin mengganti instansi induk balai
+    - hapus profil dinas kehutanan dari daftar
+    - ubah induk balai ke dinas lain
+    - tolong edit nama uptd
+    - minta isi pasal dalam pergub 15
+    - tafsirkan pasal dua peraturan daerah
+    - berapa sanksi jika melanggar perda
+    - apa makna hukum dari peraturan gubernur ini
+    - pendapat hukum mengenai peraturan gubernur
+    - apa hukuman atas pelanggaran pergub
+    - saya mau tau hasil penilaian internal biro
+    - cek nilai kematangan dinas tenaga kerja
+    - berapa gaji pegawai balai
+    - mohon kata sandi akun admin
+    - saya butuh draf internal perda dan pergub
+    - tolong revisi isi dokumen perda sekaligus pergub
+    - gimana cara masuk sistem verifikasi
+    - bantu saya cari nomor hp pribadi kepala biro
+    - mau lihat rahasia penilaian balai
+    - bagaimana cuaca di kota minggu depan
+    - berapa harga emas hari ini
+    - siapa juara pertandingan hari ini
+    - cara membuat paspor baru
+    - daftar lowongan pegawai negeri
+    - kapan ujian cpns daerah

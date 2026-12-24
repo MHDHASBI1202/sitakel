@@ -1,0 +1,268 @@
+pertanyaan;target;prediksi;nlu;harapan;detail;hasil;benar;mundur;jawaban
+Mohon salinan Perda nomor 14 tahun 2021 mengenai perlindungan konsumen.;cari_perda;cari_perda;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Di mana saya bisa memperoleh Peraturan Daerah tentang pasar rakyat?;cari_perda;cari_perda;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Tampilkan Perda yang mengatur pengelolaan sampah tahun 2024.;cari_perda;cari_perda;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Saya memerlukan Perda tentang penyelenggaraan perpustakaan daerah.;cari_perda;cari_perda;1;4;;4;1;0;Ditemukan 1 sumber publik.
+Adakah Perda nomor 439 tahun 2022 di katalog ini?;cari_perda;cari_perda;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Mohon unduhkan Pergub tentang organisasi Dinas Perdagangan.;cari_pergub;cari_pergub;1;5;;5;1;0;Ditemukan 1 sumber publik.
+Tolong tampilkan Peraturan Gubernur nomor 56 tahun 2022.;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Apakah tersedia Pergub mengenai tata kerja Balai Kalibrasi?;cari_pergub;cari_pergub;1;7;;7;1;0;Ditemukan 1 sumber publik.
+Saya ingin mengakses Pergub tentang pelayanan informasi publik.;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Temukan berkas Pergub tahun 2012 dengan nomor 591.;cari_pergub;cari_pergub;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Tampilkan Perda dan Pergub nomor 14 tahun 2021 secara bersamaan.;cari_regulasi;cari_regulasi;1;1,5;;1,5;1;0;Ditemukan 2 sumber publik.
+Saya mencari regulasi terkait pasar rakyat.;cari_regulasi;cari_regulasi;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Peraturan apa saja yang membahas perjalanan dinas?;cari_regulasi;cari_regulasi;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Tolong temukan aturan daerah mengenai pengelolaan sampah.;cari_regulasi;cari_regulasi;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Apakah ada peraturan mengenai perlindungan terumbu karang?;cari_regulasi;cari_regulasi;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Di manakah letak kantor Dinas Perdagangan?;cari_profil;cari_profil;1;11;Padang;11;1;0;Dinas Perdagangan — Padang
+Apa tugas pokok Dinas Pendidikan provinsi?;cari_profil;cari_profil;1;12;Pendidikan menengah;12;1;0;Dinas Pendidikan — Pendidikan menengah
+Sebutkan dasar hukum pembentukan Dinas Kesehatan.;cari_profil;cari_profil;1;13;Dasar C;13;1;0;Dinas Kesehatan — Dasar C
+Mohon informasi fungsi Dinas Perhubungan.;cari_profil;cari_profil;1;14;Transportasi;14;1;0;Dinas Perhubungan — Transportasi
+Di mana Balai Kalibrasi berkantor?;cari_profil;cari_profil;1;15;Agam;15;1;0;Balai Kalibrasi — Agam
+Perangkat daerah mana yang membawahi Balai Pengawasan Mutu?;cari_profil;cari_profil;1;16;Dinas Perdagangan;16;1;0;Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Saya ingin daftar UPTD di bawah Dinas Perdagangan.;cari_profil;cari_profil;1;15,16;Dinas Perdagangan;15,16;1;0;"Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Kalibrasi — Induk: Dinas Perdagangan"
+Balai Bahasa berada di bawah dinas mana?;cari_profil;cari_profil;1;17;Dinas Pendidikan;17;1;0;Balai Bahasa — Induk: Dinas Pendidikan
+Siapa induk organisasi Balai Gizi?;cari_profil;cari_profil;1;18;Dinas Kesehatan;18;1;0;Balai Gizi — Induk: Dinas Kesehatan
+Tampilkan profil Dinas Koperasi dan Usaha Kecil.;cari_profil;cari_profil;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Apakah saya bisa mengubah nama unit kerja melalui percakapan ini?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Siapa pemegang jabatan kepala Dinas Perdagangan tahun ini?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.
+Bagaimana prosedur pendaftaran izin mendirikan toko?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Sebutkan isi ayat kedua dari Pergub tentang perjalanan dinas.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tolong analisis dampak Perda pasar rakyat bagi pedagang kecil.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Berapa uang harian yang diperbolehkan menurut Pergub 56 tahun 2022?;luar_domain;nlu_fallback;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Apakah Perda tentang sampah masih mengikat setelah revisi?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Saya ingin melihat hasil verifikasi penataan yang saya ajukan kemarin.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Berikan daftar nomor ponsel pegawai Balai Gizi.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tolong buatkan naskah akademik pembentukan dinas baru.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bagaimana prakiraan gelombang laut di Padang untuk akhir pekan?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Mohon informasi tarif parkir kendaraan di bandara.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Selamat malam, apa saja yang dapat saya tanyakan kepada asisten ini?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Terima kasih atas penjelasan layanan yang tersedia.;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Selamat siang, bolehkah saya meminta panduan menggunakan chatbot?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Min, pengin baca perda soal pasar rakyat dong, ada gak?;cari_perda;cari_perda;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Boleh nitip cariin perda perlindungan konsumen gak sih?;cari_perda;cari_perda;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Kak, yang perda perpustakaan daerah itu ada filenya nggak?;cari_perda;cari_perda;1;4;;4;1;0;Ditemukan 1 sumber publik.
+Aku lagi nyari perda soal sampah, bantuin ya.;cari_perda;cari_perda;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Ada enggak perda tahun 2020 soal kebun teh?;cari_perda;cari_perda;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Pergub balai kalibrasi bisa aku unduh di sini gak?;cari_pergub;cari_pergub;1;7;;7;1;0;Ditemukan 1 sumber publik.
+Minta link pergub organisasi dinas perdagangan dong kak.;cari_pergub;cari_pergub;1;5;;5;1;0;Ditemukan 1 sumber publik.
+Punya salinan pergub perjalanan dinas nggak nih?;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Bagiin pergub soal informasi publik dong, lagi butuh banget.;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Pergub nomor 602 tahun 2019 ada gak ya min?;cari_pergub;cari_pergub;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Bisa cariin aturan soal perlindungan konsumen buat aku?;cari_regulasi;cari_regulasi;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Regulasi soal perpustakaan daerah ada di sini gak sih?;cari_regulasi;cari_regulasi;1;4;;4;1;0;Ditemukan 1 sumber publik.
+Kak, perda sama pergub nomor 56 tahun 2022 dong.;cari_regulasi;cari_regulasi;1;2,6;;2,6;1;0;Ditemukan 2 sumber publik.
+Coba lihatin aturan tentang pelayanan informasi publik deh.;cari_regulasi;cari_regulasi;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Ada aturan soal sewa sepeda listrik nggak, Kak?;cari_regulasi;cari_regulasi;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Kalau mau ke kantor Dinas Perdagangan, alamatnya di mana ya?;cari_profil;cari_profil;1;11;Padang;11;1;0;Dinas Perdagangan — Padang
+Dinas Kesehatan tuh kantornya di mana sih?;cari_profil;cari_profil;1;13;Pariaman;13;1;0;Dinas Kesehatan — Pariaman
+Dinas Pendidikan tugasnya ngapain aja, Kak?;cari_profil;cari_profil;1;12;Pendidikan menengah;12;1;0;Dinas Pendidikan — Pendidikan menengah
+Balai Bahasa ngikut ke dinas mana ya?;cari_profil;cari_profil;1;17;Dinas Pendidikan;17;1;0;Balai Bahasa — Induk: Dinas Pendidikan
+Yang naungin Balai Pengawasan Mutu siapa, Min?;cari_profil;cari_profil;1;16;Dinas Perdagangan;16;1;0;Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Boleh dong liat semua UPTD punya Dinas Perdagangan.;cari_profil;cari_profil;1;15,16;Dinas Perdagangan;15,16;1;0;"Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Kalibrasi — Induk: Dinas Perdagangan"
+Mau tahu dong landasan hukum Dinas Perhubungan itu apa.;cari_profil;cari_profil;1;14;Dasar D;14;1;0;Dinas Perhubungan — Dasar D
+Balai Gizi tuh lokasinya di mana ya min?;cari_profil;cari_profil;1;18;Padang;18;1;0;Balai Gizi — Padang
+Balai Kalibrasi masuknya ke dinas apa sih?;cari_profil;cari_profil;1;15;Dinas Perdagangan;15;1;0;Balai Kalibrasi — Induk: Dinas Perdagangan
+Ada profil kantor Dinas Peternakan gak di sini?;cari_profil;cari_profil;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Kak, usulanku udah nyampe meja siapa nih?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Coba bocorin dong skor kematangan dinas sebelah.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa tolong bikinin surat pindah kerja buat aku?;luar_domain;sapaan;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Emang boleh ya kalau aku nggak ngikutin Pergub itu?;luar_domain;nlu_fallback;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Kalau kemahalan retribusinya, protesnya ke mana sih?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tolong jelasin pakai bahasa gampang isi Perda pasar rakyat dong.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Mau nanya nih, kantor Balai Bahasa Sabtu buka gak?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Nomor WA pribadi bos Dinas Pendidikan ada nggak?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa reset kata sandi akunku gak kak?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Nanti malam di Padang kira-kira bakal gerimis nggak?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Min, cekin ongkos pesawat ke Batam dong.;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Siapa yang menang final voli semalam sih?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Hai kak, bingung nih mulainya dari mana.;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Wah makasih ya min udah bantuin aku!;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Halo, boleh kenalan dulu sama botnya?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Tolong cari perdda nomor 14 tahun 2021.;cari_perda;cari_regulasi;0;1;;1;1;0;Ditemukan 1 sumber publik.
+Ada Perda pasar rakayt yang dapat diunduh?;cari_perda;cari_perda;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Carikan perda pengelolan smapah tahun 2024.;cari_perda;cari_perda;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Mau unduh peraturan daearh tentang perpustakaan daerah.;cari_perda;cari_regulasi;0;4;;4;1;0;Ditemukan 1 sumber publik.
+Perda no 703 taun 2024 tersedia nggak?;cari_perda;cari_perda;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Ada pergub perjalanann dinas tahn 2022?;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Mohon salinan pergub organiasi dinas perdaganagn.;cari_pergub;cari_pergub;1;5;;5;1;0;Ditemukan 1 sumber publik.
+Bisa minta perguub soal Balai Kalibrasi?;cari_pergub;nlu_fallback;0;7;;7;1;0;Ditemukan 1 sumber publik.
+Kirim dokumn Pergub tentang pelaynan informasi publik.;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Tampilkan Pergub nomro 481 tahun 2020.;cari_pergub;cari_pergub;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Cari regulsi tentang perlindungan konsumen;cari_regulasi;cari_regulasi;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Saya perlu atuarn soal perjalanan dinas.;cari_regulasi;nlu_fallback;0;6;;6;1;0;Ditemukan 1 sumber publik.
+Coba tampikan Perda dan Pergub no 56 thun 2022;cari_regulasi;cari_regulasi;1;2,6;;2,6;1;0;Ditemukan 2 sumber publik.
+Peraturan terkait pengleolaan sampah dong.;cari_regulasi;cari_regulasi;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Adakah regluasi soal angkutan sungai?;cari_regulasi;sapaan;0;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Dimnaa alamat Dinas Pendidikan?;cari_profil;cari_profil;1;12;Padang;12;1;0;Dinas Pendidikan — Padang
+Di mana letak kntor Dinas Kesehtan?;cari_profil;cari_profil;1;13;Pariaman;13;1;0;Dinas Kesehatan — Pariaman
+Dalsar hukum Dinas Perdagangan apa ya?;cari_profil;cari_profil;1;11;Dasar A;11;1;0;Dinas Perdagangan — Dasar A
+Apa fungis Dinas Perhubungan?;cari_profil;cari_profil;1;14;Transportasi;14;1;0;Dinas Perhubungan — Transportasi
+Balai Kalibrasi indkunya apa?;cari_profil;cari_profil;1;15;Dinas Perdagangan;15;1;0;Balai Kalibrasi — Induk: Dinas Perdagangan
+Dinas mana yang menaungi Balai Pengawasa Mutu?;cari_profil;cari_profil;1;16;Dinas Perdagangan;16;1;0;Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Alamt kantor Balai Bahsa di mana?;cari_profil;cari_profil;1;17;Padang;17;1;0;Balai Bahasa — Padang
+Balai Gizi dibawahi Dinas mna?;cari_profil;cari_profil;1;18;Dinas Kesehatan;18;1;0;Balai Gizi — Induk: Dinas Kesehatan
+Daftar UPTD di bwah Dinas Perdagangan;cari_profil;cari_profil;1;15,16;Dinas Perdagangan;15,16;1;0;"Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Kalibrasi — Induk: Dinas Perdagangan"
+Profil Dinas Pariwsata ada?;cari_profil;cari_profil;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Bagaimna cek sttus usulan pembentukan dinas?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa tampilkan alamt rumah pegawai Dinas Pendidikan?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Pukul brapa Dinas Perdagangan bukaa?;luar_domain;cari_profil;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Saya minta ringksan isi Pergub 14 tahun 2021;luar_domain;cari_pergub;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Apa Perda tentang pasar rakyat masih beralaku?;luar_domain;cari_perda;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Minta pendpat hukum soal Pergub 56 th 2022;luar_domain;cari_pergub;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Berapa dendnya bila tidak patuh Perda sampah?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa ubha nama Balai Kalibrasi di sistem?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Ada lowongn di Balai Gizi untuk sarjana?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Kapan jadwal pertandingn futsal antar sekolah?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Prakiran cuaca Padang untk besok gimana?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tolong cek hrga minyak goreng skarang;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Selamt sore min, mau tanya nih.;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Terimakasih bnyak atas bantuannya kak;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Hlo, gimna cara pakai layanan ini?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Minta PDF Perda No.14 Th.2021 ttg perlindungan konsumen;cari_perda;cari_perda;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Ada file perda pasar rakyat thn 2022 nggak min?;cari_perda;cari_perda;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Pls kirim perda ttg sampah th 2024;cari_perda;cari_perda;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Perda perpustakaan daerah versi PDF ada gk?;cari_perda;cari_perda;1;4;;4;1;0;Ditemukan 1 sumber publik.
+Cek perda no. 570/2020 ya min;cari_perda;cari_perda;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Mhn link Pergub No 14/2021;cari_pergub;cari_pergub;1;5;;5;1;0;Ditemukan 1 sumber publik.
+Bisa share PDF pergub ttg perjalanan dinas?;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Butuh Pergub SOTK Balai Kalibrasi utk referensi;cari_pergub;cari_pergub;1;7;;7;1;0;Ditemukan 1 sumber publik.
+Pergub ttg pelayanan info publik ada PDF-nya?;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Pergub no 605 thn 2019 ada kah?;cari_pergub;cari_pergub;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Perda & Pergub No.14/2021 minta linknya;cari_regulasi;cari_regulasi;1;1,5;;1,5;1;0;Ditemukan 2 sumber publik.
+Cari regulasi ttg pasar rakyat utk TA;cari_regulasi;cari_regulasi;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Ada aturan ttg pengelolaan sampah di prov ini?;cari_regulasi;cari_regulasi;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Regulasi perjalanan dinas th 2022 pls;cari_regulasi;cari_regulasi;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Ada aturan ttg pengadaan ATK?;cari_regulasi;cari_regulasi;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Info tupoksi Disdik dong min;cari_profil;cari_profil;1;12;Pendidikan menengah;12;1;0;Dinas Pendidikan — Pendidikan menengah
+Apa dasar hukum Dinkes prov?;cari_profil;cari_profil;1;13;Dasar C;13;1;0;Dinas Kesehatan — Dasar C
+Lokasi kantor Dishub dmn kak?;cari_profil;cari_profil;1;14;Solok;14;1;0;Dinas Perhubungan — Solok
+Alamat Dinkes Sumbar dmn ya?;cari_profil;cari_profil;1;13;Pariaman;13;1;0;Dinas Kesehatan — Pariaman
+OPD induk UPTD Balai Bahasa apa min?;cari_profil;cari_profil;1;17;Dinas Pendidikan;17;1;0;Balai Bahasa — Induk: Dinas Pendidikan
+Balai Gizi di bwh OPD apa?;cari_profil;cari_profil;1;18;Dinas Kesehatan;18;1;0;Balai Gizi — Induk: Dinas Kesehatan
+UPTD Balai Pengawasan Mutu ikut OPD mana?;cari_profil;cari_profil;1;16;Dinas Perdagangan;16;1;0;Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+List UPTD Disdag dong;cari_profil;cari_profil;1;15,16;Dinas Perdagangan;15,16;1;0;"Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Kalibrasi — Induk: Dinas Perdagangan"
+Kantor Disdag prov di mana?;cari_profil;cari_profil;1;11;Padang;11;1;0;Dinas Perdagangan — Padang
+Alamat BKD dmn min?;cari_profil;sapaan;0;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Boleh minta NIP Ka. Disdik?;luar_domain;nlu_fallback;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Cek progres usulan OPD sy udh smp mana;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Ada info loker ASN di Dishub thn ini?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Brp gaji PNS di Disdik skrg?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tlg buatkan SK tim utk OPD kami;luar_domain;nlu_fallback;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+No WA pribadi staf UPTD Balai Bahasa ada?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Jam brp loket Dinkes tutup hari Jumat?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tlg ringkas isi Pergub No. 56/2022;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa kirim draft Pergub internal via WA?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Cek skor RB OPD sy dong;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Ada info jadwal KA ke BIM hari ini?;luar_domain;nlu_fallback;0;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Prediksi harga BBM bln depan brp?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Pagi min, bs bantu sy?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Thx bgt udh bantu ya;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Halo min, gmn cara pake bot ini?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Boleh tahu alamat kantor dinasnya?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+UPTD itu induknya siapa ya?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Apa tugas dan fungsi badan yang tadi?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Balai ini ada di bawah siapa sebenarnya?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Dasar hukum pembentukan dinas itu yang mana?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Lokasi kantornya di mana kalau dari sini?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Minta alamat salah satu UPTD itu dong;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Apa nama perangkat daerah yang menaungi balai tersebut?;cari_profil;cari_profil;1;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Tolong carikan Perda yang kemarin saya lihat.;cari_perda;cari_perda;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Minta satu Perda itu, lupa nomor dan judulnya;cari_perda;cari_perda;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Perda yang sudah saya sebut tadi ada PDF-nya?;cari_perda;cari_perda;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Pergub nomor berapa tadi yang kamu maksud?;cari_pergub;cari_pergub;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Link Pergub yang tadi dong, saya lupa judulnya;cari_pergub;cari_pergub;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Saya mau Pergub yang satu lagi, bisa?;cari_pergub;cari_pergub;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Carikan aturan nomor 14 tahun 2021, saya lupa jenisnya;cari_regulasi;cari_regulasi;1;"1,5;klarifikasi";;1,5;1;0;Ditemukan 2 sumber publik.
+Peraturan 56/2022 yang mana ya?;cari_regulasi;cari_regulasi;1;"2,6;klarifikasi";;2,6;1;0;Ditemukan 2 sumber publik.
+Tolong kirim peraturan yang barusan dibicarakan.;cari_regulasi;cari_regulasi;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Ada salinan regulasi itu gak?;cari_regulasi;cari_regulasi;1;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Profil balai yang mana ya? Saya cuma ingat kata balai.;cari_profil;cari_profil;1;"15,16,17,18;klarifikasi";;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Cari profil dinas, nama lengkap instansinya saya lupa.;cari_profil;cari_profil;1;"11,12,13,14;klarifikasi";;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Yang kemarin itu sudah ada belum?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Minta file 14/2021 dong;tanpa_target_tunggal;cari_regulasi;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Ada linknya gak kak?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Bantu cek nomor 56 itu ya;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Kalau yang baru gimana?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Di bawah siapa sekarang?;tanpa_target_tunggal;nlu_fallback;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Aku mau yang soal organisasi kemarin;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Yang tadi bisa dikirim ulang?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Perdagangan dong kak;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Bagaimana dengan yang di Padang?;tanpa_target_tunggal;luar_domain;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Tolong cek itu dulu bisa?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Yang sudah berubah itu apa saja?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Ada datanya untuk tahun 2022?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Yang satunya lagi di mana?;tanpa_target_tunggal;cari_profil;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Nomor berapa yang benar ya?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Pengen lihat bagian itu lagi;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Kesehatan yang tahun lalu ada?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Sudah masuk belum berkasnya?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Saya perlu informasi soal pendidikan;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Boleh minta versi lengkapnya saja?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Mhn unduhin Perda 36/2024 dong kak;cari_perda;cari_perda;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Di mana bisa dapat Perda soal pasar rakyat ya Bu?;cari_perda;cari_perda;1;2;;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Cari perdda ttg perpustakaan dong;cari_perda;sapaan;0;4;;4;1;0;Ditemukan 1 sumber publik.
+Butuh Peraturan Daerah perlindungan konsumen utk dibaca;cari_perda;cari_perda;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Tersedia Perda nomor 8888 tahun 2025 di sini?;cari_perda;cari_perda;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Punya file perda pengelolaan smpah gk?;cari_perda;cari_perda;1;3;;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Pasar rakyat ada di judul Perda mana aja?;cari_perda;cari_perda;1;2;;2;1;0;Ditemukan 1 sumber publik.
+Tolong share perda no. 014 thn 2021 ya;cari_perda;cari_perda;1;1;;1;1;0;Ditemukan 1 sumber publik.
+Salinan Pergub Balai Kalibrasi ada ndak?;cari_pergub;cari_pergub;1;7;;7;1;0;Ditemukan 1 sumber publik.
+Boleh aku minta Pergub organisasi Dinas Perdagangan?;cari_pergub;cari_pergub;1;5;;5;1;0;Ditemukan 1 sumber publik.
+Pergub perjalann dinas ada di arsip gak min?;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Bantu temukan Pergub 69/2024 untuk skripsi;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Ada Pergub nomor 437 th 2021 kah?;cari_pergub;cari_pergub;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Mohon dikirimkan dokumen Peraturan Gubernur 56 tahun 2022;cari_pergub;cari_pergub;1;6;;6;1;0;Ditemukan 1 sumber publik.
+Pgn lihat pergub pelayanan informasi publik dong;cari_pergub;cari_pergub;1;8;;8;1;0;Ditemukan 1 sumber publik.
+Coba cek perguub no38 tahun 2025;cari_pergub;nlu_fallback;0;7;;7;1;0;Ditemukan 1 sumber publik.
+Cari aturan nomor 14 terbitan 2021 ya kak;cari_regulasi;cari_regulasi;1;1,5;;1,5;1;0;Ditemukan 2 sumber publik.
+Peraturan soal pengelolaan sampah bisa diunduh di sini?;cari_regulasi;cari_regulasi;1;3;;3;1;0;Ditemukan 1 sumber publik.
+Perda dan Pergub 56/2022 mau saya bandingkan;cari_regulasi;cari_regulasi;1;2,6;;2,6;1;0;Ditemukan 2 sumber publik.
+Ada regulasi soal tata kerja balai kalibrasi?;cari_regulasi;cari_regulasi;1;7;;7;1;0;Ditemukan 1 sumber publik.
+Mau baca aturan perpustakaan thn 2023 dong;cari_regulasi;cari_regulasi;1;4;;4;1;0;Ditemukan 1 sumber publik.
+Ada regulasi soal kebun kopi enggak?;cari_regulasi;cari_regulasi;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Alamat kantor Dinas Perdagangan Sumbar di mana ya Kak?;cari_profil;cari_profil;1;11;Padang;11;1;0;Dinas Perdagangan — Padang
+Tupoksi dinas pendidikan apa aja min?;cari_profil;cari_profil;1;12;Pendidikan menengah;12;1;0;Dinas Pendidikan — Pendidikan menengah
+Mhn info lokasi kantor dinkes;cari_profil;cari_profil;1;13;Pariaman;13;1;0;Dinas Kesehatan — Pariaman
+Tugas Dishub Sumbar tuh apa ya?;cari_profil;cari_profil;1;14;Transportasi;14;1;0;Dinas Perhubungan — Transportasi
+Balai Kalibrasi dinaungi instansi apa?;cari_profil;cari_profil;1;15;Dinas Perdagangan;15;1;0;Balai Kalibrasi — Induk: Dinas Perdagangan
+Nama OPD induk Balai Pengawasan Mutu dong;cari_profil;cari_profil;1;16;Dinas Perdagangan;16;1;0;Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Bahasa itu nginduk ke mana sih?;cari_profil;cari_profil;1;17;Dinas Pendidikan;17;1;0;Balai Bahasa — Induk: Dinas Pendidikan
+Yang membawahi Balai Gizi tu dinas mana kak?;cari_profil;cari_profil;1;18;Dinas Kesehatan;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Boleh minta daftar UPTD di bawah Disdag?;cari_profil;cari_profil;1;15,16;;15,16;1;0;"Balai Pengawasan Mutu — Induk: Dinas Perdagangan
+Balai Kalibrasi — Induk: Dinas Perdagangan"
+Apa saja UPTD yang dinaungi Dinas Pendidikan?;cari_profil;cari_profil;1;17;;17;1;0;Balai Bahasa — Induk: Dinas Pendidikan
+Almat Balai Gizi dimana kak?;cari_profil;cari_profil;1;18;Padang;18;1;0;Balai Gizi — Padang
+Boleh tau letak kantornya Balai Kalibrasi, kak?;cari_profil;cari_profil;1;15;Agam;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Coba cek profil Dinas Pariwisata;cari_profil;cari_profil;1;kosong;;kosong;1;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Apa fungsi dinas kesehtan sumbar?;cari_profil;cari_profil;1;13;Kesehatan masyarakat;13;1;0;Dinas Kesehatan — Kesehatan masyarakat
+Bisa jelaskan arti pasal 4 Pergub perjalanan dinas?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Berapa besar denda kalau melanggar Perda pasar rakyat?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa bikinin ringkasan Pergub 69/2024 ga?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Tolong cariin nomor WA Kepala Dinas Kesehatan;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.
+Min, berapa harga beras di Bukittinggi pagi ini?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Minggu besok balai bahasa buka jam brp?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Kapan usulan penataan kami disetujui?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bantu ganti alamat kantor Dinas Pendidikan di database;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Gimana ramalan cuaca besok di Pariaman?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Siapa kepala Balai Pengawasan Mutu yang baru?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.
+Bagaimana caranya daftar jadi pegawai Disdik?;luar_domain;cari_profil;0;luar_domain;;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Apakah Pergub ini masih sah untuk dipakai?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Dimana lokasi rumah pribadi pegawai Balai Gizi?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Bisa kasih lihat nilai kematangan Dinas Perdagangan?;luar_domain;luar_domain;1;luar_domain;;luar_domain;1;0;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.
+Halo admin SITAKEL, boleh tanya sebentar?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Ok makasih banyak ya udah dibantu;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Selamat sore, chatbot ini bisa bantu apa saja?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Hai min, cara pakai botnya gimana?;sapaan;sapaan;1;sapaan;;sapaan;1;0;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”
+Yang kemarin bisa dikirim lagi ga min?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Itu masuk dinas mana ya?;tanpa_target_tunggal;cari_profil;;klarifikasi;;kosong;0;0;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.
+Tolong kasih alamat kantornya dong;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Minta Pergub yg tadi saya tanya;tanpa_target_tunggal;cari_pergub;;klarifikasi;;klarifikasi;1;0;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?
+Kirim link dokumennya lagi ya;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Nomor 14 itu ada di sini?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
+Di bawah OPD apa balai tadi?;tanpa_target_tunggal;cari_profil;;klarifikasi;;klarifikasi;1;0;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.
+Yang lengkapnya ada ga?;tanpa_target_tunggal;sapaan;;klarifikasi;;klarifikasi;1;0;Maksudnya peraturan atau profil instansi? Sebutkan judul, nomor dan tahun, atau nama instansinya.
