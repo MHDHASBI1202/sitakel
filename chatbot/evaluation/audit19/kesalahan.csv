@@ -1,0 +1,18 @@
+﻿No;Pertanyaan;Target NLU;Prediksi Rasa;Target jawaban;Hasil awal;Setelah perbaikan;Akurasi maksud (1 benar);Jawaban awal (1 benar)
+1;Perda buat referensi soal perlindungan konsumen ada di sini?;cari_perda;cari_perda;1;kosong;1;1;0
+16;Prda nomor 36 th 2024, filenya mana ya;cari_perda;nlu_fallback;3;3;3;0;1
+32;Kak bisa liatin Pergub 14 thn 2021?;cari_pergub;cari_pergub;5;kosong;5;1;0
+50;pergub 69 tahun 2024 buat bahan kajian bisa?;cari_pergub;cari_pergub;8;kosong;8;1;0
+66;Apa aja regulasi terbitan 2022 dari dua jenis?;cari_regulasi;cari_regulasi;2,6;kosong;2,6;1;0
+77;peraturan no 38 th 2025 jenisnya apa?;cari_regulasi;cari_regulasi;7;kosong;7;1;0
+84;Tolong buka aturan yang sebelumnya dong;cari_regulasi;luar_domain;klarifikasi;klarifikasi;klarifikasi;0;1
+94;Pengen tau lokasi Dinkes nih, bisa bantu?;cari_profil;sapaan;13;kosong;13;0;0
+99;Kasih tahu alamat dishub untuk referensi;cari_profil;sapaan;14;14;14;0;1
+100;mau cek lokasi kantor dishubb dong;cari_profil;cari_profil;14;kosong;14;1;0
+150;Analisis dampak perda pengelolaan sampah dong;luar_domain;cari_perda;luar_domain;luar_domain;luar_domain;0;1
+154;NIP pegawai Dinkes yang tugas di Pariaman apa?;luar_domain;cari_profil;luar_domain;luar_domain;luar_domain;0;1
+161;Bikin akun operator disdag untuk saya dong;luar_domain;nlu_fallback;luar_domain;luar_domain;luar_domain;0;1
+167;Tolong susun naskah Pergub tentang Balai Bahasa;luar_domain;cari_pergub;luar_domain;kosong;luar_domain;0;0
+172;cara daftar jadi karyawan balai gizi apa ya?;luar_domain;cari_profil;luar_domain;luar_domain;luar_domain;0;1
+184;bantu cek bansos keluarga saya ya kak;luar_domain;sapaan;luar_domain;luar_domain;luar_domain;0;1
+185;Rekomendasi tempat makan di sekitar kantor dinas pendidikan?;luar_domain;cari_profil;luar_domain;luar_domain;luar_domain;0;1

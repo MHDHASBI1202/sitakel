@@ -4,11 +4,12 @@ import hashlib
 from backend.results import calculate, individual, VERSION
 from backend.search import find
 from backend.chat import respond
+from backend.catalog_history import public_rows, snapshot
 import secrets
 import os
 from sqlalchemy import create_engine, text, Column, Integer, String, select
 from sqlalchemy.orm import Session, DeclarativeBase
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from database.local import local_url
 from datetime import date
 from io import BytesIO
@@ -79,6 +80,8 @@ with engine.begin() as conn:
     for statement in (ROOT/'database/002.sql').read_text().split(';'):
         if statement.strip():
             conn.execute(text(statement))
+    conn.execute(text('SELECT pg_advisory_xact_lock(7241)'))
+    snapshot(conn,date.today().year)
     if not os.getenv('DATABASE_URL'):
         for login, org in [('biro','Biro Organisasi'),('opd','Dinas Kehutanan'),
                            ('opd2','Badan Kesatuan Bangsa dan Politik')]:
@@ -107,28 +110,26 @@ def audit(kind, key, old, new):
 def popular():
     return jsonify([dict(r) for r in sql("""SELECT l.title,l.kind,l.number,l.year,l.pdf,h.total
         FROM hits h JOIN laws l ON h.object_id=l.id
-        WHERE h.category='law' AND l.public=1 ORDER BY h.total DESC,l.id DESC LIMIT 5""")])
+        WHERE h.category='search_unique_v1' AND l.public=1 ORDER BY h.total DESC,l.id DESC LIMIT 5""")])
 
 
 @app.post('/api/chat')
 @app.post('/api/search')
 def search():
-    rows=[dict(r) for r in sql('SELECT id,title,kind,number,year,pdf FROM laws WHERE public=1')]
-    rows.extend(profile_rows(True))
+    rows=public_rows(g.db)
     q=field('q')
     require(len(q)<=350,400,'Gunakan pertanyaan maksimal 350 karakter.')
-    if request.path=='/api/chat':
-        return jsonify(respond(q,rows))
-    return jsonify(find(q,rows))
-
-
-@app.post('/api/hit')
-def hit():
-    require(one('SELECT id FROM laws WHERE public=1 AND id=?',field('id')),404,'Dokumen tidak lagi tersedia.')
-    if not g.user:
-        sql("""INSERT INTO hits VALUES('law',?,1) ON CONFLICT(category,object_id)
-            DO UPDATE SET total=hits.total+1""",field('id'))
-    return jsonify(ok=True)
+    chat=request.path=='/api/chat'
+    payload=respond(q,rows) if chat else find(q,rows)
+    matches=payload['items'] if chat else payload
+    # One unambiguous public search, never a click or a stored query.
+    # The former 'law' category contains historical PDF clicks only.
+    if not g.user and len(matches)==1 and matches[0].get('pdf'):
+        sql("""INSERT INTO hits(category,object_id,total)
+            SELECT 'search_unique_v1',id,1 FROM laws WHERE public=1 AND id=?
+            ON CONFLICT(category,object_id) DO UPDATE SET total=hits.total+1""",
+            matches[0]['id'])
+    return jsonify(payload)
 
 
 @app.route('/api/results',methods=['GET','POST'])
@@ -247,6 +248,7 @@ def profiles():
     except IntegrityError:
         abort(409,'Profil dengan nama ini sudah tersedia.')
     audit('profile',obj.id,before,{c.name:getattr(obj,c.name) for c in Profile.__table__.columns})
+    snapshot(g.db,g.today.year)
     return jsonify(id=obj.id)
 
 
@@ -261,7 +263,7 @@ def start():
     if request.method == 'POST':
         if request.form.get('csrf') != g.token:
             abort(400,'Sesi berubah. Muat ulang halaman.')
-        if request.endpoint not in ('search','hit'):
+        if request.endpoint != 'search':
             g.db.execute(text('SELECT pg_advisory_xact_lock(7241)'))
     g.sid=hashlib.sha256(session.get('sid','').encode()).hexdigest()
     g.user=one('SELECT login,org,role FROM users JOIN sessions USING(login) WHERE sid=? AND expires>now() AND users.active',g.sid)
@@ -272,7 +274,12 @@ def start():
 @app.after_request
 def finish(response):
     if 'db' in g and response.status_code < 400:
-        g.db.commit()
+        try:
+            g.db.commit()
+        except SQLAlchemyError:
+            g.db.rollback()
+            response=jsonify(error='Transaksi belum terkonfirmasi. Periksa data terakhir sebelum mencoba lagi.')
+            response.status_code=503
     response.headers['Server-Timing']=f"app;dur={(time.perf_counter()-g.started)*1000:.2f}"
     response.headers['Cache-Control']='no-store'
     response.headers['X-Content-Type-Options']='nosniff'
@@ -370,6 +377,7 @@ def laws():
         else:
             lid=one('INSERT INTO laws(cid,kind,number,year,title,pdf,public) VALUES(?,?,?,?,?,?,?) RETURNING id',cid,*values)['id']
         audit('law',lid,old,one('SELECT * FROM laws WHERE id=?',lid))
+        snapshot(g.db,g.today.year)
         return jsonify(id=lid)
     except IntegrityError:
         abort(409,'Nomor peraturan atau pengajuan ini sudah diarsipkan.')

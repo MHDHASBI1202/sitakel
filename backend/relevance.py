@@ -44,7 +44,7 @@ QUERY_ALIASES = {
     'disdag':'dinas perdagangan','bwh':'bawah','dmn':'dimana','mna':'mana',
     'utk':'untuk','mhn':'mohon','info':'informasi','gk':'tidak','brp':'berapa',
     'naungin':'menaungi','ngikut':'ikut','nginduk':'menginduk','masuknya':'masuk',
-    'liat':'lihat','lihatin':'lihat','bagiin':'bagikan','share':'bagikan','list':'daftar',
+    'ngga':'nggak','udah':'sudah','liat':'lihat','liatin':'lihat','liatkan':'lihat','ngeliat':'lihat','lihatin':'lihat','bagiin':'bagikan','share':'bagikan','list':'daftar',
     'tuh':'itu','pgn':'ingin','jelasin':'jelaskan','indkunya':'induk',
 }
 OPERATORS = set("""perda pergub regulasi aturan peraturan dokumen tahun
@@ -68,11 +68,37 @@ def operator_word(word):
 
 def query_tokens(text):
     """Normalize request phrases only. Never rewrite indexed titles."""
-    phrase=' '.join(operator_word(t) for t in tokens(text))
+    # Join a separated agency abbreviation only when the full alias is known.
+    text=re.sub(r'\bdis\s+([a-z]+)\b',lambda m: 'dis'+m[1] if 'dis'+m[1] in ALIASES else m[0],text.casefold())
+    # Collapse an accidental repeated final letter only in known agency aliases.
+    seq=tokens(text)
+    phrase=' '.join(ALIASES[t[:-1]] if len(t)>4 and t[-1]==t[-2] and t[:-1] in ALIASES
+                    else operator_word(t) for t in seq)
+    # Strip discourse and document-request wording, never alter numeric identifiers.
+    phrase=re.sub(r'\b(?:tu|nih|sih|dong|deh|donk|kak|min|ya|dongg)\b',' ',phrase)
+    phrase=re.sub(r'\b(?:untuk|buat|sebagai) (?:bahan )?(?:rapat|seminar|referensi|kajian|rujukan|diskusi|presentasi|tugas kuliah|tugas kampus|tugas sekolah|tugas|penelitian|skripsi|bacaan|belajar)(?: saya| kami)?(?=\s*(?:$|bisa\b|boleh\b|ada\b|soal\b|tentang\b|mengenai\b|terkait\b))','',phrase.strip())
+    # Keep the object of a drafting command visible to the service boundary.
+    if not re.search(r'\b(?:susun|susunkan|menyusun|tulis|tuliskan|buat|buatkan|bikin|bikinkan|menulis)\s+(?:naskah|teks|rancangan|draf)\b',phrase):
+        phrase=re.sub(r'\b(?:versi lengkap|teks lengkap|naskah lengkap|dalam format pdf|format pdf|versi digital)\b','berkas',phrase)
+        phrase=re.sub(r'\b(?:sumber|jenis|naskah|nomor seri) (?=perda\b|pergub\b|peraturan\b|regulasi\b)','',phrase)
+    phrase=re.sub(r'\b(?:yang )?bahas\b','membahas',phrase)
+    phrase=re.sub(r'\b(?:tempatnya|posisi kantor|letak kantor|lokasinya)\b','lokasi',phrase)
+    phrase=re.sub(r'\b(?:di bawah naungan|di bawah binaan|di bawah koordinasi|bernaung pada|berinduk pada)\b','bawah',phrase)
+    phrase=' '.join(phrase.split())
+    if re.search(r'\b(?:regulasi|peraturan|aturan|produk hukum|perda|pergub)\b',phrase):
+        phrase=re.sub(r'\b(?:dari |untuk )?(?:dua|kedua|semua) jenis(?:nya)?\s*$','',phrase)
+    phrase=re.sub(r'\b(?:bang|pak|mas|mbak)\s+(?=bisa\b|boleh\b|minta\b|tolong\b|bantu\b)','',phrase)
+    phrase=re.sub(r'\bberi (?=daftar|salinan|info|alamat)','',phrase)
+    phrase=re.sub(r'\b(?:dikirim|dibagi)\s*$','',phrase.strip())
+    phrase=re.sub(r'\bjenis apa (?=peraturan|regulasi|aturan|produk hukum)','',phrase)
+    # Source wording belongs to the request, but preserve titles like "Sumber Daya Air".
+    phrase=re.sub(r'\bsumber(?:nya)?\s+(?=aturan\b|peraturan\b|regulasi\b|produk hukum\b|perda\b|pergub\b|di mana\b|dimana\b)','',phrase)
+    phrase=re.sub(r'\b(?:kasih|beri|beritahu)\s+tau\b','',phrase)
+    phrase=re.sub(r'\b(?:mau|ingin|pengen|hendak)\s+ke sana\s*$','',phrase.strip())
     # Keep titles such as "Kesehatan Ibu dan Anak" and internal negations intact.
     phrase=re.sub(r'^(?:bu|pak|ibu|bapak|bang|mbak|mas)\s+','',phrase)
     phrase=re.sub(r'\b(?:bu|pak|bang|mbak|mas|ya ibu|ya bapak)$','',phrase).strip()
-    phrase=re.sub(r'\b(?:boleh|mau|bisa|ingin) (?:tau|tahu)\b',' ',phrase)
+    phrase=re.sub(r'\b(?:boleh|mau|bisa|ingin|pengen|pingin|pengin) (?:tau|tahu)\b',' ',phrase)
     phrase=re.sub(r'\b(?:tu|tuh)\b(?= (?:dinas|badan|biro|masuk|di|induk|bawah|opd)\b)','itu',phrase)
     if re.search(r'\b(?:punya|tersedia|ada|dapat|bisa)\b',phrase):
         phrase=re.sub(r'\btidak(?= (?:ya|kak|min|dong)\b|$)','',phrase).strip()
@@ -121,6 +147,12 @@ def query_tokens(text):
         # "organisasi induk" is a role. In "Balai Organisasi", it is a name.
         phrase=re.sub(r'(?<!balai )(?<!biro )\borganisasi (?=induk\b|atasan\b)','',phrase)
         phrase=re.sub(r'\b(?:menjadi|selaku|sebagai|merupakan|bertindak sebagai)\b',' ',phrase)
+    if re.search(r'\b'+noun+r'\b',phrase):
+        phrase=re.sub(r'\bjenis (?:apa|mana)\s*$','',phrase)
+    else:
+        phrase=re.sub(r'\b(?:di kota|sebelah|di daerah) mana\b','di mana',phrase)
+        phrase=re.sub(r'\b(?:dasar|landasan) pembentukan (?:kantor )?(?=dinas|badan|biro|uptd|balai)','dasar ',phrase)
+        phrase=re.sub(r'\b(?:jelaskan|uraikan|jelasin) (?=(?:tugas|fungsi|alamat|profil|lokasi)\b)','',phrase)
     return phrase.split()
 
 def tokens(text):
@@ -208,12 +240,18 @@ def relation(seq):
                     'uptd','langsung','berikut','berada','secara','dalam','struktural','administratif','setingkat','satu','tingkat'}
     if direction=='parent':
         skip.update({'dinas','badan','biro'})
+    elif named_office:
+        skip.add('balai')
     return direction,[w for w in seq if w not in skip]
 
 @lru_cache(maxsize=4096)
 def similarity(a,b):
     if a==b:
         return 1.0
+    if len(a)==4 and len(b)==5 and a[0]==b[0] and a[-1]==b[-1] and any(b[:i]+b[i+1:]==a for i in range(1,4)):
+        return .76
+    if len(a)>=6 and b==a+'an':
+        return .82
     if min(len(a),len(b))<5 or abs(len(a)-len(b))>1 or not a.isalpha() or not b.isalpha():
         return 0
     if len(a)==len(b):

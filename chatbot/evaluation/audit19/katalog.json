@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "kind": "Perda",
+    "number": "14",
+    "year": 2021,
+    "title": "Perlindungan Konsumen",
+    "pdf": 101
+  },
+  {
+    "id": 2,
+    "kind": "Perda",
+    "number": "56",
+    "year": 2022,
+    "title": "Pasar Rakyat",
+    "pdf": 102
+  },
+  {
+    "id": 3,
+    "kind": "Perda",
+    "number": "36",
+    "year": 2024,
+    "title": "Pengelolaan Sampah",
+    "pdf": 103
+  },
+  {
+    "id": 4,
+    "kind": "Perda",
+    "number": "75",
+    "year": 2023,
+    "title": "Penyelenggaraan Perpustakaan Daerah",
+    "pdf": 104
+  },
+  {
+    "id": 5,
+    "kind": "Pergub",
+    "number": "14",
+    "year": 2021,
+    "title": "Organisasi Dinas Perdagangan",
+    "pdf": 105
+  },
+  {
+    "id": 6,
+    "kind": "Pergub",
+    "number": "56",
+    "year": 2022,
+    "title": "Perjalanan Dinas",
+    "pdf": 106
+  },
+  {
+    "id": 7,
+    "kind": "Pergub",
+    "number": "38",
+    "year": 2025,
+    "title": "Susunan Organisasi dan Tata Kerja Balai Kalibrasi",
+    "pdf": 107
+  },
+  {
+    "id": 8,
+    "kind": "Pergub",
+    "number": "69",
+    "year": 2024,
+    "title": "Pelayanan Informasi Publik",
+    "pdf": 108
+  },
+  {
+    "id": 11,
+    "title": "Dinas Perdagangan",
+    "address": "Padang",
+    "duties": "Pembinaan perdagangan",
+    "basis": "Dasar A",
+    "kind": "Perangkat daerah"
+  },
+  {
+    "id": 12,
+    "title": "Dinas Pendidikan",
+    "address": "Padang",
+    "duties": "Pendidikan menengah",
+    "basis": "Dasar B",
+    "kind": "Perangkat daerah"
+  },
+  {
+    "id": 13,
+    "title": "Dinas Kesehatan",
+    "address": "Pariaman",
+    "duties": "Kesehatan masyarakat",
+    "basis": "Dasar C",
+    "kind": "Perangkat daerah"
+  },
+  {
+    "id": 14,
+    "title": "Dinas Perhubungan",
+    "address": "Solok",
+    "duties": "Transportasi",
+    "basis": "Dasar D",
+    "kind": "Perangkat daerah"
+  },
+  {
+    "id": 15,
+    "title": "Balai Kalibrasi",
+    "address": "Agam",
+    "parent": "Dinas Perdagangan",
+    "kind": "UPTD"
+  },
+  {
+    "id": 16,
+    "title": "Balai Pengawasan Mutu",
+    "address": "Solok",
+    "parent": "Dinas Perdagangan",
+    "kind": "UPTD"
+  },
+  {
+    "id": 17,
+    "title": "Balai Bahasa",
+    "address": "Padang",
+    "parent": "Dinas Pendidikan",
+    "kind": "UPTD"
+  },
+  {
+    "id": 18,
+    "title": "Balai Gizi",
+    "address": "Padang",
+    "parent": "Dinas Kesehatan",
+    "kind": "UPTD"
+  }
+]

@@ -48,8 +48,16 @@ type Assessment = {
   }[];
 };
 const levels = ["I", "II", "III", "IV", "V"];
-export function Evaluation({ s }: { s: Session }) {
-  const [owner, choose] = useState(s.user?.role === "opd" ? s.user.login : ""),
+export function Evaluation({
+  s,
+  initialOwner = "",
+}: {
+  s: Session;
+  initialOwner?: string;
+}) {
+  const [owner, choose] = useState(
+      s.user?.role === "opd" ? s.user.login : initialOwner,
+    ),
     [results, toggle] = useState(false),
     [v, refresh] = useState(0);
   const [filter, filterBy] = useState(""),
@@ -72,10 +80,27 @@ export function Evaluation({ s }: { s: Session }) {
           <ResultsPanel s={s} />
         </div>
       )}
-      <div hidden={!!owner || results} className="card">
+      <div hidden={!!owner || results} className="card reviewDesk">
         <h2>
           {results ? "Rekap " + s.today.slice(0, 4) : "Daftar penilaian OPD"}
         </h2>
+        <div className="reviewFilters">
+          {["", "Menunggu verifikasi", "Perlu perbaikan", "Terverifikasi"].map(
+            (label) => (
+              <button
+                key={label}
+                aria-pressed={label === filter}
+                onClick={() => filterBy(label)}
+              >
+                {label || "Semua"}{" "}
+                <b>
+                  {rows?.filter((x) => !label || x.status === label).length ||
+                    0}
+                </b>
+              </button>
+            ),
+          )}
+        </div>
         <div className="search queueSearch">
           <input
             aria-label="Cari OPD"
@@ -101,7 +126,7 @@ export function Evaluation({ s }: { s: Session }) {
         )}
         {error ||
           visible?.map((r) => (
-            <div key={r.owner} className="item row between">
+            <div key={r.owner} className="item row between orgRecord">
               <b>{r.org}</b>
               <Badge s={r.status} />
               {!results && (
@@ -348,6 +373,31 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
           )}
         </div>
       </section>
+      <div className="stepsNav" aria-label="Navigasi cepat variabel">
+        {items.map((v, j) => (
+          <button
+            key={j}
+            type="button"
+            onClick={() => jump(j)}
+            aria-current={i === j ? "step" : undefined}
+            title={v.name + " · " + label(answers[j], j)}
+            aria-label={
+              "Ke variabel " +
+              (j + 1) +
+              " " +
+              v.name +
+              ", " +
+              label(answers[j], j)
+            }
+            data-state={
+              answers[j].correction ? "fix" : ready[j] ? "done" : "todo"
+            }
+          >
+            {answers[j].correction ? "! " : ""}
+            {j + 1}
+          </button>
+        ))}
+      </div>
       <div className="workGrid">
         <section className="card variableNav">
           <div className="row between">

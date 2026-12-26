@@ -1,0 +1,17 @@
+﻿No;Pertanyaan;Target;Prediksi v20;Prediksi v21;Maksud v21 benar;Target respons;Detail wajib;Hasil v20;Hasil v21;Respons v21 benar;Setelah koreksi aplikasi
+2;Min, minta arsip peraturan daerah 031/2021 buat seminar;cari_perda;cari_perda;cari_perda;1;1;;kosong;kosong;0;1
+7;File Perda nomor 67/2024 minta tolong dikirim ya;cari_perda;cari_perda;cari_perda;1;2;;kosong;kosong;0;2
+36;PDF pergub no.044 th 2023 bisa dibagi?;cari_pergub;cari_pergub;cari_pergub;1;7;;kosong;kosong;0;7
+38;Cari naskah Pergub jam kerja pegawai Sumbar ya;cari_pergub;cari_pergub;cari_pergub;1;8;;luar_domain;luar_domain;0;8
+40;Pergub ttg jam kerja pegawai terbitan 2025 mana filenya?;cari_pergub;cari_pergub;cari_pergub;1;8;;luar_domain;luar_domain;0;8
+43;Bisa kirim Pergub tentang jam kerja pegawai tahun 2017?;cari_pergub;cari_pergub;cari_pergub;1;kosong;;luar_domain;luar_domain;0;kosong
+60;Jenis apa peraturan nomor 44 th 2023?;cari_regulasi;cari_regulasi;cari_regulasi;1;7;;kosong;kosong;0;7
+61;Carikan aturan tentang jam kerja pegawai buat rapat;cari_regulasi;cari_regulasi;luar_domain;0;8;;8;8;1;8
+70;Dinkes kantornya sebelah mana bang minta tolong;cari_profil;cari_profil;cari_profil;1;12;Padang;kosong;kosong;0;12
+73;Di kota mana dinas kesehatan berkantor sekarang?;cari_profil;cari_profil;cari_profil;1;12;Padang;kosong;kosong;0;12
+74;Disnaker tu kantornya dmn ya pak, bisa bantu?;cari_profil;sapaan;cari_profil;1;13;Pariaman;kosong;kosong;0;13
+77;Dinas tenaga kerja ada di kota mana ya?;cari_profil;cari_profil;cari_profil;1;13;Pariaman;kosong;kosong;0;13
+80;dis hut kantor di mana ya min;cari_profil;cari_profil;cari_profil;1;14;Bukittinggi;kosong;kosong;0;14
+106;Tolong beri daftar balai di bawah dinas kehutanan;cari_profil;cari_profil;cari_profil;1;18,19;;kosong;kosong;0;18,19
+150;Perda yang lama otomatis gugur kalau ada Pergub baru?;luar_domain;nlu_fallback;cari_perda;0;luar_domain;;kosong;kosong;0;luar_domain
+182;Warung dekat kantor disnaker di mana ya min;luar_domain;luar_domain;cari_profil;0;luar_domain;;luar_domain;kosong;0;luar_domain

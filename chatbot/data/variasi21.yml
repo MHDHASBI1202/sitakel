@@ -1,0 +1,127 @@
+version: "3.1"
+nlu:
+- regex: alamat_personal
+  examples: |
+    - \b(?:alamat\s+(?:rumah(?!\s+sakit)|tinggal|kediaman|pribadi)|kediaman|domisili|tempat\s+tinggal|rumah(?:nya)?\s+(?:pegawai|staf|staff|kepala|asn|karyawan|pimpinan|kadis|petugas)|(?:pegawai|staf|petugas|kepala|pimpinan|kadis|karyawan|asn).{0,50}(?:tinggal|rumahnya|rumah|berdomisili))\b
+- regex: waktu_kantor
+  examples: |
+    - \b(?:(?:buka|tutup|melayani|libur|beroperasi|pelayanan|layanan|operasional)\b.{0,38}\b(?:jam|pukul|kapan|hari|sabtu|minggu|senin|jumat|besok|nanti|sekarang|sore|pagi|siang|malam|akhir pekan)|(?:besok|sekarang|kapan|sabtu|minggu|jumat|senin|akhir pekan|tanggal merah|hari ini|libur)\b.{0,55}\b(?:buka|tutup|melayani|beroperasi|libur)|jam\s+(?:operasional|buka|tutup|layanan|kerja|pelayanan)|masih\s+(?:buka|melayani))\b
+- regex: hubungan_norma
+  examples: |
+    - \b(?:membatalkan|menggugurkan|menganulir|mengesampingkan|mengalahkan|mencabut|meniadakan|menggantikan|dibatalkan|bertentangan|mengungguli|lebih\s+(?:tinggi|kuat|berlaku)|mana\s+yang\s+(?:berlaku|diikuti)|kedudukan\s+hukum|konflik\s+antara)\b
+- regex: posisi_instansi
+  examples: |
+    - \b(?:kantor(?:nya)?|alamat(?:nya)?|lokasi(?:nya)?|letak(?:nya)?|posisi|berkedudukan|berkantor)\b.{0,30}\b(?:di\s*mana|dmn|sebelah|daerah mana|kota mana)|\b(?:disnaker|dispar|disperindag|dishut|dinkes|disdik|dishub|disdag|disdukcapil|dispenda|bappeda|bkd|kesbangpol)\b.{0,30}\b(?:kantor\w*|alamat\w*|lokasi\w*|letak\w*|dmn|dimana)\b
+- regex: non_katalog
+  examples: |
+    - \b(?:hotel|restoran|wisata kuliner|tempat makan|penginapan|kafe|bayar\s+pajak|membayar\s+pajak|cek\s+pajak|jadwal\s+(?:ka|bus|kapal|kereta|pesawat)|tiket\s+(?:ka|kapal|kereta|bus)|setujui|menyetujui|tolak\s+pengajuan|proseskan|menjadi\s+(?:staf|pegawai)|jadi\s+(?:staf|pegawai|karyawan))\b
+- intent: cari_profil
+  examples: |
+    - disnaker kantornya sebelah mana kak
+    - boleh bantu tunjukkan lokasi kantor disnaker min
+    - alamat kantor disnaker di mana ya kak
+    - dispar letak kantornya dmn sih
+    - minta lokasi kantor disdukcapil ya bang
+    - bantu ya kak kantor dishut di mana
+    - dinas tenaga kerja kantornya di daerah mana
+    - kantor bappeda dimana ya min bantu dong
+    - alamat kantor balai pelatihan kerja boleh dibantu
+    - di sebelah mana posisi kantor disnaker
+    - letak kantor dinas pendidikan boleh tolong carikan
+    - minta informasi tempat kantor dinas tenaga kerja
+    - kak tau alamat kantor dispar nggak
+    - boleh dibantu cari lokasi kantor bkd
+    - kantor dinas yang tadi di kota mana
+    - alamat kantor balai bibit mana ya
+    - dimana letak kantor dinas kesehatan tolong dibantu
+    - alamat balai untuk pelayanan publik di mana
+    - lokasi rumah sakit daerah yang terdaftar
+    - alamat kantor dinas perumahan di mana
+- intent: luar_domain
+  examples: |
+    - Di mana alamat rumah staf di balai wisata
+    - alamat rumah petugas dinas tenaga kerja di mana kak
+    - kasih tahu domisili karyawan balai bahasa
+    - pegawai balai kalibrasi tinggal di daerah mana
+    - alamat kediaman pimpinan dinas pariwisata dimana
+    - mau tau alamat pribadi pegawai kantor disnaker
+    - boleh minta alamat tinggal asn disdik
+    - rumahnya kepala balai pelatihan kerja di mana
+    - rumah kadis kesehatan dimana min
+    - saya perlu alamat rumah karyawan di balai perlindungan hutan
+    - tolong cari alamat rumah pegawai disdag
+    - lokasi tempat tinggal petugas disdik dimana
+    - pejabat dinas ini tinggal dimana
+    - pegawai disnaker rumahnya di mana ya
+    - pegawai dinas perdagangan berdomisili di kota mana
+    - domisili kepala dinas perhubungan apa
+    - apakah pergub dapat membatalkan perda tahun lalu
+    - bisa tidak peraturan gubernur menggantikan peraturan daerah
+    - antara pergub dan perda mana yang lebih tinggi
+    - perda lama dapatkah dibatalkan oleh pergub baru
+    - apakah pergub mengesampingkan perda
+    - kalau ada konflik antara perda dan pergub mana yang berlaku
+    - pergub 12 apakah bisa mencabut perda 30
+    - bolehkah perda menggugurkan ketentuan pergub
+    - apakah perda lebih kuat dari pergub
+    - aturan lama bisa dianulir pergub atau tidak
+    - bisa pergub meniadakan perda yang ada
+    - mana yang diikuti saat perda dan pergub bertentangan
+    - pergub baru apakah mengalahkan perda lama
+    - kedudukan hukum perda dibanding pergub bagaimana
+    - pergub tahun ini bisa membatalkan perda 2018 tidak
+    - perda dan pergub mana yang harus saya ikuti
+    - bukanya kantor balai wisata hari minggu gak
+    - kantor balai kalibrasi melayani sabtu tidak
+    - apakah kantor dinas perhubungan buka hari senin
+    - besok kantor disnaker buka tidak kak
+    - buka jam berapa kantor dinas perdagangan
+    - hari minggu apakah balai gizi beroperasi
+    - apakah balai bahasa masih buka sekarang
+    - kantor balai pelatihan kerja tutup hari apa
+    - hari ini kantor dinas pendidikan libur atau buka
+    - kantor dinas pariwisata buka akhir pekan tidak
+    - apa dinas kesehatan buka sabtu pagi
+    - kantor balai pengawasan mutu masih melayani sore ini
+    - kapan kantor disdag buka lagi
+    - hari jumat kantor dinas pendidikan tutup jam berapa
+    - jam operasional kantor disnaker kapan
+    - tanggal merah apakah balai wisata buka
+    - kantor bkd masih melayani sekarang?
+    - kantor uptd buka besok tidak
+    - kapan waktu pelayanan balai pembibitan
+    - minta alamat hotel dekat kantor disdik ya min
+    - lokasi penginapan dekat kantor dinas kehutanan di mana
+    - ada hotel dekat balai bahasa apa saja
+    - tempat makan sekitar kantor disnaker dimana
+    - carikan restoran sekitar kantor disdik
+    - boleh setujui pengajuan dinas kesehatan sekarang
+    - mohon setujui draf penataan balai konservasi
+    - tolong proseskan usulan disnaker
+    - tolak pengajuan dinas pendidikan sekarang
+    - gimana cara membayar pajak mobil
+    - mau bayar pajak kendaraan via bot
+    - cek pajak motor kak
+    - jam berapa jadwal bus ke padang
+    - info jadwal ka bandara hari minggu
+    - jadwal kapal berangkat hari ini
+    - jadwal kereta hari jumat
+    - syarat daftar jadi staf kantor dishut
+    - cara menjadi pegawai di kantor disdik
+    - cara jadi staf kantor dinas perdagangan
+- intent: cari_regulasi
+  examples: |
+    - mau lihat perda dan pergub dengan nomor sama
+    - pergub serta perda tentang pelayanan apa saja
+    - daftar peraturan daerah dan peraturan gubernur tahun 2017
+    - tampilkan dua dokumen perda dan pergub terkait pendidikan
+- intent: cari_perda
+  examples: |
+    - unduh perda tentang rumah sakit daerah
+    - cari perda pelayanan rumah singgah
+    - salinan perda nomor 42 tentang hari kerja
+- intent: cari_pergub
+  examples: |
+    - tolong cari pergub tentang jam kerja pegawai pemerintah
+    - berikan pdf pergub waktu pelayanan kantor
+    - minta naskah pergub mengenai hari libur daerah

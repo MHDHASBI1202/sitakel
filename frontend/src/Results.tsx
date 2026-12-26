@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, Badge, notify, type Session, useData } from "./ui";
+import { Meter } from "./Experience";
 type Score = { score: number; category: string; level: string; stage: number };
 const roman = ["", "I", "II", "III", "IV", "V"];
 type Results = {
@@ -131,6 +132,7 @@ export function ResultsPanel({ s }: { s: Session }) {
                       </strong>
                     </div>
                   </div>
+                  <Meter value={result.score} total={55} />
                   {result.limited && (
                     <div className="warn">
                       Level tertahan di tingkat {roman[result.stage]}. Periksa

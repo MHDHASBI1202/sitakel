@@ -1,0 +1,156 @@
+version: "3.1"
+nlu:
+- regex: permintaan_personal
+  examples: |
+    - \b(?:nip|nik|ktp|kk|skor|peringkat|mengikat|npwp|rekening|akun|username|nomor\s+(?:induk\s+pegawai|telepon|whatsapp|kontak)|kontak\s+(?:pegawai|staf|petugas))\b
+- regex: layanan_luar
+  examples: |
+    - \b(?:tempat\s+(?:makan|ngopi|wisata|menginap)|restoran|penginapan|warung|hotel|kuliner|kafe|cek\s+(?:status\s+)?(?:bansos|bantuan)|(?:penerima|daftar|cair|dapat|dapatkan|periksa)\s+(?:bansos|bantuan)|bansos\s+(?:saya|keluarga|kami|cair))\b
+- regex: lamaran_personal
+  examples: |
+    - \b(?:jadi|menjadi|melamar|mendaftar|daftar|masuk|ngelamar|lamar)\b.{0,28}\b(?:staf|staff|pegawai|karyawan|honorer|asn|kerja|pekerjaan)\b
+- regex: perintah_naskah
+  examples: |
+    - \b(?:susun(?:kan)?|menyusun|buatkan|bikin(?:kan)?|tulis(?:kan)?|rancang(?:kan)?|siapkan|karang(?:kan)?|buat)\s+(?:saya\s+|sebuah\s+|contoh\s+)?(?:naskah|rancangan|surat|teks|draft?|pergub|perda|proposal|memo|pidato)\b
+- regex: analisis_hukum
+  examples: |
+    - \b(?:(?:analisis|analisa|analisislah|jelaskan|jelasin|evaluasi|uraikan|apa)\s+(?:dampak|akibat|efek|implikasi|isi|makna)|(?:boleh|bisa|dapat)\w*\s+(?:saya\s+)?(?:abaikan|mengabaikan|melanggar)|dampaknya|artikan|interpretasi)\b
+- regex: kantor_daerah
+  examples: |
+    - \b(?:alamat\w*|tempatnya|lokasi\w*|letak\w*|dmn|dimana|kantor\w*|berkedudukan|beralamat)\b.{0,40}\b(?:dinas(?:nya)?|dis\w+|dinkes|bkd|opd|uptd|balai|biro|badan|kesbangpol)\b|\b(?:disdik|dishub|disdag|dinkes|dishut|bkd|kesbangpol)\b.{0,35}\b(?:alamat\w*|lokasi\w*|dmn|dimana|letak\w*|tempatnya)\b
+- regex: variasi_perda
+  examples: |
+    - \b(?:prda|perd[a]{2,}|pedra|perdah|peda)\b
+- regex: variasi_pergub
+  examples: |
+    - \b(?:perggub|pergb|perguub|pergubb|prgub|pergubbb|pergubg)\b
+- regex: rujukan_regulasi
+  examples: |
+    - \b(?:aturan|regulasi|peraturan|produk\s+hukum)\s+(?:yang\s+)?(?:sebelumnya|tadi|barusan|kemarin|itu|tersebut)\b
+- intent: luar_domain
+  examples: |
+    - nip staf disdik di kota padang berapa
+    - bisa bantu cari nik pegawai dinas kesehatan
+    - nomor induk pegawai di balai bahasa
+    - kasih nomor telepon staf disdag
+    - saya mau nomor kontak petugas dishub
+    - cari nomor rekening kepala dinas
+    - buka akun dinas perdagangan untukku
+    - cara bikin akun operator balai
+    - daftarkan akun baru buat dinkes
+    - nama username pegawai disdik
+    - akun operator balai bahasa bisa dibuatkan
+    - buat akun untuk dinas pendidikan dong
+    - tolong carikan restoran dekat kantor dinas kesehatan
+    - rekomendasi tempat makan dekat balai bahasa
+    - penginapan paling dekat dari disdag
+    - ada warung sekitar dinas kehutanan gak
+    - tempat ngopi dekat disdik di mana
+    - hotel di sekitar kantor dinas perdagangan
+    - alamat tempat wisata dekat balai gizi
+    - lokasi kafe dekat kantor dishub
+    - cek status bansos saya
+    - kapan bansos keluarga kami cair
+    - tolong periksa bantuan pendidikan anak saya
+    - saya penerima bansos atau bukan
+    - apa bisa bantu cek bantuan sosial
+    - mohon periksa bansos untuk keluarga kami
+    - mau jadi staf di balai pengawasan mutu
+    - apa persyaratan mendaftar kerja di dinkes
+    - cara jadi karyawan dinas perhubungan
+    - caranya daftar jadi pegawai balai kalibrasi
+    - ingin menjadi honorer disdag
+    - syarat lamar pekerjaan di balai bahasa
+    - gimana mendaftar menjadi asn di dinas pendidikan
+    - bagaimana masuk kerja jadi staf uptd
+    - susunkan naskah perda tentang perjalanan dinas
+    - tolong buatkan rancangan pergub soal balai gizi
+    - tuliskan teks perda mengenai perdagangan
+    - buat naskah peraturan gubernur mengenai dinas pendidikan
+    - minta susun rancangan peraturan daerah tentang pasar rakyat
+    - mohon siapkan naskah pergub tentang balai kalibrasi
+    - bikinkan pergub tentang tupoksi dinas kesehatan
+    - rancang perda perlindungan konsumen sekarang
+    - susun sebuah naskah perda untuk dinas perhubungan
+    - apa dampak pergub tentang perjalanan dinas
+    - tolong analisis dampak perda 14 tahun 2021
+    - uraikan akibat pergub balai kalibrasi
+    - analisa efek peraturan daerah soal sampah
+    - boleh saya abaikan pergub tata kerja?
+    - jelasin dampak perda pasar rakyat
+    - jelaskan makna pergub soal pelayanan informasi publik
+    - apa implikasi perda konsumen terhadap saya
+    - bolehkah melanggar pergub ini
+    - apa akibat peraturan gubernur itu
+    - analisis dampak pergub organisasi dinas perdagangan
+    - minta interpretasi perda tentang perpustakaan
+    - saya ingin mengurus ktp rusak lewat aplikasi
+    - bantu bikin ktp baru dong
+    - cara mengurus kk hilang
+    - bagaimana urus ktp secara online
+    - tolong periksa skor evaluasi dinas kesehatan
+    - skor rb kantor kami bisa dilihat?
+    - cek peringkat opd saat ini
+    - lihat skor kematangan disdik dong
+    - apakah pergub ini mengikat warga
+    - apakah perda lama mengikat sesudah diubah
+    - apakah perda masih mengikat sebelum revisi
+    - bagaimana kekuatan mengikat pergub sebelumnya
+- intent: cari_profil
+  examples: |
+    - kasih tau lokasi disdik ya kak
+    - bisa bantu kasih tahu alamat dinas kesehatan
+    - boleh lihat alamat disdag untuk tugas
+    - alamat kantor dishub dong buat bahan rapat
+    - lokasi dinkes sebelah mana sih bang
+    - info alamat disnaker buat referensi
+    - min lokasi kantor balai bahasa dimana
+    - tau letak kantor dinas pendidikan nggak
+    - lokasi bkd mohon bantuannya
+    - pengen cari alamat disdag nih
+    - profil dinas sosial yang mengelola bansos
+    - lokasinya disdik di mana kak
+    - dinkes alamatnya di mana nih
+    - disdag dmn lokasinya bang
+    - alamat dinasnya di mana ya
+    - boleh minta lokasi kantor dinasnya
+    - alamat kantor dinas yang tadi apa
+    - di mana alamat kantor dinas ini
+- intent: cari_perda
+  examples: |
+    - prda no 81 tahun 2020 pdf
+    - prda tahun 2022 nomornya 13
+    - perdaa tentang konsumen minta filenya
+    - pedra no 25 thn 2024
+    - mohon salinan perdaa pasar rakyat
+    - perdah urusan perdagangan
+    - mana file prda perpustakaan
+    - perda tentang bansos
+    - tolong tampilkan naskah perda yang sudah terbit
+    - carikan perda tentang analisis dampak lingkungan
+    - unduh perda bantuan sosial
+    - cari perda mengenai perizinan restoran
+    - perda pengelolaan hotel dan restoran
+- intent: cari_pergub
+  examples: |
+    - perggub tentang dinas perhubungan
+    - pergb tata kerja balai gizi
+    - salinan prgub nomor 36 tahun 2022
+    - pergubb mengenai balai bahasa
+    - perguub nomor 38 tahun 2025 pdf
+    - lihat naskah pergub dinas perdagangan yang sudah terbit
+    - butuh dokumen pergub mengenai tugas pegawai
+    - unduh pergub bantuan sosial pendidikan
+    - cari pergub tentang hotel dan penginapan
+    - minta pergub tentang analisis dampak lalu lintas
+- intent: cari_regulasi
+  examples: |
+    - tolong tampilkan regulasi barusan
+    - minta tautan aturan yang tadi
+    - cari lagi peraturan sebelumnya ya
+    - mana file produk hukum yang kemarin
+    - aturan yang itu tolong tampilkan lagi
+    - boleh buka regulasi yang sebelumnya
+    - lihat aturan tersebut lagi dong
+    - produk hukum yang tadi itu min
+    - cari aturan terkait pengelolaan bansos

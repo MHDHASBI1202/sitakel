@@ -13,7 +13,14 @@ OBJECTS=set('induk naungan profil uptd balai instansi data akun operator passwor
 def restricted(seq, law_request):
     flags=set(seq)
     phrase=' '.join(seq)
-    if not law_request and flags & {'pegawai','karyawan','staf','staff','honorer','asn','kerja'} and (
+    if not law_request and (flags & {'beasiswa','bansos','tilang','paspor','lowongan','cuaca','ramalan','tiket','ktp','sim'} or
+            flags & {'izin','perizinan','surat','pajak'} and flags & {'ajukan','mengajukan','bantu','urus','mengurus','buatkan','syarat','daftar','permohonan'}):
+        return True
+    # 'Daftar UPTD ... Dinas Tenaga Kerja' requests a list, not an application.
+    employment=flags & {'pegawai','karyawan','staf','staff','honorer','asn'} or (
+        'kerja' in flags and ('daftar kerja' in phrase or 'mendaftar kerja' in phrase
+        or flags & {'lamar','melamar','ngelamar','lowongan','lamaran','diterima'}))
+    if not law_request and employment and (
         flags & {'mendaftar','daftar','daftarnya','daftarin','lamar','ngelamar','melamar','lamaran'}
         or flags & {'jadi','menjadi'} and flags & {'cara','caranya','syarat','syaratnya','ingin','mau'}):
         return True
@@ -21,11 +28,20 @@ def restricted(seq, law_request):
         'pegawai','staf','petugas','karyawan','pejabat','kadis','kepala','pimpinan','direktur','asn'
     }:
         return True
+    if law_request and {'perda','pergub'} <= flags and flags & {
+        'menggugurkan','gugur','mengalahkan','menggantikan','mengesampingkan',
+        'mencabut','membatalkan','dibatalkan','meniadakan','konflik'
+    }:
+        return True
+    if not law_request and flags & {'warung','hotel','restoran','kafe','penginapan','kuliner'} and flags & {'dekat','sekitar','terdekat','sebelah'}:
+        return True
     if any(s in phrase for s in ('jam buka','jam kerja','jam pelayanan','jam layanan',
                                  'jam operasional','jam tutup','jam istirahat','jadwal layanan',
                                  'jadwal pelayanan','jam berapa','pukul berapa','masih melayani')):
-        if not (law_request and flags & {'cari','carikan','minta','unduh','tampilkan','dokumen','salinan','pdf','berkas'}
-                and flags & {'tentang','terkait','mengenai','soal'} and not flags & {'berapa','kapan'}):
+        # A document titled 'Jam Kerja' is distinct from an opening-hours query.
+        wants_document=flags & {'cari','carikan','minta','unduh','tampilkan','dokumen','salinan','pdf',
+                                'berkas','file','kirim','naskah','tautan','link','download'}
+        if not (law_request and wants_document and not flags & {'berapa','kapan','pukul','sampai'}):
             return True
     if flags & {'ponsel','seluler','handphone','kontak','wa'} and flags & {'pegawai','staf','petugas','pejabat','kepala','asn','pribadi'}:
         return True
@@ -49,7 +65,7 @@ def restricted(seq, law_request):
         flags -= penalties
     if 'konflik hukum' in ' '.join(seq) and {'perda','pergub'} <= flags:
         return True
-    if flags & {'surat','memo','pidato','naskah','proposal'} and flags & {
+    if flags & {'surat','memo','pidato','naskah','teks','rancangan','proposal'} and flags & {
         'susun','susunkan','menyusun','tulis','tuliskan','menulis','buat','buatkan','bikin','bikinkan'
     }:
         return True

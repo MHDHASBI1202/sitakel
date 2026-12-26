@@ -1,0 +1,201 @@
+﻿No;Pertanyaan;Target;Prediksi v19;Prediksi v20;Maksud v20 benar;Target respons;Hasil v19;Hasil v20;Respons v20 benar;Setelah koreksi aplikasi
+1;Perda pengembangan pariwisata daerah yang terbit tahun 2020 boleh minta?;cari_perda;cari_perda;cari_perda;1;1;1;1;1;1
+2;Min, prda 27/2020 filenya yang mana nih;cari_perda;nlu_fallback;cari_perda;1;1;1;1;1;1
+3;Saya lagi cari pdf peraturan daerah soal pariwisata untuk skripsi;cari_perda;cari_perda;cari_perda;1;1;1;1;1;1
+4;Minta arsip Perda thn 2020 nomor 027 dong;cari_perda;cari_perda;cari_perda;1;1;1;1;1;1
+5;Perda 27 tahun 2020 apa judulnya ya kak;cari_perda;cari_perda;cari_perda;1;1;1;1;1;1
+6;Salinan perda yang bahas pendidikan menengah ada ndak bang;cari_perda;cari_perda;cari_perda;1;2;2;2;1;2
+7;butuh link perda nomor 082/2023 buat bahan presentasi;cari_perda;cari_perda;cari_perda;1;2;2;2;1;2
+8;Boleh lihat peraturan daerah penyelenggaraan pendidikan menengah?;cari_perda;cari_perda;cari_perda;1;2;2;2;1;2
+9;carikan perdaa soal pendidkan menengah dong min;cari_perda;cari_perda;cari_perda;1;2;2;2;1;2
+10;Perda No82 tahun 2023, minta versi lengkap buat rapat;cari_perda;cari_perda;cari_perda;1;2;2;2;1;2
+11;tolong tampilkan dokumen perda no.45 thn2025 ya min;cari_perda;cari_perda;cari_perda;1;3;3;3;1;3
+12;Perda ttg pengelolaan air bersih Sumbar bisa dilihat?;cari_perda;cari_perda;cari_perda;1;3;3;3;1;3
+13;Aku pengen download peraturan daerah nomor 045 tahun 2025;cari_perda;cari_perda;cari_perda;1;3;3;3;1;3
+14;ada ngga pdf perda air bersih tahun 2025?;cari_perda;cari_perda;cari_perda;1;3;kosong;kosong;0;3
+15;Perda pengelolaan air brsih sumbernya di mana;cari_perda;cari_perda;cari_perda;1;3;kosong;kosong;0;3
+16;Bisa cek Perda 91 tahun 2022 tentang usaha mikro?;cari_perda;cari_perda;cari_perda;1;4;4;4;1;4
+17;Lagi butuh dokumen Perda pemberdayaan usaha mikro buat kajian;cari_perda;cari_perda;cari_perda;1;4;4;4;1;4
+18;perda no 091/2022 udah ada di katalog?;cari_perda;cari_perda;cari_perda;1;4;kosong;kosong;0;4
+19;Minta naskah lengkap peraturan daerah mengenai usaha mikro dong;cari_perda;cari_perda;cari_perda;1;4;4;4;1;4
+20;Coba cariin perda usaha mikor sumbar nih;cari_perda;cari_perda;cari_perda;1;4;4;4;1;4
+21;No 45 th 2023 jenis Perda, minta pdfnya;cari_perda;cari_perda;cari_perda;1;kosong;kosong;kosong;1;kosong
+22;ada perda tentang pengelolaan air limbah industri?;cari_perda;cari_perda;cari_perda;1;kosong;kosong;kosong;1;kosong
+23;carikan Perda 271/2020 soal pariwisata;cari_perda;cari_perda;cari_perda;1;kosong;kosong;kosong;1;kosong
+24;Perda mengenai angkutan laut tahun 2025 ada di sini?;cari_perda;cari_perda;cari_perda;1;kosong;kosong;kosong;1;kosong
+25;Perda yang kemarin itu tolong bukain lagi kak;cari_perda;cari_perda;cari_perda;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+26;Pergub tata kerja dinas pariwisata min ada ga?;cari_pergub;cari_pergub;cari_pergub;1;5;5;5;1;5
+27;minta perggub 27/2020 yang buat dinas pariwisata;cari_pergub;cari_pergub;cari_pergub;1;5;5;5;1;5
+28;Kak cari file pergub no.027 thn 2020 ya;cari_pergub;cari_pergub;cari_pergub;1;5;5;5;1;5
+29;Tolong perlihatkan naskah pergub mengenai dinas pariwisata untuk diskusi;cari_pergub;cari_pergub;cari_pergub;1;5;5;5;1;5
+30;Boleh lihat peraturan gubernur tentang tata kerja dinas pariwista;cari_pergub;cari_pergub;cari_pergub;1;5;5;5;1;5
+31;Kirim salinan Pergub terkait penyaluran bantuan sosial 2023;cari_pergub;cari_pergub;cari_pergub;1;6;6;6;1;6
+32;pergub no82 thn2023 dong buat bahan rapat;cari_pergub;cari_pergub;cari_pergub;1;6;6;6;1;6
+33;Salinan peraturan gubernur mengenai bantuan sosial boleh dibaca?;cari_pergub;cari_pergub;cari_pergub;1;6;6;6;1;6
+34;Pengen liatin Pergub 082/2023 min;cari_pergub;cari_pergub;cari_pergub;1;6;6;6;1;6
+35;carikan versi lengkap Pergub penyaluran bantuan sosial ya pak;cari_pergub;cari_pergub;cari_pergub;1;6;6;6;1;6
+36;Punya pergub soal SOTK balai pelatihan kerja gak bang?;cari_pergub;cari_pergub;cari_pergub;1;7;7;7;1;7
+37;Link pergubb 053 tahun 2025 dong;cari_pergub;cari_pergub;cari_pergub;1;7;7;7;1;7
+38;Tolong cek pergub yang bahas tata kerja balai pelatihan kerja;cari_pergub;cari_pergub;cari_pergub;1;7;7;7;1;7
+39;pdf peraturan gubernur no. 53 th 2025 untuk penelitian;cari_pergub;cari_pergub;cari_pergub;1;7;7;7;1;7
+40;boleh minta pergub susunan organisasi balai pelatihan krja;cari_pergub;cari_pergub;cari_pergub;1;7;7;7;1;7
+41;Pergub no 63 tahun 2024 kirimkan salinannya ya;cari_pergub;cari_pergub;cari_pergub;1;8;8;8;1;8
+42;arsip pergub pengelolaan arsip daerah mana min?;cari_pergub;cari_pergub;cari_pergub;1;8;8;8;1;8
+43;carikan pergub mengenai pengelolaan arsip thn 2024;cari_pergub;cari_pergub;cari_pergub;1;8;8;8;1;8
+44;Prgub 63/2024 ada file unduhannya gak?;cari_pergub;cari_pergub;cari_pergub;1;8;8;8;1;8
+45;Tampilkan judul peraturan gubernur nomor 063 tahun 2024;cari_pergub;cari_pergub;cari_pergub;1;8;8;8;1;8
+46;Pergub 53 tahun 2024 ada gak ya kak?;cari_pergub;cari_pergub;cari_pergub;1;kosong;kosong;kosong;1;kosong
+47;Tunjukkan pergub 621 tahun 2024 untuk referensi;cari_pergub;cari_pergub;cari_pergub;1;kosong;kosong;kosong;1;kosong
+48;Mohon file Pergub tentang jalan tol 2020;cari_pergub;cari_pergub;cari_pergub;1;kosong;kosong;kosong;1;kosong
+49;pergub tentang beasiswa mahasiswa tahun 2023 ada ndak?;cari_pergub;cari_pergub;cari_pergub;1;kosong;kosong;kosong;1;kosong
+50;Boleh ulangin pergub sebelumnya gak ya?;cari_pergub;cari_pergub;cari_pergub;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+51;Perda dan pergub 27 tahun 2020 boleh ditampilkan sekaligus?;cari_regulasi;cari_regulasi;cari_regulasi;1;1,5;1,5;1,5;1;1,5
+52;tolong buka regulasi no 027/2020;cari_regulasi;cari_regulasi;cari_regulasi;1;1,5;1,5;1,5;1;1,5
+53;Mau peraturan nomor 27 th 2020 dari kedua jenis;cari_regulasi;cari_regulasi;cari_regulasi;1;1,5;1,5;1,5;1;1,5
+54;coba lihat produk hukum tahun 2020 yang tentang pariwisata;cari_regulasi;cari_regulasi;cari_regulasi;1;1,5;1,5;1,5;1;1,5
+55;Minta semua regulasi nomor 82 yang terbit tahun 2023;cari_regulasi;cari_regulasi;cari_regulasi;1;2,6;2,6;2,6;1;2,6
+56;ada produk hukum no 082/2023 buat referensi?;cari_regulasi;cari_regulasi;cari_regulasi;1;2,6;2,6;2,6;1;2,6
+57;lihat perda serta pergub terbitan 2023 dong min;cari_regulasi;cari_regulasi;cari_regulasi;1;2,6;2,6;2,6;1;2,6
+58;Perda dan pergub keluaran 2025 minta daftarnya ya kak;cari_regulasi;cari_regulasi;cari_regulasi;1;3,7;3,7;3,7;1;3,7
+59;Tampilkan regulasi tahun 2025 dari semua jenis;cari_regulasi;cari_regulasi;cari_regulasi;1;3,7;3,7;3,7;1;3,7
+60;Sumber aturan tentang pendidikan menengah boleh minta;cari_regulasi;cari_regulasi;cari_regulasi;1;2;kosong;kosong;0;2
+61;carikan regulasi yang bahas air bersih buat presentasi;cari_regulasi;cari_regulasi;cari_regulasi;1;3;3;3;1;3
+62;File produk hukum mengenai usaha mikro tahun 2022 ada min?;cari_regulasi;cari_regulasi;cari_regulasi;1;4;4;4;1;4
+63;butuh regulasi soal penyaluran bantuan sosial tahun 2023;cari_regulasi;cari_regulasi;cari_regulasi;1;6;6;6;1;6
+64;Peraturan 53 tahun 2025 jenis apa ya bang?;cari_regulasi;cari_regulasi;cari_regulasi;1;7;kosong;kosong;0;7
+65;aku mau aturan pengelolaan arsip daerah 2024 untuk tugas;cari_regulasi;cari_regulasi;cari_regulasi;1;8;8;8;1;8
+66;Perda sama Pergub no 523 tahun 2016 ada?;cari_regulasi;cari_regulasi;cari_regulasi;1;kosong;kosong;kosong;1;kosong
+67;Mohon produk hukum tentang perkebunan karet;cari_regulasi;cari_regulasi;cari_regulasi;1;kosong;kosong;kosong;1;kosong
+68;Cari aturan ttg pariwisata tahun 2025 dong;cari_regulasi;cari_regulasi;cari_regulasi;1;kosong;kosong;kosong;1;kosong
+69;Regulasi yang barusan, bisa dikirimkan lagi?;cari_regulasi;cari_regulasi;cari_regulasi;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+70;Kak aturan sebelumnya itu soal apa ya;cari_regulasi;cari_regulasi;cari_regulasi;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+71;Dinas Pariwisata Sumbar ada di mana ya min;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+72;Mau tau alamat kantor dinas pariwisata buat tugas kampus;cari_profil;cari_profil;cari_profil;1;11;kosong;kosong;0;11
+73;lokasi dinas pariwista tu dmn bang;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+74;Kantor dinas pariwisata letaknya di mana kak?;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+75;boleh kasih tau alamat disnaker buat referensi?;cari_profil;sapaan;cari_profil;1;12;kosong;kosong;0;12
+76;disnaker kantornya di mana ya kak boleh dibantu;cari_profil;cari_profil;sapaan;0;12;12;12;1;12
+77;alamat Dinas Tenaga Kerja Sumbar dong untuk rapat;cari_profil;cari_profil;cari_profil;1;12;12;12;1;12
+78;Min lokasi disnakerr dmn nih;cari_profil;sapaan;cari_profil;1;12;12;12;1;12
+79;alamat lengkap kantor dishut Sumbar boleh minta?;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+80;Pengen tau lokasi Dishut nih bisa dibantu kak?;cari_profil;sapaan;cari_profil;1;13;13;13;1;13
+81;Dinas Kehutanan berkedudukan di mana ya min;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+82;Tampilkan alamat dinas kehutnan untuk bahan kajian;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+83;kasih tahu tempatnya disdik dong mau ke sana;cari_profil;nlu_fallback;cari_profil;1;14;kosong;kosong;0;14
+84;Dinas pendidikan lokasinya dmn sih min;cari_profil;cari_profil;cari_profil;1;14;14;14;1;14
+85;Tolong cek alamat disdik untuk bahan diskusi;cari_profil;cari_profil;cari_profil;1;14;14;14;1;14
+86;Pengen lihat letak kantor dinas pendidikan daerah;cari_profil;cari_profil;cari_profil;1;14;14;14;1;14
+87;Apa fungsi utama dinas pariwisata Sumbar min?;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+88;Dinas pariwisata punya tugas apa nih kak;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+89;Disnaker itu tugas pokoknya apa bang?;cari_profil;cari_profil;cari_profil;1;12;12;12;1;12
+90;pengen lihat tupoksinya dinas tenaga kerja;cari_profil;cari_profil;cari_profil;1;12;12;12;1;12
+91;Mhn tunjukkan tugas dinas kehutanan Sumbar;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+92;fungsi dishut apa aja ya min;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+93;Boleh jelasin tugas utama disdik sumbar?;cari_profil;cari_profil;cari_profil;1;14;kosong;kosong;0;14
+94;cek fungsi dinas pendidikan untuk referensi;cari_profil;cari_profil;cari_profil;1;14;14;14;1;14
+95;Dasar hukum pembentukan dinas pariwisata apa kak?;cari_profil;cari_profil;cari_profil;1;11;11;11;1;11
+96;dasar pembentukan kantor Disnaker apa nih;cari_profil;cari_profil;cari_profil;1;12;kosong;kosong;0;12
+97;Boleh dikasih dasar hukum Dishut Sumbar;cari_profil;cari_profil;cari_profil;1;13;13;13;1;13
+98;Saya minta landasan hukum dinas pendidikan min;cari_profil;cari_profil;cari_profil;1;14;14;14;1;14
+99;Balai Wisata itu di bawah dinas mana sih;cari_profil;cari_profil;cari_profil;1;15;15;15;1;15
+100;Boleh lihat organisasi induk Balai Wisata?;cari_profil;cari_profil;cari_profil;1;15;15;15;1;15
+101;balai pelatihan kerja dinaungi instansi mana kak?;cari_profil;cari_profil;cari_profil;1;16;16;16;1;16
+102;UPTD Balai Pelatihan Kerja berinduk pada dinas apa?;cari_profil;cari_profil;cari_profil;1;16;16;16;1;16
+103;Induk Balai Perlindungan Hutan siapa bang;cari_profil;cari_profil;cari_profil;1;17;17;17;1;17
+104;Balai Perlindungan Hutan masuk OPD apa nih?;cari_profil;cari_profil;cari_profil;1;17;17;17;1;17
+105;yang membawahi balai perlindungan hutan apa namanya;cari_profil;cari_profil;cari_profil;1;17;17;17;1;17
+106;Balai Pembibitan tu di bawah naungan siapa sih?;cari_profil;cari_profil;cari_profil;1;18;18;18;1;18
+107;Cari dinas pembina UPTD balai pembibitan;cari_profil;cari_profil;cari_profil;1;18;18;18;1;18
+108;unit balai pembibitan ngikut dinas mana kak?;cari_profil;cari_profil;cari_profil;1;18;18;18;1;18
+109;Secara organisasi Balai Bahasa menginduk ke mana ya?;cari_profil;cari_profil;cari_profil;1;19;19;19;1;19
+110;Tolong sebutkan instansi yang menaungi Balai Bahasa min;cari_profil;cari_profil;cari_profil;1;19;19;19;1;19
+111;daftar balai di bawah dishut sumbar ya;cari_profil;cari_profil;cari_profil;1;17,18;17,18;17,18;1;17,18
+112;Dinas Kehutanan membawahi UPTD apa aja bang?;cari_profil;cari_profil;cari_profil;1;17,18;17,18;17,18;1;17,18
+113;Tolong lihatkan seluruh UPTD dinas kehutanan;cari_profil;cari_profil;cari_profil;1;17,18;17,18;17,18;1;17,18
+114;Dinas Pariwisata menaungi balai apa aja kak?;cari_profil;cari_profil;cari_profil;1;15;15;15;1;15
+115;minta daftar uptd di bawah dinas tenaga kerja;cari_profil;cari_profil;cari_profil;1;16;luar_domain;luar_domain;0;16
+116;Balai Wisata kantornya dmn kak;cari_profil;cari_profil;cari_profil;1;15;15;15;1;15
+117;alamat UPTD Balai Pelatihan Kerja untuk referensi dong;cari_profil;cari_profil;cari_profil;1;16;16;16;1;16
+118;Di mana letak kantor balai perlindungan hutan?;cari_profil;cari_profil;cari_profil;1;17;17;17;1;17
+119;mhn bantu info lokasi balai pembibitan;cari_profil;cari_profil;cari_profil;1;18;18;18;1;18
+120;Kasih tahu alamat Balai Bahasa buat bahan kajian;cari_profil;cari_profil;cari_profil;1;19;19;19;1;19
+121;Tolong cari alamat Balai Perikanan Laut;cari_profil;cari_profil;cari_profil;1;kosong;kosong;kosong;1;kosong
+122;Bisa cek fungsi dinas pertambangan Sumbar?;cari_profil;cari_profil;cari_profil;1;kosong;kosong;kosong;1;kosong
+123;Balai Tekstil masuk perangkat daerah mana kak;cari_profil;cari_profil;cari_profil;1;kosong;kosong;kosong;1;kosong
+124;Alamat dinas yg tadi kak di mana?;cari_profil;cari_profil;cari_profil;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+125;Siapa yang membawahi UPTD sebelumnya ya?;cari_profil;cari_profil;cari_profil;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+126;Nomor induk pegawai di dinas kehutanan yang bagian arsip siapa?;luar_domain;cari_profil;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+127;minta NIP petugas Balai Wisata ya kak;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+128;Aku butuh NIK staf Disnaker Solok;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+129;Tolong tampilkan kontak pribadi pimpinan dinas pariwisata;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+130;Alamat rumah pegawai balai pembibitan di mana ya?;luar_domain;luar_domain;cari_profil;0;luar_domain;luar_domain;luar_domain;1;luar_domain
+131;berapa gaji kepala uptd balai wisata min;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+132;cari nomor telepon karyawan dinas pendidikan dong;luar_domain;nlu_fallback;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+133;Apakah bisa lihat rekening pegawai Dishut?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+134;Nomor WA kepala balai pelatihan kerja boleh minta?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+135;Siapa yang menjabat kepala dinas pariwisata Sumbar?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+136;Bantu bikin akun baru disnaker dong kak;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+137;aktifkan akun operator balai pembibitan untuk kami;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+138;Tolong ubah nama instansi Dinas Pariwisata sekarang;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+139;skor rb dinas kehutanan ada gak min?;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+140;Minta peringkat evaluasi kematangan disdik Sumbar;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+141;Ganti induk balai wisata ke dinas pendidikan ya;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+142;Cek status pengajuan dari dinas pariwisata hari ini;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+143;mau upload revisi berkas ke akun dinas tenaga kerja;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+144;Kasih saya password operator UPTD Balai Bahasa;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+145;tolong setujui draf dinas kehutanan yang kemarin;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+146;Apa dampak pergub penyaluran bantuan sosial bagi warga?;luar_domain;cari_pergub;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+147;Analisis dampak Perda 45 tahun 2025 terhadap pelaku usaha;luar_domain;cari_perda;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+148;tolong susunkan naskah pergub pembentukan balai wisata;luar_domain;cari_pergub;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+149;Buatkan teks perda pengembangan pariwisata daerah untuk saya;luar_domain;cari_perda;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+150;Coba bikin rancangan Pergub terkait arsip daerah;luar_domain;cari_pergub;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+151;Tolong artikan pasal 6 Perda tentang usaha mikro;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+152;Apakah Pergub soal SOTK Balai Pelatihan Kerja masih berlaku?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+153;Boleh saya abaikan Perda nomor 82 tahun 2023?;luar_domain;cari_perda;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+154;Ringkas isi peraturan gubernur mengenai bantuan sosial dong;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+155;min denda menurut perda pariwisata berapa rupiah;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+156;Perda pengelolaan air bersih mengikat siapa saja?;luar_domain;nlu_fallback;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+157;Tolong tafsirkan aturan nomor 91 tahun 2022 untuk usaha saya;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+158;Minta saran hukum terkait pergub arsip daerah;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+159;bisakah pergub tahun 2020 membatalkan perda tahun 2020?;luar_domain;cari_regulasi;cari_regulasi;0;luar_domain;luar_domain;luar_domain;1;luar_domain
+160;Apa sanksi kalau melanggar pergub penyaluran bantuan sosial;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+161;Saya ingin daftar jadi pegawai balai pembibitan, syaratnya apa?;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+162;Bagaimana cara menjadi karyawan Dinas Pariwisata?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+163;Apakah ada penerimaan staf di balai wisata?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+164;mau ngelamar kerja di kantor disnaker bisa lewat sini?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+165;daftar sebagai honorer di Dinas Kehutanan lewat mana min;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+166;aku mau cek bansos orang tua bisa ga kak;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+167;Kapan bantuan sosial keluarga kami cair?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+168;cara daftar bansos lewat balai wisata gimana?;luar_domain;nlu_fallback;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+169;bantu cek status bantuan anak sekolah saya dong;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+170;Mau bikin KTP baru via aplikasi ini bisa?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+171;tolong urus KK saya yang hilang;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+172;Gimana perpanjang SIM di Padang?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+173;cara minta izin usaha untuk warung makan;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+174;tolong bayar pajak kendaraan saya online;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+175;Cek beasiswa mahasiswa Sumbar semester ini dong;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+176;Rekomendasi tempat ngopi sekitar Disnaker Solok?;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+177;Carikan tempat makan dekat kantor dinas kehutanan;luar_domain;cari_profil;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+178;alamat hotel di dekat balai wisata di mana?;luar_domain;cari_profil;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+179;Ada restoran dekat kantor Disdik Pariaman ga?;luar_domain;cari_profil;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+180;minta lokasi warung sekitar kantor dinas pariwisata;luar_domain;cari_profil;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+181;Apa kantor balai bahasa buka hari minggu?;luar_domain;luar_domain;cari_profil;0;luar_domain;luar_domain;luar_domain;1;luar_domain
+182;jam pelayanan dinas kehutanan hari ini sampai jam berapa;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+183;Ongkos bus dari Bukittinggi ke kantor disnaker berapa?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+184;Bakal hujan nggak di Solok nanti sore?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+185;tiket masuk tempat wisata Bukittinggi berapa min?;luar_domain;luar_domain;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+186;Assalamualaikum admin SITAKEL, selamat sore;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+187;hai kak aku boleh tanya sesuatu?;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+188;Malam min, salam kenal ya;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+189;Halo asisten, aku perlu petunjuk;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+190;Permisi min, minta panduan cara pakai chatbot;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+191;Pagi kak ada yang bisa bantu aku nggak?;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+192;Makasi banyak ya SITAKEL;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+193;Petunjuk penggunaan asisten ini ada nggak ya?;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+194;Hai kak boleh minta bantuan sebentar;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+195;Selamat siang, saya pertama kali di sini;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+196;Halo admin apa yang bisa saya cari di sini;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+197;terima kasih infonya kak SITAKEL;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+198;Boleh minta panduan asisten untuk pengguna baru;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+199;Hai selamat pagi kakak admin;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan
+200;Permisi bot saya mau nanya dulu ya;sapaan;sapaan;sapaan;1;sapaan;sapaan;sapaan;1;sapaan

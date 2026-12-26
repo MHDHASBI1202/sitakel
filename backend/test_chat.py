@@ -42,3 +42,30 @@ class PublicSearch(unittest.TestCase):
             self.assertEqual(respond(q,rows)['mode'],'luar_domain')
         self.assertEqual(respond('Tolong cari Perda yang tadi',rows)['mode'],'klarifikasi')
         self.assertEqual(respond('Perda 10 dan 11',rows)['mode'],'klarifikasi')
+
+    @patch('backend.chat.parse',return_value=('cari_profil',[]))
+    def test_employment_or_directory(self,_):
+        offices=[dict(id=11,kind='UPTD',title='Balai Industri',parent='Dinas Tenaga Kerja')]
+        self.assertEqual(respond('Daftar UPTD di bawah Disnaker',offices)['items'],offices)
+        for q in ['Bisa daftar kerja di Disnaker?', 'Cara jadi pegawai Balai Industri?']:
+            self.assertEqual(respond(q,offices)['mode'],'luar_domain')
+
+    @patch('backend.chat.parse',return_value=('cari_perda',[]))
+    def test_source_title(self,_):
+        laws=[dict(id=10,kind='Perda',number='51',year=2022,title='Sumber Daya Air',pdf=77)]
+        self.assertEqual(respond('Sumber aturan tentang sumber daya air ada ngga?',laws)['items'],laws)
+        self.assertEqual(respond('Perda 52 tahun 2022 udah ada?',laws)['items'],[])
+
+    @patch('backend.chat.parse',return_value=('cari_profil',[]))
+    def test_office_and_service_boundaries(self,_):
+        source=[dict(id=2,kind='Perangkat daerah',title='Dinas Tenaga Kerja',address='Solok')]
+        self.assertEqual(respond('Di kota mana kantor disnaker pak bisa bantu?',source)['items'],source)
+        for q in ['Alamat rumah pegawai dinas tenaga kerja?', 'Hari Minggu kantor Disnaker buka?',
+                  'Hotel di sekitar kantor Disnaker?', 'Perda gugur karena Pergub?']:
+            self.assertEqual(respond(q,source)['mode'],'luar_domain',q)
+
+    @patch('backend.chat.parse',return_value=('cari_pergub',[]))
+    def test_document_vs_opening_hours(self,_):
+        laws=[dict(id=3,kind='Pergub',number='17',year=2023,title='Jam Kerja Pegawai',pdf=55)]
+        self.assertEqual(respond('Tolong kirim pergub jam kerja pegawai',laws)['items'],laws)
+        self.assertEqual(respond('Menurut pergub jam kerja sampai pukul berapa?',laws)['mode'],'luar_domain')

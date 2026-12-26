@@ -33,6 +33,7 @@ type Event = {
   pdf?: number;
   extra?: number;
 };
+import { Meter } from "./Experience";
 type Detail = {
   c: Case;
   stages: string[];
@@ -90,6 +91,10 @@ export function Tracking({
       </Head>
       <div className="casegrid trackGrid">
         <div className="card list">
+          <div className="inboxTitle">
+            <h2>Daftar pengajuan</h2>
+            <span>{list.rows.length}</span>
+          </div>
           <div className="filter">
             <div className="search">
               <input
@@ -114,6 +119,9 @@ export function Tracking({
           <div className="caseCount">
             {rows.length} dari {list.rows.length} pengajuan
           </div>
+          {!rows.length && (
+            <p className="muted">Tidak ada pengajuan yang cocok.</p>
+          )}
           {rows.map((c) => (
             <button
               key={c.id}
@@ -326,6 +334,17 @@ function CaseDetail({
         <Badge s={c.status} />
       </div>
       <h2>{c.title}</h2>
+      <button
+        className="archiveJump"
+        onClick={() =>
+          document
+            .getElementById("caseArchive")
+            ?.scrollIntoView({ block: "start" })
+        }
+      >
+        <History size={15} />
+        Versi dan riwayat
+      </button>
       <div className="caseMeta">
         {c.org}
         <span>
@@ -449,12 +468,29 @@ function CaseDetail({
             </b>
           </div>
           <p className="muted small">{c.flow}</p>
+          <Meter value={c.step} total={stages.length} />
           <ol className="routeSteps">
             {stages.map((name, j) => {
               const e = events.find((ev) => ev.action === name),
                 done = j < c.step,
                 pending = j === c.step && (i === 3 || i === 4);
               const [title, desc] = name.split(" · ");
+              const notes = events.filter(
+                (ev) =>
+                  ev.action === "Proses · " + name && !(pending && ev === last),
+              );
+              const start = events.find(
+                (ev) => ev.action === (j ? stages[j - 1] : "Catat pencetakan"),
+              )?.day;
+              const days = start
+                ? Math.max(
+                    0,
+                    Math.round(
+                      (Date.parse(e?.day || s.today) - Date.parse(start)) /
+                        86400000,
+                    ),
+                  )
+                : null;
               return (
                 <li
                   key={name}
@@ -476,6 +512,26 @@ function CaseDetail({
                       )}
                     </div>
                     {desc && <small>{desc}</small>}
+                    {(done || pending) && days !== null && (
+                      <small className="elapsed">
+                        {days === 0
+                          ? "Hari yang sama"
+                          : days + " hari kalender"}
+                      </small>
+                    )}
+                    {notes.length > 0 && (
+                      <details className="stageLog">
+                        <summary>Riwayat catatan</summary>
+                        {notes.map((ev) => (
+                          <div key={ev.id}>
+                            <b>{fmt(ev.day)}</b> {ev.note}
+                            {ev.pdf && (
+                              <Pdf id={ev.pdf} label="Bukti catatan" />
+                            )}
+                          </div>
+                        ))}
+                      </details>
+                    )}
                     {pending && last.action === "Proses · " + name && (
                       <p>
                         {fmt(last.day)} · {last.note}
@@ -499,7 +555,7 @@ function CaseDetail({
           </ol>
         </section>
       )}
-      <div className="grid trackArchive">
+      <div className="grid trackArchive" id="caseArchive">
         <div className="s6">
           <h3>
             <Layers size={17} />
@@ -521,29 +577,32 @@ function CaseDetail({
             <History size={17} />
             Riwayat
           </h3>
-          <div className="history">
-            {events.map((e) => (
-              <div key={e.id} className="event">
-                <b>
-                  {e.action === "Draf awal"
-                    ? "Draf diajukan"
-                    : e.action === "Kirim revisi"
-                      ? "Revisi dikirim"
-                      : e.action}
-                </b>
-                <div className="muted small">
-                  {e.sender} · {fmt(e.day)}
+          <details className="eventFold" open>
+            <summary>{events.length} aktivitas tercatat</summary>
+            <div className="history">
+              {events.map((e) => (
+                <div key={e.id} className="event">
+                  <b>
+                    {e.action === "Draf awal"
+                      ? "Draf diajukan"
+                      : e.action === "Kirim revisi"
+                        ? "Revisi dikirim"
+                        : e.action}
+                  </b>
+                  <div className="muted small">
+                    {e.sender} · {fmt(e.day)}
+                  </div>
+                  {e.recorded && (
+                    <div className="muted small">Dicatat {e.recorded} WIB</div>
+                  )}
+                  <p>{e.note}</p>
+                  {e.pdf && !versions.includes(e) && (
+                    <Pdf id={e.pdf} label="Buka bukti tahap" />
+                  )}
                 </div>
-                {e.recorded && (
-                  <div className="muted small">Dicatat {e.recorded} WIB</div>
-                )}
-                <p>{e.note}</p>
-                {e.pdf && !versions.includes(e) && (
-                  <Pdf id={e.pdf} label="Buka bukti tahap" />
-                )}
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
       {action === "archive" ? (

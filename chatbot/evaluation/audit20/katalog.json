@@ -1,0 +1,133 @@
+[
+  {
+    "id": 1,
+    "kind": "Perda",
+    "number": "27",
+    "year": 2020,
+    "title": "Pengembangan Pariwisata Daerah",
+    "pdf": 201
+  },
+  {
+    "id": 2,
+    "kind": "Perda",
+    "number": "82",
+    "year": 2023,
+    "title": "Penyelenggaraan Pendidikan Menengah",
+    "pdf": 202
+  },
+  {
+    "id": 3,
+    "kind": "Perda",
+    "number": "45",
+    "year": 2025,
+    "title": "Pengelolaan Air Bersih",
+    "pdf": 203
+  },
+  {
+    "id": 4,
+    "kind": "Perda",
+    "number": "91",
+    "year": 2022,
+    "title": "Pemberdayaan Usaha Mikro",
+    "pdf": 204
+  },
+  {
+    "id": 5,
+    "kind": "Pergub",
+    "number": "27",
+    "year": 2020,
+    "title": "Tata Kerja Dinas Pariwisata",
+    "pdf": 205
+  },
+  {
+    "id": 6,
+    "kind": "Pergub",
+    "number": "82",
+    "year": 2023,
+    "title": "Penyaluran Bantuan Sosial",
+    "pdf": 206
+  },
+  {
+    "id": 7,
+    "kind": "Pergub",
+    "number": "53",
+    "year": 2025,
+    "title": "Susunan Organisasi dan Tata Kerja Balai Pelatihan Kerja",
+    "pdf": 207
+  },
+  {
+    "id": 8,
+    "kind": "Pergub",
+    "number": "63",
+    "year": 2024,
+    "title": "Pengelolaan Arsip Daerah",
+    "pdf": 208
+  },
+  {
+    "id": 11,
+    "title": "Dinas Pariwisata",
+    "kind": "Perangkat daerah",
+    "address": "Bukittinggi",
+    "duties": "Pengembangan pariwisata",
+    "basis": "Landasan 11"
+  },
+  {
+    "id": 12,
+    "title": "Dinas Tenaga Kerja",
+    "kind": "Perangkat daerah",
+    "address": "Solok",
+    "duties": "Pembinaan tenaga kerja",
+    "basis": "Landasan 12"
+  },
+  {
+    "id": 13,
+    "title": "Dinas Kehutanan",
+    "kind": "Perangkat daerah",
+    "address": "Padang",
+    "duties": "Pengelolaan hutan",
+    "basis": "Landasan 13"
+  },
+  {
+    "id": 14,
+    "title": "Dinas Pendidikan",
+    "kind": "Perangkat daerah",
+    "address": "Pariaman",
+    "duties": "Pendidikan menengah",
+    "basis": "Landasan 14"
+  },
+  {
+    "id": 15,
+    "title": "Balai Wisata",
+    "address": "Agam",
+    "kind": "UPTD",
+    "parent": "Dinas Pariwisata"
+  },
+  {
+    "id": 16,
+    "title": "Balai Pelatihan Kerja",
+    "address": "Padang",
+    "kind": "UPTD",
+    "parent": "Dinas Tenaga Kerja"
+  },
+  {
+    "id": 17,
+    "title": "Balai Perlindungan Hutan",
+    "address": "Solok",
+    "kind": "UPTD",
+    "parent": "Dinas Kehutanan"
+  },
+  {
+    "id": 18,
+    "title": "Balai Pembibitan",
+    "address": "Agam",
+    "kind": "UPTD",
+    "parent": "Dinas Kehutanan"
+  },
+  {
+    "id": 19,
+    "title": "Balai Bahasa",
+    "address": "Pariaman",
+    "kind": "UPTD",
+    "parent": "Dinas Pendidikan"
+  }
+]

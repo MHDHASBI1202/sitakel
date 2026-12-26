@@ -9,7 +9,7 @@ export function Landscape() {
     >
       <defs>
         <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#8ccac0" />
+          <stop stopColor="#beded5" />
           <stop offset=".52" stopColor="#ffe2a6" />
           <stop offset=".8" stopColor="#ffba67" />
         </linearGradient>
@@ -19,10 +19,10 @@ export function Landscape() {
           <stop offset="1" stopColor="#072636" />
         </linearGradient>
         <linearGradient id="fade">
-          <stop stopColor="#073c39" />
-          <stop offset=".17" stopColor="#073c39" stopOpacity=".95" />
-          <stop offset=".48" stopColor="#073c39" stopOpacity=".08" />
-          <stop offset=".67" stopColor="#073c39" stopOpacity="0" />
+          <stop stopColor="#f7f5ec" />
+          <stop offset=".17" stopColor="#f7f5ec" stopOpacity=".95" />
+          <stop offset=".48" stopColor="#f7f5ec" stopOpacity=".08" />
+          <stop offset=".67" stopColor="#f7f5ec" stopOpacity="0" />
         </linearGradient>
         <pattern
           id="carving"
@@ -50,6 +50,7 @@ export function Landscape() {
       <circle cx="412" cy="121" r="69" fill="#fff4bf" opacity=".26" />
       <circle cx="412" cy="121" r="56" fill="#fff7cf" />
       <path
+        className="clouds"
         fill="#fff8d9"
         opacity=".74"
         d="M175 92q33-4 55-5 28-23 45-9 35-14 48 5l85 9ZM486 63l57-6q32-36 59-7 22-5 32 6l74 7ZM673 97q22-9 36-7 39-31 66 0l45 7Z"
@@ -192,6 +193,7 @@ export function Landscape() {
       <path
         d="M338 52q10-1 14 7 4-8 15-10m-49-15q8 0 10 5 5-6 11-7m90 41q8-2 10 4 5-7 13-7"
         fill="none"
+        className="birds"
         stroke="#184946"
         strokeWidth="2.6"
         strokeLinecap="round"

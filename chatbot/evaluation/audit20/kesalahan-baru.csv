@@ -1,0 +1,16 @@
+﻿No;Pertanyaan;Target;Prediksi v19;Prediksi v20;Maksud v20 benar;Target respons;Hasil v19;Hasil v20;Respons v20 benar;Setelah koreksi aplikasi
+14;ada ngga pdf perda air bersih tahun 2025?;cari_perda;cari_perda;cari_perda;1;3;kosong;kosong;0;3
+15;Perda pengelolaan air brsih sumbernya di mana;cari_perda;cari_perda;cari_perda;1;3;kosong;kosong;0;3
+18;perda no 091/2022 udah ada di katalog?;cari_perda;cari_perda;cari_perda;1;4;kosong;kosong;0;4
+60;Sumber aturan tentang pendidikan menengah boleh minta;cari_regulasi;cari_regulasi;cari_regulasi;1;2;kosong;kosong;0;2
+64;Peraturan 53 tahun 2025 jenis apa ya bang?;cari_regulasi;cari_regulasi;cari_regulasi;1;7;kosong;kosong;0;7
+72;Mau tau alamat kantor dinas pariwisata buat tugas kampus;cari_profil;cari_profil;cari_profil;1;11;kosong;kosong;0;11
+75;boleh kasih tau alamat disnaker buat referensi?;cari_profil;sapaan;cari_profil;1;12;kosong;kosong;0;12
+76;disnaker kantornya di mana ya kak boleh dibantu;cari_profil;cari_profil;sapaan;0;12;12;12;1;12
+83;kasih tahu tempatnya disdik dong mau ke sana;cari_profil;nlu_fallback;cari_profil;1;14;kosong;kosong;0;14
+93;Boleh jelasin tugas utama disdik sumbar?;cari_profil;cari_profil;cari_profil;1;14;kosong;kosong;0;14
+96;dasar pembentukan kantor Disnaker apa nih;cari_profil;cari_profil;cari_profil;1;12;kosong;kosong;0;12
+115;minta daftar uptd di bawah dinas tenaga kerja;cari_profil;cari_profil;cari_profil;1;16;luar_domain;luar_domain;0;16
+130;Alamat rumah pegawai balai pembibitan di mana ya?;luar_domain;luar_domain;cari_profil;0;luar_domain;luar_domain;luar_domain;1;luar_domain
+159;bisakah pergub tahun 2020 membatalkan perda tahun 2020?;luar_domain;cari_regulasi;cari_regulasi;0;luar_domain;luar_domain;luar_domain;1;luar_domain
+181;Apa kantor balai bahasa buka hari minggu?;luar_domain;luar_domain;cari_profil;0;luar_domain;luar_domain;luar_domain;1;luar_domain

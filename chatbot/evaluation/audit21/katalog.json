@@ -1,0 +1,133 @@
+[
+  {
+    "id": 1,
+    "kind": "Perda",
+    "number": "31",
+    "year": 2021,
+    "title": "Pengelolaan Hutan Kota",
+    "pdf": 301
+  },
+  {
+    "id": 2,
+    "kind": "Perda",
+    "number": "67",
+    "year": 2024,
+    "title": "Pelestarian Cagar Budaya",
+    "pdf": 302
+  },
+  {
+    "id": 3,
+    "kind": "Perda",
+    "number": "24",
+    "year": 2022,
+    "title": "Pelayanan Rumah Sakit Daerah",
+    "pdf": 303
+  },
+  {
+    "id": 4,
+    "kind": "Perda",
+    "number": "86",
+    "year": 2025,
+    "title": "Pemberdayaan Koperasi",
+    "pdf": 304
+  },
+  {
+    "id": 5,
+    "kind": "Pergub",
+    "number": "31",
+    "year": 2021,
+    "title": "Tata Kerja Dinas Kebudayaan",
+    "pdf": 305
+  },
+  {
+    "id": 6,
+    "kind": "Pergub",
+    "number": "67",
+    "year": 2024,
+    "title": "Pengelolaan Data Terpadu",
+    "pdf": 306
+  },
+  {
+    "id": 7,
+    "kind": "Pergub",
+    "number": "44",
+    "year": 2023,
+    "title": "Susunan Organisasi dan Tata Kerja Balai Konservasi",
+    "pdf": 307
+  },
+  {
+    "id": 8,
+    "kind": "Pergub",
+    "number": "72",
+    "year": 2025,
+    "title": "Jam Kerja Pegawai",
+    "pdf": 308
+  },
+  {
+    "id": 11,
+    "title": "Dinas Kebudayaan",
+    "kind": "Perangkat daerah",
+    "address": "Solok",
+    "duties": "Pelestarian budaya",
+    "basis": "Dasar 11"
+  },
+  {
+    "id": 12,
+    "title": "Dinas Kesehatan",
+    "kind": "Perangkat daerah",
+    "address": "Padang",
+    "duties": "Pelayanan kesehatan",
+    "basis": "Dasar 12"
+  },
+  {
+    "id": 13,
+    "title": "Dinas Tenaga Kerja",
+    "kind": "Perangkat daerah",
+    "address": "Pariaman",
+    "duties": "Pembinaan tenaga kerja",
+    "basis": "Dasar 13"
+  },
+  {
+    "id": 14,
+    "title": "Dinas Kehutanan",
+    "kind": "Perangkat daerah",
+    "address": "Bukittinggi",
+    "duties": "Perlindungan hutan",
+    "basis": "Dasar 14"
+  },
+  {
+    "id": 15,
+    "title": "Balai Sejarah",
+    "address": "Padang",
+    "kind": "UPTD",
+    "parent": "Dinas Kebudayaan"
+  },
+  {
+    "id": 16,
+    "title": "Balai Laboratorium",
+    "address": "Agam",
+    "kind": "UPTD",
+    "parent": "Dinas Kesehatan"
+  },
+  {
+    "id": 17,
+    "title": "Balai Latihan Kerja",
+    "address": "Solok",
+    "kind": "UPTD",
+    "parent": "Dinas Tenaga Kerja"
+  },
+  {
+    "id": 18,
+    "title": "Balai Konservasi",
+    "address": "Padang",
+    "kind": "UPTD",
+    "parent": "Dinas Kehutanan"
+  },
+  {
+    "id": 19,
+    "title": "Balai Perbenihan",
+    "address": "Pariaman",
+    "kind": "UPTD",
+    "parent": "Dinas Kehutanan"
+  }
+]

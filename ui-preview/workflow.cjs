@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')
 const assert=require('node:assert/strict'), url=process.env.TEST_URL
-const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF')}
+const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:process.env.TEST_PDF?require('fs').readFileSync(process.env.TEST_PDF):Buffer.from('%PDF-1.4\n%%EOF')}
 ;(async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
  const errors=[]
@@ -20,10 +20,15 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
    page.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())})
    const api=page.context().request
    const session=await (await api.get(url+'/api/session')).json()
-   assert.equal((await api.post(url+'/api/masuk',{form:{csrf:session.csrf,login:role,password:process.env.TEST_PW}})).status(),200)
+   assert.equal((await api.post(url+'/api/masuk',{form:{csrf:session.csrf,login:role,password:process.env['TEST_PW_'+role.toUpperCase()]||process.env.TEST_PW}})).status(),200)
    return page
  }
  const go=async(p,h)=>{await p.goto(url+'/?t='+Date.now()+'#'+h);await p.waitForSelector('.internal')}
+ const checkColor=async(p,k,state,color)=>{
+   const chip=p.locator('.stepsNav button').nth(k)
+   assert.equal(await chip.getAttribute('data-state'),state)
+   assert.equal(await chip.evaluate(el=>getComputedStyle(el).backgroundColor),color)
+ }
  const vars=p=>p.locator('.variables button')
  const confirm=async(p,name)=>{await click(p,name);await p.locator('[role=dialog] .btn.primary').click();await p.waitForSelector('[role=dialog]',{state:'hidden'})}
  const submit=async p=>{await p.locator('[role=dialog] form button[type=submit], [role=dialog] form > button.primary').last().click();await p.waitForSelector('[role=dialog]',{state:'hidden'})}
@@ -42,14 +47,22 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
    }
    await o.locator('.levelPicker label').nth(2).click()
    await o.locator('input[type=url]').fill('https://example.org/bukti/'+(k+1))
-   if(k===3){
+   if(k===4){
+     await o.route('**/api/evaluasi/opd',r=>r.abort(),{times:1})
+     await click(o,'Simpan draf')
+     await o.getByText(/Koneksi terputus/).first().waitFor()
+     assert.equal(await o.locator('input[type=url]').inputValue(),'https://example.org/bukti/5')
+     assert.equal(await o.getByText('Draf tersimpan',{exact:true}).count(),0)
+     console.log('UI OK: failed connection preserves form and allows retry')
      await click(o,'Simpan draf')
      await o.getByText('Draf tersimpan',{exact:true}).waitFor()
-     assert.equal(await vars(o).nth(3).getAttribute('aria-current'),'step')
+     assert.equal(await vars(o).nth(4).getAttribute('aria-current'),'step')
      await snap(o,'evaluasi-opd')
+     await checkColor(o,4,'done','rgb(217, 244, 230)')
+     await checkColor(o,5,'todo','rgb(255, 242, 188)')
      await o.reload()
      await o.waitForSelector('.variableBody')
-     assert.equal(await vars(o).nth(3).getAttribute('data-state'),'done')
+     assert.equal(await vars(o).nth(4).getAttribute('data-state'),'done')
    }
  }
  assert.equal(await btn(o,'Kirim penilaian').count(),1)
@@ -82,6 +95,7 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
  await o.waitForSelector('.variableBody .warn')
  await snap(o,'perbaikan-opd')
  await snap(o,'perbaikan-ponsel',390)
+ await checkColor(o,2,'fix','rgb(255, 228, 225)')
  await vars(o).nth(1).click()
  assert.equal(await o.locator('input[type=url]').count(),0)
  await vars(o).nth(2).click()
@@ -124,6 +138,7 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
  await submit(o)
  await go(b,'tracking')
  await click(b,'Minta perbaikan')
+ assert.equal(await b.getByText('Unduh final',{exact:true}).count(),0)
  await b.locator('[name=note]').fill('Lengkapi bagian dasar hukum pada halaman kedua.')
  await submit(b)
  await o.reload()
@@ -135,6 +150,12 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
  await b.locator('[name=confirmed]').check()
  await b.locator('[name=flow]').selectOption('Penyusunan Perda/Pergub')
  await submit(b)
+ await b.getByText('Unduh final',{exact:true}).waitFor()
+ const finalUrl=await b.getByText('Unduh final',{exact:true}).getAttribute('href')
+ const finalFile=await b.context().request.get(url+finalUrl)
+ assert((await finalFile.body()).equals(file.buffer))
+ assert.equal((await o.context().request.get(url+finalUrl)).status(),200)
+ assert.equal(await b.getByText('Disetujui final',{exact:true}).count(),1)
  await click(b,'Catat pencetakan');await submit(b)
  for(let j=0;j<5;j++){
    await b.waitForSelector('.routeSteps')
@@ -171,6 +192,29 @@ const file={name:'usulan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PD
  await o.waitForSelector('.trackDetail .actionBox')
  assert.equal(await o.locator('.routeSteps').count(),0)
  await snap(o,'alur-opd',390)
+ await b.keyboard.press('Control+k')
+ await b.locator('[cmdk-input]').fill('ORG-')
+ await b.locator('[cmdk-item]').first().click()
+ await b.locator('.stageLog summary').first().click()
+ await b.locator('.stageLog').getByText(/Masih menunggu/).waitFor()
+ if(process.env.TEST_PDF){
+   const guest=await browser.newPage({viewport:{width:390,height:850}})
+   guest.setDefaultTimeout(12000)
+   await guest.goto(url+'/#laws')
+   await guest.locator('.catalog .peek').first().click()
+   await guest.locator('.reader canvas').first().waitFor()
+   await guest.getByLabel('Perbesar',{exact:true}).click()
+   await guest.locator('.tools').getByText('125%').waitFor()
+   await guest.keyboard.press('Escape')
+   assert.equal(await btn(guest,'Kelola').count(),0)
+   await guest.goto(url+'/#search')
+   const query=guest.locator('form.search input')
+   await query.fill('Pergub Nomor 101')
+   await query.press('Enter')
+   await guest.getByText('1 pencarian',{exact:true}).waitFor()
+   await snap(guest,'populer',390)
+   console.log('UI OK: public PDF preview, zoom, access control, popular search')
+ }
  console.log('UI OK: OPD PDF, correction, new version, approval, print, 5 stages, archive, OPD visibility')
  assert.deepEqual(errors,[])
  }catch(e){

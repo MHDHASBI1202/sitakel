@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   MessagesSquare,
+  PanelLeft,
+  CircleCheck,
+  ArrowUpRight,
   ChevronRight,
   Files,
   Clock3,
@@ -37,7 +40,12 @@ import "./extra.css";
 import "./finish.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./portal.css";
-import { Landscape } from "./Landscape";
+import { code } from "./ui";
+import { Quick } from "./Experience";
+import { MotionConfig, motion } from "motion/react";
+import "./experience.css";
+import "./redesign.css";
+
 import { canLeave, Notifications } from "./ui";
 const menu = [
   ["home", "Beranda", House],
@@ -48,115 +56,235 @@ const menu = [
   ["search", "Chatbot & pencarian", Search],
 ] as const;
 type Page = (typeof menu)[number][0];
-type Go = (page: Page, id?: number) => void;
+type Go = (page: Page, id?: number, owner?: string) => void;
 function Home({ s, go }: { s: Session; go: Go }) {
   const { value, error } = useData<List>("penataan"),
     queue = useData<Queue[]>("evaluasi");
-  if (!value) return <p>{error || "Memuat…"}</p>;
-  const rows = value.rows;
-  const cards = [
-    [
-      "Pengajuan aktif",
-      rows.filter(
-        (r) =>
-          ![
-            "Selesai",
-            "Tidak dilanjutkan",
-            ...(s.user?.role === "biro" ? [] : ["Draf disetujui"]),
-          ].includes(r.status),
-      ).length,
-    ],
-    ...["Menunggu pemeriksaan", "Perlu perbaikan"].map((t) => [
-      t,
-      rows.filter((r) => r.status === t).length,
-    ]),
-    ["Periode evaluasi", s.today.slice(0, 4)],
+  const [filter, select] = useState(-1);
+  if (!value) return <p role="status">{error || "Memuat…"}</p>;
+  const biro = s.user?.role === "biro";
+  const year = s.today.slice(0, 4);
+  const items = queue.value || [];
+  const verified = items.filter((x) => x.status === "Terverifikasi").length;
+  const pending = items.filter((x) => x.status === "Menunggu verifikasi");
+  const active = value.rows.filter(
+    (c) =>
+      ![
+        "Selesai",
+        "Tidak dilanjutkan",
+        ...(biro ? [] : ["Draf disetujui"]),
+      ].includes(c.status),
+  );
+  const stats = [
+    { title: "Pengajuan aktif", rows: active, Icon: Files },
+    {
+      title: "Menunggu pemeriksaan",
+      rows: active.filter((x) => x.status === "Menunggu pemeriksaan"),
+      Icon: Clock3,
+    },
+    {
+      title: "Perlu perbaikan",
+      rows: active.filter((x) => x.status === "Perlu perbaikan"),
+      Icon: MessageSquareWarning,
+    },
+    {
+      title: biro ? "Selesai" : "Draf disetujui",
+      rows: value.rows.filter((x) =>
+        biro
+          ? x.status === "Selesai"
+          : ["Selesai", "Draf disetujui"].includes(x.status),
+      ),
+      Icon: CircleCheck,
+    },
   ];
+  const visible = stats[filter]?.rows || value.rows.slice(0, 6);
+  const next = biro
+    ? active.find(
+        (x) =>
+          x.status === "Menunggu pemeriksaan" ||
+          (x.internal && x.status === "Perlu perbaikan"),
+      )
+    : stats[2].rows[0];
   return (
     <>
-      <div className="hero">
-        <Landscape />
-        <small>Ruang kerja · {s.today.slice(0, 4)}</small>
-        <h1>{s.user?.org}</h1>
-        <p>
-          {s.user?.role === "biro"
-            ? "Pantau usulan perangkat daerah dan verifikasi penilaian yang masuk."
-            : "Ajukan dokumen, ikuti perkembangannya, dan lengkapi evaluasi mandiri."}
-        </p>
-      </div>
-      <div className="grid">
-        {cards.map(([title, n], i) => {
-          const Icon = [Files, Clock3, MessageSquareWarning, CalendarDays][i];
-          return (
-            <div key={title} className="card s3 statCard">
-              <div className="kpi">
-                <div>
-                  <b>{n}</b>
-                  <br />
-                  <span>{title}</span>
-                </div>
-                <div className="metric">
-                  <Icon size={21} />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-        <div className="card s8">
-          <div className="row between">
-            <h2>Pengajuan terbaru</h2>
-            <button className="btn" onClick={() => go("tracking")}>
-              Lihat semua
-            </button>
-          </div>
-          {rows.slice(0, 4).map((c) => (
-            <div className="item row between" key={c.id}>
-              <div>
-                <b>{c.title}</b>
-                <div className="small muted">{c.org}</div>
-              </div>
-              <Badge s={c.status} />
-              <button className="btn" onClick={() => go("tracking", c.id)}>
-                Detail
+      <header className="deskHead">
+        <div>
+          <span className="deskDate">
+            <CalendarDays size={15} />
+            {new Date(s.today + "T12:00:00").toLocaleDateString("id-ID", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </span>
+          <h1>{s.user?.org}</h1>
+        </div>
+        <button
+          className="btn primary"
+          onClick={() =>
+            next
+              ? go("tracking", next.id)
+              : go("eval", 0, biro ? pending[0]?.owner : undefined)
+          }
+        >
+          {next
+            ? next.status === "Perlu perbaikan"
+              ? "Tinjau perbaikan"
+              : "Periksa pengajuan"
+            : "Tinjau evaluasi"}
+          <ArrowUpRight size={16} />
+        </button>
+      </header>
+      <section className="deskStats" aria-label="Ringkasan pengajuan">
+        {stats.map(({ title, rows, Icon }, i) => (
+          <button
+            key={title}
+            className="statCard"
+            aria-pressed={filter === i}
+            onClick={() => select(i === filter ? -1 : i)}
+          >
+            <span>
+              <Icon size={17} />
+              {title}
+            </span>
+            <b>{rows.length}</b>
+          </button>
+        ))}
+      </section>
+      <div className="deskColumns">
+        <section className="sheet">
+          <div className="sheetTop">
+            <h2>{stats[filter]?.title || "Pengajuan terbaru"}</h2>
+            {filter >= 0 ? (
+              <button className="quiet" onClick={() => select(-1)}>
+                Hapus filter
               </button>
-            </div>
-          ))}
-          {!rows.length && (
-            <div className="emptyState">
-              <Inbox size={34} />
-              <b>Belum ada pengajuan</b>
-              <p>Pengajuan terbaru dan statusnya akan muncul di sini.</p>
-              <button className="btn primary" onClick={() => go("tracking")}>
-                Buka penataan
+            ) : (
+              <button className="quiet" onClick={() => go("tracking")}>
+                Lihat semua <ChevronRight size={16} />
+              </button>
+            )}
+          </div>
+          {visible.length ? (
+            <>
+              <div className="recordLine recordHead">
+                <span>Usulan</span>
+                <span>Status</span>
+                <span />
+              </div>
+              {visible.map((c) => (
+                <button
+                  key={c.id}
+                  className="recordLine"
+                  onClick={() => go("tracking", c.id)}
+                >
+                  <span>
+                    <b>{c.title}</b>
+                    <small>
+                      {code(c)}
+                      {biro ? "  ·  " + c.org : ""}
+                    </small>
+                  </span>
+                  <Badge s={c.status} />
+                  <ChevronRight size={17} />
+                </button>
+              ))}
+            </>
+          ) : (
+            <div className="blank">
+              <Inbox size={31} />
+              <h3>
+                {filter < 0
+                  ? "Belum ada pengajuan"
+                  : "Tidak ada pengajuan dengan status ini"}
+              </h3>
+              <button className="btn" onClick={() => go("tracking")}>
+                Buka penataan <ChevronRight size={15} />
               </button>
             </div>
           )}
-        </div>
-        <div className="card s4 evaluationCard">
-          <ClipboardList size={25} />
-          <h2>Evaluasi kematangan</h2>
-          <p>
-            {queue.error || (
-              <Badge
-                s={
-                  s.user?.role === "biro"
-                    ? (queue.value?.filter(
-                        (r) => r.status === "Menunggu verifikasi",
-                      ).length || 0) + " Menunggu verifikasi"
-                    : queue.value?.[0]?.status || "Draf"
-                }
-              />
+        </section>
+        <div className="deskRight">
+          <section className="sheet">
+            <div className="sheetTop">
+              <h2>Evaluasi kematangan</h2>
+              <span>{year}</span>
+            </div>
+            {!queue.value ? (
+              <p role="status">{queue.error || "Memuat…"}</p>
+            ) : biro ? (
+              <>
+                <div className="donutWrap">
+                  <div
+                    className="donut"
+                    style={{
+                      background:
+                        "conic-gradient(#007860 " +
+                        (100 * verified) / (items.length || 1) +
+                        "%, #e6eceb 0)",
+                    }}
+                  >
+                    <b>
+                      {verified}/{items.length}
+                    </b>
+                  </div>
+                  <div>
+                    <strong>Terverifikasi</strong>
+                    <small>{pending.length} menunggu verifikasi</small>
+                    <small>
+                      {
+                        items.filter((v) => v.status === "Perlu perbaikan")
+                          .length
+                      }{" "}
+                      perlu perbaikan
+                    </small>
+                  </div>
+                </div>
+                {pending.slice(0, 3).map((v) => (
+                  <button
+                    className="pendingOrg"
+                    key={v.owner}
+                    onClick={() => go("eval", 0, v.owner)}
+                  >
+                    {v.org}
+                    <ChevronRight size={16} />
+                  </button>
+                ))}
+              </>
+            ) : (
+              <div className="ownStatus">
+                <ClipboardList size={24} />
+                Penilaian mandiri <Badge s={items[0]?.status || "Draf"} />
+              </div>
             )}
-          </p>
-          <button className="btn" onClick={() => go("eval")}>
-            Buka evaluasi <ChevronRight size={15} />
-          </button>
+            <button className="sheetLink" onClick={() => go("eval")}>
+              Buka evaluasi <ArrowUpRight size={16} />
+            </button>
+          </section>
+          <section className="sheet shortcuts">
+            <h2>Akses langsung</h2>
+            {menu
+              .filter(([k]) =>
+                biro
+                  ? ["profiles", "laws", "search"].includes(k)
+                  : ["tracking", "eval"].includes(k),
+              )
+              .map(([key, label, Icon]) => (
+                <button key={key} onClick={() => go(key)}>
+                  <Icon size={17} />
+                  {label}
+                  <ChevronRight size={16} />
+                </button>
+              ))}
+          </section>
         </div>
       </div>
     </>
   );
 }
 function Shell({ s }: { s: Session }) {
+  const [compact, collapse] = useState(false);
   const user = s.user,
     internal = !!user,
     biro = user?.role === "biro";
@@ -169,8 +297,17 @@ function Shell({ s }: { s: Session }) {
     [focus, setFocus] = useState(0),
     [login, open] = useState(false),
     [error, set] = useState("");
-  const go: Go = (p, id = 0) => {
-    if (p === page || !canLeave()) return;
+  const [revision, refresh] = useState(0);
+  const [target, setTarget] = useState("");
+  const go: Go = (p, id = 0, owner = "") => {
+    if ((p === page && !id) || !canLeave()) return;
+    setTarget(owner);
+    if (p === page) {
+      refresh((v) => v + 1);
+      setFocus(id);
+      window.scrollTo(0, 0);
+      return;
+    }
     setFocus(id);
     setPage(p);
     history.pushState(null, "", "#" + p);
@@ -182,6 +319,7 @@ function Shell({ s }: { s: Session }) {
         history.pushState(null, "", "#" + page);
         return;
       }
+      setTarget("");
       setPage(startPage());
       setFocus(0);
     }
@@ -206,7 +344,10 @@ function Shell({ s }: { s: Session }) {
   }, [page]);
   return (
     <>
-      <div className={internal ? "internal" : "public"}>
+      <div
+        className={internal ? "internal workspace" : "public portal"}
+        data-compact={compact}
+      >
         <Notifications />
         <header className="top">
           <button
@@ -233,6 +374,21 @@ function Shell({ s }: { s: Session }) {
               <div className="tiny muted">Sistem Tata Kelola Kelembagaan</div>
             </div>
           </button>
+          {internal && (
+            <div className="deskBar">
+              <button
+                title={compact ? "Perluas menu" : "Ringkas menu"}
+                aria-expanded={!compact}
+                aria-label="Ubah lebar menu"
+                onClick={() => collapse(!compact)}
+              >
+                <PanelLeft size={19} />
+              </button>
+              <span>Ruang kerja</span>
+              <ChevronRight size={14} />
+              <b>{menu.find((m) => m[0] === page)?.[1]}</b>
+            </div>
+          )}
           {!internal && (
             <nav aria-label="Informasi publik">
               {menu.slice(3).map(([key, label, Icon]) => {
@@ -255,8 +411,16 @@ function Shell({ s }: { s: Session }) {
             </nav>
           )}
           <div className="rolebox">
+            <Quick
+              s={s}
+              nav={menu.filter((_, i) =>
+                i < 3 ? internal : !internal || biro,
+              )}
+              pick={(k, id) => go(k as Page, id)}
+            />
             {internal && (
-              <span className="pill">
+              <span className="identity">
+                <b>{biro ? "BO" : "OP"}</b>
                 {biro ? "Biro Organisasi" : "Operator OPD"}
               </span>
             )}
@@ -272,6 +436,13 @@ function Shell({ s }: { s: Session }) {
         <div className="shell">
           {internal && (
             <aside aria-label="Menu utama">
+              <div className="orgInfo">
+                <Landmark size={20} />
+                <span>
+                  <strong>{user.org}</strong>
+                  <small>Sumatera Barat</small>
+                </span>
+              </div>
               {menu.map(
                 ([key, label, Icon], i) =>
                   (i < 3 ? internal : !internal || biro) && (
@@ -308,22 +479,24 @@ function Shell({ s }: { s: Session }) {
               )}
             </aside>
           )}
-          <main className="main">
-            <div className="crumb">
-              {user?.org} <ChevronRight size={14} />{" "}
-              {menu.find((m) => m[0] === page)?.[1]}
-            </div>
+          <motion.main
+            key={page + revision}
+            initial={{ opacity: 0.75, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22 }}
+            className={"main screen-" + page}
+          >
             {error && <p role="alert">{error}</p>}
             {page === "home" ? (
               <Home s={s} go={go} />
             ) : page === "tracking" ? (
               <Tracking s={s} focus={focus} archive={(id) => go("laws", id)} />
             ) : page === "eval" ? (
-              <Evaluation s={s} />
+              <Evaluation s={s} initialOwner={target} />
             ) : (
               <Catalog key={page} s={s} page={page} focus={focus} />
             )}
-          </main>
+          </motion.main>
         </div>
         {!internal && (
           <footer>
@@ -336,6 +509,10 @@ function Shell({ s }: { s: Session }) {
       </div>
       {login && (
         <Modal title="Masuk SITAKEL" close={() => open(false)}>
+          <div className="loginScene">
+            <Landmark size={28} />
+            <strong>Ruang kerja kelembagaan</strong>
+          </div>
           <p className="muted">
             Gunakan akun Biro Organisasi atau operator perangkat daerah.
           </p>
@@ -365,4 +542,8 @@ function App() {
     <p className="p-6">{error || "Memuat SITAKEL…"}</p>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <MotionConfig reducedMotion="user">
+    <App />
+  </MotionConfig>,
+);

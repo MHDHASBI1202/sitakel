@@ -1,15 +1,16 @@
 import { useState, useRef, useEffect } from "react";
-import { MessagesSquare, Send } from "lucide-react";
+import { MessagesSquare, Send, ArrowUpRight, Sparkles } from "lucide-react";
 import { api, type RecordItem } from "./ui";
+import { Preview } from "./Experience";
 type Reply = { message: string; engine: string; items: RecordItem[] };
 export function Chat({
   csrf,
   open,
-  count,
+  onSearch,
 }: {
   csrf: string;
   open: (v: RecordItem) => void;
-  count: (id: number) => void;
+  onSearch: () => void;
 }) {
   const [turns, setTurns] = useState<{ q: string; answer?: Reply }[]>([]),
     [q, setQ] = useState(""),
@@ -30,6 +31,7 @@ export function Chat({
     let answer: Reply;
     try {
       answer = await api<Reply>("chat", f);
+      onSearch();
     } catch (e) {
       answer = {
         engine: "Gagal mengirim",
@@ -61,11 +63,14 @@ export function Chat({
       </div>
       {!turns.length ? (
         <>
-          <p>
-            Tanyakan nomor peraturan, alamat kantor, tugas, atau induk UPTD.
-            Jawaban mengacu pada katalog publik.
-          </p>
-          <div className="row">
+          <div className="chatWelcome">
+            <Sparkles size={26} />
+            <h3>Apa yang ingin Anda cari?</h3>
+            <p>
+              Jawaban mengacu pada peraturan dan profil dalam katalog publik.
+            </p>
+          </div>
+          <div className="row promptChoices">
             {[
               "Daftar Pergub",
               "Di mana alamat Dinas Kehutanan?",
@@ -73,6 +78,7 @@ export function Chat({
             ].map((x) => (
               <button key={x} className="btn" onClick={() => send(x)}>
                 {x}
+                <ArrowUpRight size={16} />
               </button>
             ))}
           </div>
@@ -89,15 +95,16 @@ export function Chat({
                     {a.message}
                     {a.items.map((x) =>
                       x.pdf ? (
-                        <a
-                          key={x.id}
-                          href={"/pdf/" + x.pdf}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => count(x.id)}
-                        >
-                          {x.kind} {x.number}/{x.year} · {x.title} ↗
-                        </a>
+                        <div className="chatSource" key={x.id}>
+                          <Preview id={x.pdf} title={x.title} />
+                          <a
+                            href={"/pdf/" + x.pdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {x.kind} {x.number}/{x.year} · {x.title} ↗
+                          </a>
+                        </div>
                       ) : (
                         <button
                           key={x.id}
@@ -110,10 +117,23 @@ export function Chat({
                     )}
                   </>
                 ) : (
-                  "Mencari sumber…"
+                  <span className="typing">
+                    Mencari sumber <i />
+                    <i />
+                    <i />
+                  </span>
                 )}
               </div>
             </div>
+          ))}
+        </div>
+      )}
+      {turns.length > 0 && !busy && (
+        <div className="follow">
+          {["Daftar Perda", "Daftar Pergub", "Daftar UPTD"].map((x) => (
+            <button key={x} onClick={() => send(x)}>
+              {x}
+            </button>
           ))}
         </div>
       )}

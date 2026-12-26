@@ -67,6 +67,8 @@ with tempfile.TemporaryDirectory(prefix='sitakel-check-') as temp:
                 d=o.get('/api/'+path).json
                 assert not d['stages'] and not d['c']['flow'] and len(d['events'])==2 and d['c']['status']=='Draf disetujui'
         guest=app.test_client()
+        assert guest.get('/api/penataan').status_code==403
+        assert guest.get('/api/results').status_code==403
         def reject(c,path,code,**data):
             data['csrf']=c.get('/api/session').json['csrf']
             r=c.post('/api/'+path,data=data)
@@ -74,6 +76,14 @@ with tempfile.TemporaryDirectory(prefix='sitakel-check-') as temp:
         reject(o,'evaluasi/opd',400,action='Kirim penilaian',rev=0,level0='2')
         reject(o,'evaluasi/opd',400,action='Simpan draf',rev=0,level0='2',link0='https://bad url')
         assert o.get('/api/evaluasi/opd').json['rev']==0
+        from unittest.mock import patch
+        from sqlalchemy.exc import SQLAlchemyError
+        csrf=o.get('/api/session').json['csrf']
+        with patch('backend.api.Session.commit',side_effect=SQLAlchemyError('simulated')):
+            failed=o.post('/api/evaluasi/opd',data={'csrf':csrf,'action':'Simpan draf','rev':0,'level0':'2'})
+            assert failed.status_code==503 and 'Periksa' in failed.json['error']
+        assert o.get('/api/evaluasi/opd').json['rev']==0
+        print('API OK: simulated failed commit, no false success, previous revision preserved')
         case=dict(kind='Perangkat daerah',title='Internal',owner='opd',summary='Test')
         reject(b,'penataan',400,**case,pdf=(BytesIO(b'bad'),'bad.pdf'))
         reject(b,'penataan',400,**case,pdf=(BytesIO(b'%PDF-'+b'x'*(10*1024*1024)+b'%%EOF'),'large.pdf'))
@@ -116,6 +126,10 @@ with tempfile.TemporaryDirectory(prefix='sitakel-check-') as temp:
             from backend.api import instrument
             post(other,'evaluasi/lain',action='Kirim penilaian',rev=0,
                  **{f'level{i}':'5' for i in range(11)},**{f'link{i}':'https://example.org/a' for i in range(11)})
+            reject(other,'evaluasi/lain',409,action='Kirim penilaian',rev=0)
+            reject(other,'evaluasi/lain',403,action='Simpan draf',rev=1)
+            reject(o,'evaluasi/lain',403,action='Simpan draf',rev=1)
+            assert other.get('/api/evaluasi/lain').json['rev']==1
             post(b,'evaluasi/lain',action='Verifikasi',rev=1,**{f'checked{i}':'yes' for i in range(11)})
             report=b.get('/api/results').json
             assert report['aggregate']==dict(average='42.00',count=2,total=84),report
@@ -157,15 +171,49 @@ with tempfile.TemporaryDirectory(prefix='sitakel-check-') as temp:
             lid=post(b,'arsip',**law,pdf=pdf())['id']
             reject(b,'arsip',409,**law,pdf=pdf())
             q='Pergub Nomor 37 Tahun 2025'
+            baseline=guest.get('/api/popular').json
             doc=post(guest,'search',q=q)[0]
             assert doc['id']==lid and guest.get('/pdf/'+str(doc['pdf'])).status_code==200
             assert post(guest,'chat',q=q)['items'][0]['id']==lid
-            post(guest,'hit',id=lid)
+            # Views, historical clicks, signed-in searches and ambiguous lists do not count.
+            with engine.begin() as con:
+                con.execute(text("INSERT INTO hits VALUES ('law',:id,900)"),dict(id=lid))
+            post(b,'search',q=q)
+            post(o,'chat',q=q)
+            second=post(b,'arsip',**dict(law,number='38',title='Struktur Dinas'),pdf=pdf())['id']
+            assert len(post(guest,'search',q='Pergub Tahun 2025'))>=2
+            assert not post(guest,'search',q='Perda Nomor 999 Tahun 2025')
+            guest.get('/pdf/'+str(doc['pdf']))
+            assert guest.get('/api/popular').json[0]['total']==2
+            post(guest,'search',q='Pergub Nomor 38 Tahun 2025')
+            ranking=guest.get('/api/popular').json
+            assert [(x['number'],x['total']) for x in ranking if x['year']==2025]==[('37',2),('38',1)],ranking
+            post(b,'arsip',id=second,**dict(law,number='38',title='Struktur Dinas',visibility='Draf'))
+            print('API OK: public unique search and chat, no PDF clicks, legacy/internal/ambiguous excluded, sorted totals')
             top=guest.get('/api/popular').json[0]
-            assert top['total']==1 and 'login' not in top
+            assert top['total']==2 and set(top)=={'title','kind','number','year','pdf','total'}
             post(b,'arsip',id=lid,**dict(law,visibility='Draf'))
-            assert not guest.get('/api/popular').json and not post(guest,'search',q=q)
+            assert guest.get('/api/popular').json==baseline and not post(guest,'search',q=q)
             assert not post(guest,'chat',q=q)['items'] and guest.get('/pdf/'+str(doc['pdf'])).status_code==403
+            from backend.catalog_history import snapshot, public_rows
+            from backend.search import find
+            with engine.begin() as con:
+                states=con.execute(text('SELECT items FROM catalog_history ORDER BY id')).scalars().all()
+                assert any(any(x.get('parent')=='Dinas Kehutanan' for x in state) for state in states)
+                assert any(any(x.get('parent')=='Dinas Baru' for x in state) for state in states)
+                assert any(find(q,state) for state in states)
+                latest=public_rows(con)
+                assert not find(q,latest) and latest==states[-1]
+                assert not any('Balai Hutan'==x['title'] for x in latest)
+                assert len(states)==con.execute(text('SELECT COUNT(*) FROM catalog_history')).scalar()
+                # Re-snapshot without a change, then test a simulated period rollover.
+                snapshot(con,yr)
+                assert len(states)==con.execute(text('SELECT COUNT(*) FROM catalog_history')).scalar()
+                snapshot(con,yr+1)
+                assert len(states)+1==con.execute(text('SELECT COUNT(*) FROM catalog_history')).scalar()
+                assert set(con.execute(text("SELECT column_name FROM information_schema.columns WHERE table_name='hits'")).scalars())=={'category','object_id','total'}
+                assert all(not set(x).intersection({'ip','login','query','user','session','csrf'}) for state in states for x in state)
+            print('API OK: versioned public corpus, replay after withdrawal, rollover and anonymous counters')
             print('API OK: profile hierarchy, duplicate, legal basis, search, chat, popular, withdrawn PDF, prior year')
             print('API OK: KOD 84/2, audit, blocked publication, simulated approved ranking, close')
         finally:

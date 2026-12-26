@@ -33,9 +33,13 @@ if __name__ == '__main__':
             with socket.create_connection(('127.0.0.1',5056),timeout=1):
                 pass
         except OSError:
-            with (chatbot/'worker.log').open('w',encoding='utf8') as output:
-                worker=subprocess.Popen([interpreter,'worker.py'],cwd=chatbot,
-                    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),
-                    stdout=output,stderr=subprocess.STDOUT)
-                atexit.register(worker.terminate)
-    app.run(host='127.0.0.1',port=5051)
+            worker=subprocess.Popen([interpreter,'worker.py'],cwd=chatbot,
+                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),
+                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            atexit.register(worker.terminate)
+    # Public requests must not create an access log containing IPs or URLs.
+    from werkzeug.serving import WSGIRequestHandler
+    class PrivateHandler(WSGIRequestHandler):
+        def log(self, type, message, *args):
+            pass
+    app.run(host='127.0.0.1',port=5051,request_handler=PrivateHandler)

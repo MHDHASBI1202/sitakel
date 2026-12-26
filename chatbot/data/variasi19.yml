@@ -1,0 +1,72 @@
+version: "3.1"
+nlu:
+- intent: cari_profil
+  examples: |
+    - dishub lokasinya sebelah mana
+    - posisi kantor disdag tu dimana
+    - dinkes ada di daerah mana
+    - minta titik alamat disdik
+    - kantor disnaker berkedudukan di kota apa
+    - disdik tu ngurus apa
+    - di mana tempat kantor dishut
+    - balai di bawah dinas pendidikan apa aja
+    - siapa yang naungin uptd pertanian
+    - lembaga pembina balai itu apa
+    - profil dinas yang tadi
+    - apa dasar pembentukan dinas perikanan
+    - kantor dinas tu di mana ya
+    - uptd mana yang jadi bawahan dishub
+- intent: cari_perda
+  examples: |
+    - perdaa pasar mana pdfnya
+    - prda soal angkutan jalan
+    - perda ttg usaha mikro buat bahan rapat
+    - minta naskah lengkap peraturan daerah pendidikan
+    - nomor 91 tahun 2019 jenis perda
+    - perda perpustakaan buat bahan kajian
+    - butuh rujukan perdaa tata ruang
+    - perda no. 85 buat tugas
+- intent: cari_pergub
+  examples: |
+    - pergubb tentang tugas dinas
+    - perguub soal anggaran boleh minta
+    - sumber pergub tata kelola pasar
+    - arsip pergub bencana buat referensi rapat
+    - cari naskah lengkap peraturan gubernur nomor 51
+    - pergub ttg kepegawaian
+    - pergub thn kemarin yang tadi
+    - pergb 9 2024 ada
+- intent: cari_regulasi
+  examples: |
+    - produk hukum yang bahas limbah
+    - cek aturan nomor 67 dari dua jenis
+    - peraturan soal pembinaan industri buat bahan diskusi
+    - regulasi tahun 2018 versi lengkap
+    - cari sumber aturan tata ruang daerah
+    - perda dan pergub yang bahas pendidikan
+- intent: luar_domain
+  examples: |
+    - ada pengumuman penerimaan beasiswa tidak
+    - kapan pendaftaran beasiswa dibuka
+    - cari beasiswa tahun depan
+    - syarat mengurus perizinan usaha
+    - tolong daftarkan izin usaha saya
+    - cara mengajukan izin dagang
+    - bisa bantu buatkan izin toko
+    - saya mau mengurus ktp hilang
+    - permohonan perizinan via chatbot
+    - jadwal bantuan mahasiswa kurang mampu
+    - kapan penyaluran bantuan sosial
+    - daftar penerima bansos bisa dilihat
+    - pesan tiket bus ke padang
+    - cek pajak kendaraan pribadi
+    - tolong cetak kartu keluarga
+    - apa saja syarat bikin sim
+    - bisa bayar tilang online
+    - cuaca hari ini seperti apa
+    - siapa nama kepala dinas sekarang
+    - bagaimana mengurus surat pindah
+    - ada kuota magang semester ini
+    - permohonan kerja di balai
+    - saya dapat beasiswa atau tidak
+    - pengurusan surat izin usaha online

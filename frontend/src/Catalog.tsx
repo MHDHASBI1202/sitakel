@@ -17,7 +17,7 @@ import {
   ArrowDownAZ,
   ArrowUpDown,
 } from "lucide-react";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { api, notify } from "./ui";
 import {
   type RecordItem,
@@ -171,6 +171,7 @@ export function Edit({
     </Modal>
   );
 }
+import { Preview, Branches } from "./Experience";
 export function Catalog({
   s,
   page,
@@ -181,6 +182,7 @@ export function Catalog({
   focus: number;
 }) {
   const [tiles, setTiles] = useState(!s.user && page === "profiles");
+  const [year, setYear] = useState("");
   const [alpha, setAlpha] = useState(false);
   const results = useRef<HTMLDivElement>(null);
   const search = page === "search",
@@ -222,7 +224,10 @@ export function Catalog({
     }
   }
   const sequence = useRef(0);
-  const popular = useData<RecordItem[]>("popular?v=" + version);
+  const [hits, updateHits] = useState(0);
+  const popular = useData<(RecordItem & { total: number })[]>(
+    "popular?v=" + version + "&hits=" + hits,
+  );
   async function ask() {
     const id = ++sequence.current;
     const f = new FormData();
@@ -235,24 +240,28 @@ export function Catalog({
     try {
       const data = await api<RecordItem[]>("search", f);
       if (sequence.current === id) setFound(data);
+      refreshPopular();
     } catch (e) {
       if (sequence.current === id) setProblem((e as Error).message);
     } finally {
       if (sequence.current === id) setLoading(false);
     }
   }
-  function count(id: number) {
-    if (s.user) return;
-    const f = new FormData();
-    f.set("csrf", s.csrf);
-    f.set("id", String(id));
-    api("hit", f)
-      .then(() => bump((v) => v + 1))
-      .catch(() => {});
+  function refreshPopular() {
+    if (!s.user) updateHits((n) => n + 1);
   }
   const laws = useData<RecordItem[]>("arsip" + suffix),
     profiles = useData<RecordItem[]>("profiles" + suffix);
   const items = search ? found : law ? laws.value : profiles.value;
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (focus && items && !scrolled.current) {
+      scrolled.current = true;
+      results.current
+        ?.querySelector<HTMLElement>(".bg-teal-50")
+        ?.scrollIntoView({ block: "center" });
+    }
+  }, [items, focus]);
   const filter = search
     ? term.replace(
         /\b(cari|apa|tentang|yang|mengatur|di|dan|bagaimana|mana)\b/gi,
@@ -264,6 +273,7 @@ export function Catalog({
       (x) =>
         search ||
         ((!kind || x.kind === kind) &&
+          (!year || String(x.year) === year) &&
           matches(
             filter,
             x.title,
@@ -319,25 +329,37 @@ export function Catalog({
   return (
     <>
       {!s.user ? (
-        <div className="hero">
-          <Landscape />
-          <small>Provinsi Sumatera Barat</small>
-          <h1>
-            {search
-              ? "Asisten Kelembagaan"
-              : law
-                ? "Perda & Pergub"
-                : "Direktori Kelembagaan"}
-          </h1>
-          <p>
-            {search
-              ? "Tanyakan informasi kelembagaan atau cari langsung di katalog publik."
-              : law
-                ? "Telusuri dan unduh peraturan daerah serta peraturan gubernur yang telah diterbitkan."
-                : "Temukan alamat, tugas, dan fungsi perangkat daerah serta UPTD di Sumatera Barat."}
-          </p>
-          {!search && directorySearch}
-        </div>
+        <header
+          className={"portalIntro " + (law || search ? "simpleIntro" : "")}
+        >
+          {!law && !search && (
+            <div className="panorama">
+              <Landscape />
+            </div>
+          )}
+          <div className="portalCopy">
+            <small>Provinsi Sumatera Barat</small>
+            <h1>
+              {search ? (
+                "Asisten Kelembagaan"
+              ) : law ? (
+                "Perda & Pergub"
+              ) : (
+                <>
+                  Direktori <em>Kelembagaan</em>
+                </>
+              )}
+            </h1>
+            <p>
+              {search
+                ? "Tanya lewat percakapan atau cari langsung di katalog publik."
+                : law
+                  ? "Temukan dan unduh produk hukum yang telah diterbitkan."
+                  : "Temukan profil, tugas, dan alamat perangkat daerah serta UPTD di Sumatera Barat."}
+            </p>
+            {!search && directorySearch}
+          </div>
+        </header>
       ) : (
         <Head
           title={
@@ -356,7 +378,7 @@ export function Catalog({
         </Head>
       )}
       <div className={search ? "searchLayout" : ""}>
-        {search && <Chat csrf={s.csrf} open={show} count={count} />}
+        {search && <Chat csrf={s.csrf} open={show} onSearch={refreshPopular} />}
         <div className="card catalog" tabIndex={-1} ref={results}>
           {!search && (
             <>
@@ -366,6 +388,26 @@ export function Catalog({
                   {items ? rows.length : "…"}
                 </span>
                 <div className="catalogActions">
+                  {law && (
+                    <select
+                      className="yearFilter"
+                      value={year}
+                      onChange={(e) => setYear(e.target.value)}
+                      aria-label="Tahun peraturan"
+                    >
+                      <option value="">Semua tahun</option>
+                      {Array.from(
+                        new Set(items?.map((x) => x.year).filter(Boolean)),
+                      )
+                        .sort()
+                        .reverse()
+                        .map((y) => (
+                          <option key={y} value={y}>
+                            {y}
+                          </option>
+                        ))}
+                    </select>
+                  )}
                   <button
                     className="sortBtn"
                     aria-label="Urutkan A–Z"
@@ -395,6 +437,7 @@ export function Catalog({
                 </div>
               </div>
               {s.user && directorySearch}
+
               <div className="types" aria-label="Filter jenis">
                 {["", ...types].map((t, i) => {
                   const Icon = [
@@ -419,6 +462,7 @@ export function Catalog({
                   );
                 })}
               </div>
+              {!law && items && <Branches items={items} show={show} />}
             </>
           )}
           {search && <h2>Pencarian kata kunci</h2>}
@@ -449,7 +493,7 @@ export function Catalog({
                 <Search size={16} />
                 Cari
               </button>
-              {(q || kind) && (
+              {(q || kind || year) && (
                 <button
                   className="btn"
                   type="button"
@@ -460,6 +504,7 @@ export function Catalog({
                     setLoading(false);
                     setProblem("");
                     setKind("");
+                    setYear("");
                   }}
                 >
                   Reset
@@ -496,6 +541,11 @@ export function Catalog({
                       }
                     >
                       <div>
+                        {x.pdf && (
+                          <small className="regLabel">
+                            {x.kind} • {x.year}
+                          </small>
+                        )}
                         <span className="entryIcon" data-kind={x.kind}>
                           {x.pdf ? (
                             <FileText size={21} />
@@ -525,7 +575,13 @@ export function Catalog({
                             )
                           ) : (
                             <>
-                              <span className="entryKind">{x.kind}</span>{" "}
+                              <span className="entryKind">{x.kind}</span>
+                              {x.parent && (
+                                <span className="parentName">
+                                  {" "}
+                                  · {x.parent}{" "}
+                                </span>
+                              )}{" "}
                               <MapPin size={13} aria-hidden="true" />{" "}
                               {x.address}
                             </>
@@ -542,15 +598,17 @@ export function Catalog({
                           </>
                         )}
                         {x.pdf ? (
-                          <a
-                            className="btn link"
-                            href={"/pdf/" + x.pdf}
-                            target="_blank"
-                            rel="noopener"
-                            onClick={() => count(x.id)}
-                          >
-                            Lihat dokumen <ArrowUpRight size={16} />
-                          </a>
+                          <>
+                            <Preview id={x.pdf} title={x.title} />
+                            <a
+                              className="btn link"
+                              href={"/pdf/" + x.pdf}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              Lihat dokumen <ArrowUpRight size={16} />
+                            </a>
+                          </>
                         ) : (
                           <button className="btn" onClick={() => show(x)}>
                             Lihat profil <ChevronRight size={15} />
@@ -569,7 +627,7 @@ export function Catalog({
                       <Search size={25} />
                     </div>
                     <b>
-                      {q || kind
+                      {q || kind || year
                         ? "Tidak ada hasil yang cocok"
                         : law
                           ? "Belum ada peraturan"
@@ -578,7 +636,7 @@ export function Catalog({
                             : "Belum ada profil yang diterbitkan"}
                     </b>
                     <p>
-                      {q || kind
+                      {q || kind || year
                         ? "Coba kata kunci lain atau hapus filter."
                         : manage
                           ? "Gunakan tombol tambah di atas untuk membuat entri pertama."
@@ -586,12 +644,13 @@ export function Catalog({
                             ? "Perda dan Pergub yang diterbitkan Biro Organisasi akan tampil di sini."
                             : "Profil perangkat daerah dan UPTD akan tampil di sini setelah diterbitkan."}
                     </p>
-                    {(q || kind) && (
+                    {(q || kind || year) && (
                       <button
                         className="btn"
                         onClick={() => {
                           setQ("");
                           setKind("");
+                          setYear("");
                         }}
                       >
                         Hapus filter
@@ -604,18 +663,24 @@ export function Catalog({
         </div>
         {search && (
           <section className="card mt-4">
-            <h2>Dokumen populer dari hasil pencarian</h2>
+            <h2>Dokumen paling sering dicari</h2>
+            <p>
+              Setiap pencarian pengunjung melalui kata kunci atau chatbot yang
+              menghasilkan satu dokumen dihitung sekali. Total sejak pencatatan
+              dimulai.
+            </p>
             {popular.value?.map((x) => (
               <div className="item row between" key={x.pdf}>
                 <b>
                   {x.kind} {x.number}/{x.year} · {x.title}
                 </b>
+                <span>{Number(x.total).toLocaleString("id-ID")} pencarian</span>
                 <Pdf id={x.pdf!} label="Lihat dokumen" />
               </div>
             ))}
             {popular.error ||
               (!popular.value?.length && (
-                <p>Belum ada dokumen yang dibuka dari hasil pencarian.</p>
+                <p>Belum ada pencarian yang mengarah ke satu dokumen.</p>
               ))}
           </section>
         )}
@@ -632,6 +697,7 @@ export function Catalog({
             setEdit(undefined);
             setQ("");
             setKind("");
+            setYear("");
             bump(version + 1);
           }}
         />

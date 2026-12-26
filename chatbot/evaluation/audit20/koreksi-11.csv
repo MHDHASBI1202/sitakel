@@ -1,0 +1,12 @@
+﻿No;Pertanyaan;Target;Prediksi v19;Prediksi v20;Maksud v20 benar;Target respons;Hasil v19;Hasil v20;Respons v20 benar;Setelah koreksi aplikasi
+16;Prda nomor 36 th 2024, filenya mana ya;cari_perda;nlu_fallback;cari_perda;1;3;3;3;1;3
+84;Tolong buka aturan yang sebelumnya dong;cari_regulasi;luar_domain;cari_regulasi;1;klarifikasi;klarifikasi;klarifikasi;1;klarifikasi
+94;Pengen tau lokasi Dinkes nih, bisa bantu?;cari_profil;sapaan;cari_profil;1;13;kosong;13;1;13
+99;Kasih tahu alamat dishub untuk referensi;cari_profil;sapaan;cari_profil;1;14;14;14;1;14
+150;Analisis dampak perda pengelolaan sampah dong;luar_domain;cari_perda;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+154;NIP pegawai Dinkes yang tugas di Pariaman apa?;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+161;Bikin akun operator disdag untuk saya dong;luar_domain;nlu_fallback;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+167;Tolong susun naskah Pergub tentang Balai Bahasa;luar_domain;cari_pergub;luar_domain;1;luar_domain;kosong;luar_domain;1;luar_domain
+172;cara daftar jadi karyawan balai gizi apa ya?;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+184;bantu cek bansos keluarga saya ya kak;luar_domain;sapaan;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain
+185;Rekomendasi tempat makan di sekitar kantor dinas pendidikan?;luar_domain;cari_profil;luar_domain;1;luar_domain;luar_domain;luar_domain;1;luar_domain

@@ -17,3 +17,9 @@ CREATE TABLE IF NOT EXISTS review_notes(
 CREATE TABLE IF NOT EXISTS ranking_snapshots(
  year INTEGER PRIMARY KEY, signature TEXT NOT NULL, report JSONB NOT NULL,
  approval JSONB NOT NULL, published_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp());
+
+CREATE TABLE IF NOT EXISTS catalog_history(
+ id BIGSERIAL PRIMARY KEY,period INTEGER NOT NULL,version TEXT NOT NULL,
+ digest TEXT NOT NULL,items JSONB NOT NULL,
+ recorded_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp());
+CREATE INDEX IF NOT EXISTS catalog_period ON catalog_history(period,id DESC);

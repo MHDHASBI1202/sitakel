@@ -36,6 +36,20 @@ pipeline:
       konsultasi_layanan: 12.0
       layanan_umum: 10.0
       permintaan_privat: 10.0
+      permintaan_personal: 17.0
+      layanan_luar: 17.0
+      lamaran_personal: 16.0
+      perintah_naskah: 20.0
+      analisis_hukum: 17.0
+      kantor_daerah: 8.0
+      variasi_perda: 10.0
+      variasi_pergub: 10.0
+      rujukan_regulasi: 10.0
+      alamat_personal: 27.0
+      waktu_kantor: 24.0
+      hubungan_norma: 22.0
+      posisi_instansi: 7.0
+      non_katalog: 22.0
   - name: CountVectorsFeaturizer
     min_ngram: 1
     max_ngram: 2

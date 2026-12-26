@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
+import { Preview } from "./Experience";
 import * as D from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 export type Session = {
@@ -43,10 +44,17 @@ export type List = {
   flows: Record<string, Record<string, string[]>>;
 };
 export async function api<T>(url: string, body?: FormData): Promise<T> {
-  const r = await fetch(
-    "/api/" + url,
-    body ? { method: "POST", body } : { cache: "no-store" },
-  );
+  let r: Response;
+  try {
+    r = await fetch(
+      "/api/" + url,
+      body ? { method: "POST", body } : { cache: "no-store" },
+    );
+  } catch {
+    throw Error(
+      "Koneksi terputus. Periksa jaringan dan data terakhir sebelum mencoba lagi.",
+    );
+  }
   const data = await r
     .json()
     .catch(() => ({ error: "Server tidak merespons dengan benar." }));
@@ -229,9 +237,24 @@ export function Field({
 }
 export function Pdf({ id, label }: { id: number; label: string }) {
   return (
-    <a className="btn link" target="_blank" rel="noopener" href={"/pdf/" + id}>
-      {label} ↗
-    </a>
+    <>
+      <Preview
+        id={id}
+        title={label}
+        caption={
+          "Pratinjau " +
+          label.replace(/^Buka dan cetak |^Buka |^Periksa /, "").toLowerCase()
+        }
+      />
+      <a
+        className="btn link"
+        target="_blank"
+        rel="noopener"
+        href={"/pdf/" + id}
+      >
+        {label} ↗
+      </a>
+    </>
   );
 }
 export const code = (c: Case) =>
