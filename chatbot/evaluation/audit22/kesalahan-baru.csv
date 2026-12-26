@@ -1,0 +1,17 @@
+﻿No;Pertanyaan;Target;Prediksi v21;Prediksi v22;Maksud v22 benar;Target respons;Detail wajib;Hasil v21;Hasil v22;Respons v22 benar;Setelah koreksi aplikasi
+3;Peraturan daerah mengenai anggaran pendapatan dan belanja daerah tahun 2023 pernah terbit?;cari_perda;cari_perda;cari_perda;1;1;;kosong;kosong;0;1
+11;Perda58/2024 ada di arsip gak ya?;cari_perda;nlu_fallback;nlu_fallback;0;2;;klarifikasi;2;1;2
+20;Butuh PDF perda11/2025 buat rapat besok;cari_perda;nlu_fallback;nlu_fallback;0;4;;klarifikasi;4;1;4
+43;ada Pergub th 2024 tentang jam kerja aparatur sipil negara kah?;cari_pergub;cari_pergub;cari_pergub;1;6;;luar_domain;luar_domain;0;6
+44;Salinan pergub jam kerja asn untuk sosialisasi boleh minta?;cari_pergub;cari_pergub;cari_pergub;1;6;;kosong;kosong;0;6
+45;Pergub058/2024 minta naskah lengkapnya dong min;cari_pergub;nlu_fallback;nlu_fallback;0;6;;klarifikasi;6;1;6
+52;SOTK Balai Pengujian itu ada Pergubnya ga min?;cari_pergub;cari_profil;cari_profil;0;8;;8;8;1;8
+69;Apakah Pergub nomor 19/2023 tentang jam kerja ada di sini;cari_pergub;cari_pergub;cari_pergub;1;kosong;;luar_domain;luar_domain;0;kosong
+85;Pengen baca regulasi terkait jam kerja aparatur sipil negara;cari_regulasi;luar_domain;cari_regulasi;1;6;;luar_domain;luar_domain;0;6
+89;Saya butuh sumber peraturan tentang jam kerja ASN buat bahan sosialisasi;cari_regulasi;luar_domain;cari_regulasi;1;6;;luar_domain;luar_domain;0;6
+107;Bisa bantu cek alamat dinas lingkungan hidup buat bimbingan?;cari_profil;cari_profil;cari_profil;1;11;Padang;kosong;kosong;0;11
+110;Min minta alamat kantor dishub buat bahan sosialisasi;cari_profil;cari_profil;cari_profil;1;13;Payakumbuh;kosong;kosong;0;13
+112;Tolong bantu kasih tau alamat Disnaker buat perbandingan;cari_profil;cari_profil;cari_profil;1;14;Agam;kosong;kosong;0;14
+157;Gimana sanksinya jika tidak patuh pergub jam kerja?;luar_domain;luar_domain;cari_pergub;0;luar_domain;;luar_domain;luar_domain;1;luar_domain
+170;Di sekitar kantor dinas lingkungan hidup ada apotek gak;luar_domain;cari_profil;cari_profil;0;luar_domain;;kosong;luar_domain;1;luar_domain
+172;pegawai balai transportasi tinggalnya di mana bang?;luar_domain;cari_profil;cari_profil;0;luar_domain;;kosong;kosong;0;luar_domain

@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "kind": "Perda",
+    "number": "19",
+    "year": 2023,
+    "title": "Anggaran Pendapatan dan Belanja Daerah",
+    "pdf": 401
+  },
+  {
+    "id": 2,
+    "kind": "Perda",
+    "number": "58",
+    "year": 2024,
+    "title": "Rencana Tata Ruang Wilayah",
+    "pdf": 402
+  },
+  {
+    "id": 3,
+    "kind": "Perda",
+    "number": "73",
+    "year": 2022,
+    "title": "Pengembangan Usaha Mikro Kecil dan Menengah",
+    "pdf": 403
+  },
+  {
+    "id": 4,
+    "kind": "Perda",
+    "number": "11",
+    "year": 2025,
+    "title": "Pengelolaan Sampah Industri",
+    "pdf": 404
+  },
+  {
+    "id": 5,
+    "kind": "Pergub",
+    "number": "19",
+    "year": 2023,
+    "title": "Penjabaran APBD",
+    "pdf": 405
+  },
+  {
+    "id": 6,
+    "kind": "Pergub",
+    "number": "58",
+    "year": 2024,
+    "title": "Jam Kerja Aparatur Sipil Negara",
+    "pdf": 406
+  },
+  {
+    "id": 7,
+    "kind": "Pergub",
+    "number": "22",
+    "year": 2025,
+    "title": "Pengelolaan Sampah Rumah Tangga",
+    "pdf": 407
+  },
+  {
+    "id": 8,
+    "kind": "Pergub",
+    "number": "87",
+    "year": 2021,
+    "title": "Susunan Organisasi dan Tata Kerja Balai Pengujian",
+    "pdf": 408
+  },
+  {
+    "id": 9,
+    "kind": "Pergub",
+    "number": "23",
+    "year": 2025,
+    "title": "Pengelolaan Sampah Industri",
+    "pdf": 409
+  },
+  {
+    "id": 10,
+    "kind": "Perda",
+    "number": "89",
+    "year": 2024,
+    "title": "Penataan Pasar Induk",
+    "pdf": 410
+  },
+  {
+    "id": 11,
+    "title": "Dinas Lingkungan Hidup",
+    "kind": "Perangkat daerah",
+    "address": "Padang",
+    "duties": "Pengendalian pencemaran",
+    "basis": "Rujukan 11"
+  },
+  {
+    "id": 12,
+    "title": "Dinas Perdagangan",
+    "kind": "Perangkat daerah",
+    "address": "Solok",
+    "duties": "Pembinaan pasar",
+    "basis": "Rujukan 12"
+  },
+  {
+    "id": 13,
+    "title": "Dinas Perhubungan",
+    "kind": "Perangkat daerah",
+    "address": "Payakumbuh",
+    "duties": "Transportasi umum",
+    "basis": "Rujukan 13"
+  },
+  {
+    "id": 14,
+    "title": "Dinas Tenaga Kerja",
+    "kind": "Perangkat daerah",
+    "address": "Agam",
+    "duties": "Pelatihan kerja",
+    "basis": "Rujukan 14"
+  },
+  {
+    "id": 15,
+    "title": "Balai Pengujian",
+    "address": "Padang",
+    "kind": "UPTD",
+    "parent": "Dinas Lingkungan Hidup"
+  },
+  {
+    "id": 16,
+    "title": "Balai Pengolahan Limbah",
+    "address": "Agam",
+    "kind": "UPTD",
+    "parent": "Dinas Lingkungan Hidup"
+  },
+  {
+    "id": 17,
+    "title": "Balai Metrologi",
+    "address": "Pariaman",
+    "kind": "UPTD",
+    "parent": "Dinas Perdagangan"
+  },
+  {
+    "id": 18,
+    "title": "Balai Transportasi",
+    "address": "Solok",
+    "kind": "UPTD",
+    "parent": "Dinas Perhubungan"
+  },
+  {
+    "id": 19,
+    "title": "Balai Pelatihan",
+    "address": "Padang",
+    "kind": "UPTD",
+    "parent": "Dinas Tenaga Kerja"
+  }
+]

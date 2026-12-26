@@ -40,7 +40,33 @@ bacakan bukakan bantuannya tunjukkanlah sekedar sekadar bolehkan
 """.split())
 
 # Restrict corrections to query operators, never numeric identifiers.
+LAW_TERMS = {
+    'apbd': 'anggaran pendapatan dan belanja daerah',
+    'rtrw': 'rencana tata ruang wilayah',
+    'rpjmd': 'rencana pembangunan jangka menengah daerah',
+    'rkpd': 'rencana kerja pemerintah daerah',
+    'asn': 'aparatur sipil negara',
+    'umkm': 'usaha mikro kecil dan menengah',
+    'uptd': 'unit pelaksana teknis daerah',
+}
+
+def document_terms(parts):
+    # Expand both indexed titles and query terms. Never expand identifiers.
+    return [term for part in parts for term in LAW_TERMS.get(part,part).split()]
+
+def request_context(phrase):
+    '''Normalize surrounding request text without dropping unseen subject words.'''
+    phrase=re.sub(r'\b(?:kebetulan|sebetulnya|sebenarnya|ceritanya)\s+(?=(?:sedang |lagi )?(?:butuh|ingin|mau|cari|nyari|perlu))','',phrase)
+    phrase=re.sub(r'\b(?:buat|untuk|sebagai)\s+(?:bahan\s+)?(?:seminar|sosialisasi|seminar proposal|kuliah|bimbingan|rapat|penulisan|penelitian|belajar|perbandingan|kegiatan|presentasi|bacaan|tugas|rujukan|arsip pribadi)(?:\s+(?:saya|kami|besok|nanti|kampus|kuliah|kantor))*(?=\s*(?:$|boleh minta\b|bisa minta\b|bisa dibantu\b))','',phrase)
+    phrase=re.sub(r'\b(?:tolong|mohon|bisa|boleh)?\s*(?:kasih|kirim|berikan|minta)\s+(?:saya|aku|kami)\s+(?=file|link|pdf|berkas|salinan|tautan|perda|pergub)',' ',phrase)
+    phrase=re.sub(r'\b(?:yang )?(?:bisa|dapat|boleh) (?:saya |kami )?(?:baca|unduh|download|lihat|akses|diakses|dibagikan|dikirim|diunduh)\s*$','',phrase)
+    return ' '.join(phrase.split())
+
 QUERY_ALIASES = {
+    'kirimin':'kirim','kirimkanlah':'kirim','mintain':'minta','carikanin':'carikan',
+    'tunjukin':'tunjukkan','nyariin':'cari','gimana':'bagaimana','spt':'seperti',
+    'nmr':'nomor','nomer':'nomor','thun':'tahun',
+
     'disdag':'dinas perdagangan','bwh':'bawah','dmn':'dimana','mna':'mana',
     'utk':'untuk','mhn':'mohon','info':'informasi','gk':'tidak','brp':'berapa',
     'naungin':'menaungi','ngikut':'ikut','nginduk':'menginduk','masuknya':'masuk',
@@ -91,6 +117,8 @@ def query_tokens(text):
     phrase=re.sub(r'\bberi (?=daftar|salinan|info|alamat)','',phrase)
     phrase=re.sub(r'\b(?:dikirim|dibagi)\s*$','',phrase.strip())
     phrase=re.sub(r'\bjenis apa (?=peraturan|regulasi|aturan|produk hukum)','',phrase)
+    phrase=request_context(phrase)
+    phrase=re.sub(r'\bpernah (?=terbit\b|diterbitkan\b|dipublikasikan\b)','',phrase)
     # Source wording belongs to the request, but preserve titles like "Sumber Daya Air".
     phrase=re.sub(r'\bsumber(?:nya)?\s+(?=aturan\b|peraturan\b|regulasi\b|produk hukum\b|perda\b|pergub\b|di mana\b|dimana\b)','',phrase)
     phrase=re.sub(r'\b(?:kasih|beri|beritahu)\s+tau\b','',phrase)
@@ -159,6 +187,7 @@ def tokens(text):
     text = re.sub(r'\bperaturan\s+gubernur\b','pergub',text.casefold())
     text = re.sub(r'\bperaturan\s+daerah\b','perda',text)
     text = re.sub(r'\bunit pelaksana teknis daerah\b','uptd',text)
+    text = re.sub(r'\b(perda|pergub|prda|prgub)(?=\d)', r'\1 ',text)
     text = re.sub(r'\b(no|nomor|th|thn)(?=\d)',r'\1 ',text)
     result=[]
     for term in words(text):
@@ -194,6 +223,7 @@ def keywords(seq, law):
     if 'coba' in seq and 'uji' in seq:
         keep.add('coba')
     if law:
+        seq=document_terms(seq)
         # Verbs introducing a topic are not normally part of the title.
         seq=[w for w in seq if w not in {'memuat','mencakup','menyebut','menyebutkan','berisikan','berisi'}]
         seq=[w for i,w in enumerate(seq) if w!='dalam' or seq[i+1:i+2]==['negeri']]
@@ -271,6 +301,7 @@ def rank(rows,seq,kinds,profile_only=False,manual=False):
     if len(years)>1 or len(numbers)>1:
         return []
     ranked=[]
+    queries={True: keywords(seq,True), False:keywords(seq,False)}
     for r in rows:
         law='pdf' in r
         if r.get('public')==0 or (law and profile_only) or (not law and kinds):
@@ -290,8 +321,10 @@ def rank(rows,seq,kinds,profile_only=False,manual=False):
                 continue
             if flags & {'opd','perangkat'} and not flags & {'induk','uptd','balai'} and r['kind']=='UPTD':
                 continue
-        query=keywords(seq,law)
+        query=queries[law]
         title=tokens(r['title'])
+        if law:
+            title=document_terms(title)
         fields=[(title,1.0),(tokens(r['kind']),.85)]
         if direction:
             title=tokens(r.get('parent') or '') if direction=='children' else title

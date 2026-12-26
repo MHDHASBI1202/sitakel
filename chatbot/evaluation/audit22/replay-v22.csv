@@ -1,0 +1,203 @@
+﻿pertanyaan;target;harapan;detail;prediksi;nlu;hasil;benar;jawaban;engine
+Bisa share Perda APBD Sumbar tahun 2023 untuk bimbingan?;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Tolong tampilkan naskah perda 019/2023 tentang APBD;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Peraturan daerah mengenai anggaran pendapatan dan belanja daerah tahun 2023 pernah terbit?;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Link perda no19 thn2023 boleh minta kak;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya perlu salinan Perda tentang anggaran daerah untuk perbandingan;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cari file perdaa APBD buat bahan seminar ya min;cari_perda;1;;cari_perda;1;1;1;Ditemukan 1 sumber publik.;Rasa NLU
+Kak, ada perda rtrw yang terbit 2024?;cari_perda;2;;cari_perda;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya kebetulan mau unduh peraturan daerah tata ruang wilayah;cari_perda;2;;cari_perda;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mohon tampilkan Perda 058 tahun 2024 untuk bahan sosialisasi;cari_perda;2;;cari_perda;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cariin peraturan daerah ttg rencana tata ruang wilyah dong;cari_perda;2;;cari_perda;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Perda58/2024 ada di arsip gak ya?;cari_perda;2;;nlu_fallback;0;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Minta saya link Perda tentang tata ruang 2024;cari_perda;2;;cari_perda;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Ada ga dokumen Perda UMKM tahun 2022 min?;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mau nyari perda no. 073/2022 untuk tugas kuliah saya;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya pengen tahu judul Perda 73 th 2022 kak;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Carikan Perda tentang usaha mikro kecil dan menengah yang bisa saya unduh;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Min tolong kirimin Perda terkait pengembangan UMKM ya;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Perda ttg pengembagan usaha mikro apa ada;cari_perda;3;;cari_perda;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Yang Perda tentang sampah industri 2025 mana filenya min;cari_perda;4;;cari_perda;1;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Butuh PDF perda11/2025 buat rapat besok;cari_perda;4;;nlu_fallback;0;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Minta salinan Perda pengelolaan sampah industri untuk seminar proposal;cari_perda;4;;cari_perda;1;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Perda ttg sampah indutri bisa dicari?;cari_perda;4;;cari_perda;1;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya ingin lihat Peraturan Daerah no 011 tahun 2025 bang;cari_perda;4;;cari_perda;1;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Coba kasih saya berkas perda terkait pengelolaan sampah dong;cari_perda;4;;cari_perda;1;4;1;Ditemukan 1 sumber publik.;Rasa NLU
+Perda tentang penataan pasar induk ada dong ya?;cari_perda;10;;cari_perda;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mohon kirimkan file Perda nomor 089/2024;cari_perda;10;;cari_perda;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Link peraturan daerah pasar induk untuk bahan presentasi saya;cari_perda;10;;cari_perda;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Perda ttg penataan pasr induk boleh lihat?;cari_perda;10;;cari_perda;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Kak perda 89 tahun 2024 itu judulnya apa?;cari_perda;10;;cari_perda;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Ada perda 19/2022 yang soal APBD ga?;cari_perda;kosong;;cari_perda;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Cari Perda 11 tahun 2025 mengenai sampah rumah tangga;cari_perda;kosong;;cari_perda;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Perda 58 thn 2024 tentang pasar induk boleh unduh?;cari_perda;kosong;;cari_perda;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Minta Perda 73 tahun 2022 soal tata ruang;cari_perda;kosong;;cari_perda;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+pdf perda 119/2023 tentang pendapatan daerah dong;cari_perda;kosong;;cari_perda;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Sebenarnya Perda yang tadi itu nomor berapa min?;cari_perda;klarifikasi;;cari_perda;1;klarifikasi;1;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?;Rasa NLU
+Min mintain pergub penjabaran apbd dong;cari_pergub;5;;cari_pergub;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+File Pergub 19/2023 soal penjabaran anggaran mana ya?;cari_pergub;5;;cari_pergub;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+Peraturan gubernur terkait penjabaran anggaran pendapatan dan belanja daerah apa ada?;cari_pergub;5;;cari_pergub;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+Kirim aku pdf pergub no019 th 2023 ya;cari_pergub;5;;cari_pergub;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+Pengen akses pergub penjabaran APBD buat tugas kampus;cari_pergub;5;;cari_pergub;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cari peraturan gubernur mengenai jam kerja ASN nih;cari_pergub;6;;cari_pergub;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Minta PDF pergub nomor 58 tahun 2024 untuk bimbingan;cari_pergub;6;;cari_pergub;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+ada Pergub th 2024 tentang jam kerja aparatur sipil negara kah?;cari_pergub;6;;cari_pergub;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Salinan pergub jam kerja asn untuk sosialisasi boleh minta?;cari_pergub;6;;cari_pergub;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Pergub058/2024 minta naskah lengkapnya dong min;cari_pergub;6;;nlu_fallback;0;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Carikan arsip peraturan gubernur soal jam kerja tahun 2024 dong;cari_pergub;6;;cari_pergub;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mau download Pergub pengelolaan sampah rumah tangga dong;cari_pergub;7;;cari_pergub;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+Pergub no22 tahun 2025 ada link nya nggak min;cari_pergub;7;;cari_pergub;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+pergubb tentang smpah rumah tangga bisa kirim?;cari_pergub;7;;cari_pergub;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+Coba kasih saya file Pergub nomor 022/2025 terkait sampah;cari_pergub;7;;cari_pergub;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya mau membaca peraturan gubernur tentang sampah rumah tangga;cari_pergub;7;;cari_pergub;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+SOTK Balai Pengujian itu ada Pergubnya ga min?;cari_pergub;8;;cari_profil;0;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Tolong carikan Pergub tentang tata kerja balai pengujan;cari_pergub;8;;cari_pergub;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Judul pergub nomor 87 terbitan 2021 minta tolong ditampilkan;cari_pergub;8;;cari_pergub;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cari Pergub ttg susunan organisasi Balai Pengujian untuk rapat;cari_pergub;8;;cari_pergub;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Apa ada perguub 87/2021 yang bisa dibuka?;cari_pergub;8;;cari_pergub;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Boleh bagi salinan Pergub nomor 087 thn2021?;cari_pergub;8;;cari_pergub;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+PDF Pergub mengenai pengelolaan sampah industri untuk arsip pribadi dong;cari_pergub;9;;cari_pergub;1;9;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mhn tunjukkan peraturan gubernur sampah industri yang terbit 2025;cari_pergub;9;;cari_pergub;1;9;1;Ditemukan 1 sumber publik.;Rasa NLU
+Carikan file Pergub 23/2025 berkaitan dengan sampah;cari_pergub;9;;cari_pergub;1;9;1;Ditemukan 1 sumber publik.;Rasa NLU
+Punya pergub no 023 tahun 2025 gak min;cari_pergub;9;;cari_pergub;1;9;1;Ditemukan 1 sumber publik.;Rasa NLU
+Link pergub soal sampah industri boleh dibantu kak?;cari_pergub;9;;cari_pergub;1;9;1;Ditemukan 1 sumber publik.;Rasa NLU
+Tolong tampilkan semua Pergub ttg sampah tahun 2025;cari_pergub;7,9;;cari_pergub;1;7,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+Apa aja dokumen pergub pengelolaan sampah yg ada?;cari_pergub;7,9;;cari_pergub;1;7,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+Saya butuh daftar pergub keluaran 2025 buat kajian;cari_pergub;7,9;;cari_pergub;1;7,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+Bisa minta Pergub 22 tahun 2025 soal sampah industri?;cari_pergub;kosong;;cari_pergub;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Carikan pergub 87/2020 soal balai pengujian;cari_pergub;kosong;;cari_pergub;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Pergub 23 tahun 2025 ttg limbah medis ada?;cari_pergub;kosong;;cari_pergub;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Apakah Pergub nomor 19/2023 tentang jam kerja ada di sini;cari_pergub;kosong;;cari_pergub;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Yang Pergub kemarin kasih tahu judulnya dong bang;cari_pergub;klarifikasi;;cari_pergub;1;klarifikasi;1;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?;Rasa NLU
+mohon dokumen aturan APBD tahun 2023 yang tersedia;cari_regulasi;1,5;;cari_regulasi;1;1,5;1;Ditemukan 2 sumber publik.;Rasa NLU
+Boleh tunjukkan Perda sama Pergub no 19 tahun 2023?;cari_regulasi;1,5;;cari_regulasi;1;1,5;1;Ditemukan 2 sumber publik.;Rasa NLU
+Apa saja regulasi tentang anggaran pendapatan dan belanja daerah tahun 2023?;cari_regulasi;1,5;;cari_regulasi;1;1,5;1;Ditemukan 2 sumber publik.;Rasa NLU
+Perda dan Pergub terkait APBD ada apa saja min?;cari_regulasi;1,5;;cari_regulasi;1;1,5;1;Ditemukan 2 sumber publik.;Rasa NLU
+Regulasi nomor 58 th 2024 jenisnya apa aja ya;cari_regulasi;2,6;;cari_regulasi;1;2,6;1;Ditemukan 2 sumber publik.;Rasa NLU
+Pengen cek Perda serta Pergub 058/2024 dong;cari_regulasi;2,6;;cari_regulasi;1;2,6;1;Ditemukan 2 sumber publik.;Rasa NLU
+Tampilkan produk hukum bernomor 58 tahun 2024 buat referensi;cari_regulasi;2,6;;cari_regulasi;1;2,6;1;Ditemukan 2 sumber publik.;Rasa NLU
+Dokumen peraturan tentang pengelolaan sampah 2025 apa aja ya kak?;cari_regulasi;4,7,9;;cari_regulasi;1;4,7,9;1;Ditemukan 3 sumber publik.;Rasa NLU
+Minta daftar Perda dan Pergub mengenai sampah;cari_regulasi;4,7,9;;cari_regulasi;1;4,7,9;1;Ditemukan 3 sumber publik.;Rasa NLU
+Boleh minta regulasi terbitan 2025 dari kedua jenis?;cari_regulasi;4,7,9;;cari_regulasi;1;4,7,9;1;Ditemukan 3 sumber publik.;Rasa NLU
+Coba lihat aturan terkait sampah industri ya min;cari_regulasi;4,9;;cari_regulasi;1;4,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+Kedua jenis peraturan mengenai pengelolaan sampah industri apa saja?;cari_regulasi;4,9;;cari_regulasi;1;4,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+PDF perda dan pergub soal sampah industri yang tersedia dong;cari_regulasi;4,9;;cari_regulasi;1;4,9;1;Ditemukan 2 sumber publik.;Rasa NLU
+Tolong carikan aturan jam kerja ASN buat tugas saya;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Pengen baca regulasi terkait jam kerja aparatur sipil negara;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Ada dokumen aturan tentang jam kerja untuk bahan seminar?;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Boleh unduh produk hukum mengenai jam kerja tahun 2024?;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Min mintain file aturan jam kerja untuk rapat besok;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Saya butuh sumber peraturan tentang jam kerja ASN buat bahan sosialisasi;cari_regulasi;6;;cari_regulasi;1;6;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cari aturan rtrw Sumbar yang ada di sini;cari_regulasi;2;;cari_regulasi;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Bisa minta produk hukum mengenai tata ruang wilayah 2024?;cari_regulasi;2;;cari_regulasi;1;2;1;Ditemukan 1 sumber publik.;Rasa NLU
+Minta regulasi ttg pengembangan UMKM yang bisa saya baca;cari_regulasi;3;;cari_regulasi;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Produk hukum nomor 73 terbitan tahun 2022 boleh lihat?;cari_regulasi;3;;cari_regulasi;1;3;1;Ditemukan 1 sumber publik.;Rasa NLU
+Carikan regulasi tentang SOTK Balai Pengujian untuk diskusi;cari_regulasi;8;;cari_regulasi;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Cek aturan nomor 087/2021 terkait balai pengujian;cari_regulasi;8;;cari_regulasi;1;8;1;Ditemukan 1 sumber publik.;Rasa NLU
+Mau lihat produk hukum penataan pasar induk untuk bahan kajian;cari_regulasi;10;;cari_regulasi;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Kak aturan tentang pasar induk 2024 linknya mana ya?;cari_regulasi;10;;cari_regulasi;1;10;1;Ditemukan 1 sumber publik.;Rasa NLU
+Minta regulasi terkait sampah rumah tangga tahun 2025;cari_regulasi;7;;cari_regulasi;1;7;1;Ditemukan 1 sumber publik.;Rasa NLU
+Tolong unduh aturan penjabaran APBD 2023 untuk dibaca;cari_regulasi;5;;cari_regulasi;1;5;1;Ditemukan 1 sumber publik.;Rasa NLU
+ada peraturan sampah industri tahun 2020?;cari_regulasi;kosong;;cari_regulasi;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Perda serta Pergub nomor 999 tahun 2012 bisa dilihat?;cari_regulasi;kosong;;cari_regulasi;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Minta file regulasi soal pertanian organik dong min;cari_regulasi;kosong;;cari_regulasi;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Carikan produk hukum no 87 tahun 2021 ttg pariwisata;cari_regulasi;kosong;;cari_regulasi;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Aturan yang kemarin itu boleh dibantu cek lagi?;cari_regulasi;klarifikasi;;cari_regulasi;1;klarifikasi;1;Bisa sebutkan jenis peraturan, nomor dan tahun, atau kata kunci judulnya?;Rasa NLU
+Tolong tampilkan dua regulasi nomor 19 dan 23 tahun 2025;cari_regulasi;klarifikasi;;cari_regulasi;1;klarifikasi;1;Sebutkan satu nomor atau satu tahun dalam setiap pencarian.;Rasa NLU
+Kantor Dinas Lingkungan Hidup di mana min?;cari_profil;11;Padang;cari_profil;1;11;1;Dinas Lingkungan Hidup — Padang;Rasa NLU
+Bisa bantu cek alamat dinas lingkungan hidup buat bimbingan?;cari_profil;11;Padang;cari_profil;1;11;1;Dinas Lingkungan Hidup — Padang;Rasa NLU
+Disdag kantornya di mana bang bisa bantu?;cari_profil;12;Solok;cari_profil;1;12;1;Dinas Perdagangan — Solok;Rasa NLU
+Aku mau ke dinas perdagangan lokasi kantornya di kota mana?;cari_profil;12;Solok;cari_profil;1;12;1;Dinas Perdagangan — Solok;Rasa NLU
+Min minta alamat kantor dishub buat bahan sosialisasi;cari_profil;13;Payakumbuh;cari_profil;1;13;1;Dinas Perhubungan — Payakumbuh;Rasa NLU
+Dinas perhubungan itu di sebelah mana ya kak?;cari_profil;13;Payakumbuh;cari_profil;1;13;1;Dinas Perhubungan — Payakumbuh;Rasa NLU
+Tolong bantu kasih tau alamat Disnaker buat perbandingan;cari_profil;14;Agam;cari_profil;1;14;1;Dinas Tenaga Kerja — Agam;Rasa NLU
+Disnaker lokasinya ada di kota mana bang minta tolong;cari_profil;14;Agam;cari_profil;1;14;1;Dinas Tenaga Kerja — Agam;Rasa NLU
+Bisa lihat fungsi dinas lingkungan hidup apa aja?;cari_profil;11;Pengendalian pencemaran;cari_profil;1;11;1;Dinas Lingkungan Hidup — Pengendalian pencemaran;Rasa NLU
+Minta tupoksi Disdag Sumbar dong buat diskusi;cari_profil;12;Pembinaan pasar;cari_profil;1;12;1;Dinas Perdagangan — Pembinaan pasar;Rasa NLU
+Jelasin tugas pokok Dinas Perhubungan boleh min?;cari_profil;13;Transportasi umum;cari_profil;1;13;1;Dinas Perhubungan — Transportasi umum;Rasa NLU
+Tugas utama Disnaker Sumbar apa ya pak;cari_profil;14;Pelatihan kerja;cari_profil;1;14;1;Dinas Tenaga Kerja — Pelatihan kerja;Rasa NLU
+Dasar hukum pembentukan dinas lingkungan hidup apa ya kak;cari_profil;11;Rujukan 11;cari_profil;1;11;1;Dinas Lingkungan Hidup — Rujukan 11;Rasa NLU
+Disdag dasar hukumnya apa min;cari_profil;12;Rujukan 12;cari_profil;1;12;1;Dinas Perdagangan — Rujukan 12;Rasa NLU
+Balai Pengujian nginduk ke OPD mana ya?;cari_profil;15;Dinas Lingkungan Hidup;cari_profil;1;15;1;Balai Pengujian — Induk: Dinas Lingkungan Hidup;Rasa NLU
+Instansi mana yang membawahi balai pengujian kak;cari_profil;15;Dinas Lingkungan Hidup;cari_profil;1;15;1;Balai Pengujian — Induk: Dinas Lingkungan Hidup;Rasa NLU
+Balai Pengolahan Limbah tu dinaungi dinas apa?;cari_profil;16;Dinas Lingkungan Hidup;cari_profil;1;16;1;Balai Pengolahan Limbah — Induk: Dinas Lingkungan Hidup;Rasa NLU
+Minta nama induk UPTD balai pengolahan limbah ya;cari_profil;16;Dinas Lingkungan Hidup;cari_profil;1;16;1;Balai Pengolahan Limbah — Induk: Dinas Lingkungan Hidup;Rasa NLU
+Dinas apa yang membina Balai Metrologi?;cari_profil;17;Dinas Perdagangan;cari_profil;1;17;1;Balai Metrologi — Induk: Dinas Perdagangan;Rasa NLU
+Balai Metrologi berada di bawah naungan siapa min;cari_profil;17;Dinas Perdagangan;cari_profil;1;17;1;Balai Metrologi — Induk: Dinas Perdagangan;Rasa NLU
+Tampilkan perangkat daerah induk balai transportasi dong;cari_profil;18;Dinas Perhubungan;cari_profil;1;18;1;Balai Transportasi — Induk: Dinas Perhubungan;Rasa NLU
+Balai Transportasi ikut instansi mana bang;cari_profil;18;Dinas Perhubungan;cari_profil;1;18;1;Balai Transportasi — Induk: Dinas Perhubungan;Rasa NLU
+Balai Pelatihan di bawah dinas mana ya kak?;cari_profil;19;Dinas Tenaga Kerja;cari_profil;1;19;1;Balai Pelatihan — Induk: Dinas Tenaga Kerja;Rasa NLU
+Balai Pelatihan menginduk pada siapa min;cari_profil;19;Dinas Tenaga Kerja;cari_profil;1;19;1;Balai Pelatihan — Induk: Dinas Tenaga Kerja;Rasa NLU
+Tolong beri daftar UPTD yang ada di bawah dinas lingkungan hidup;cari_profil;15,16;;cari_profil;1;15,16;1;"Balai Pengolahan Limbah — Induk: Dinas Lingkungan Hidup
+Balai Pengujian — Induk: Dinas Lingkungan Hidup";Rasa NLU
+Balai apa saja yang dinaungi Dinas Lingkungan Hidup?;cari_profil;15,16;;cari_profil;1;15,16;1;"Balai Pengolahan Limbah — Induk: Dinas Lingkungan Hidup
+Balai Pengujian — Induk: Dinas Lingkungan Hidup";Rasa NLU
+Minta daftar UPTD di bawah dinas perdagangan untuk referensi;cari_profil;17;;cari_profil;1;17;1;Balai Metrologi — Induk: Dinas Perdagangan;Rasa NLU
+Boleh tampilkan balai yang dibawahi Disnaker Sumbar;cari_profil;19;;cari_profil;1;19;1;Balai Pelatihan — Induk: Dinas Tenaga Kerja;Rasa NLU
+Balai pengujian ada di mana sih kantornya;cari_profil;15;Padang;cari_profil;1;15;1;Balai Pengujian — Padang;Rasa NLU
+Lokasi kantor balai pengolahan limbah dmn kak;cari_profil;16;Agam;cari_profil;1;16;1;Balai Pengolahan Limbah — Agam;Rasa NLU
+Minta alamat lengkap balai metrologi untuk rapat;cari_profil;17;Pariaman;cari_profil;1;17;1;Balai Metrologi — Pariaman;Rasa NLU
+Letak kantor UPTD Balai Transportasi di mana ya min;cari_profil;18;Solok;cari_profil;1;18;1;Balai Transportasi — Solok;Rasa NLU
+Dimana kantor balai pelatihan ya pak?;cari_profil;19;Padang;cari_profil;1;19;1;Balai Pelatihan — Padang;Rasa NLU
+Ada profil dinas penanaman modal Sumbar gak kak;cari_profil;kosong;;cari_profil;1;kosong;1;Tidak ditemukan di katalog publik. Periksa nomor, tahun, atau ejaan nama instansi.;Rasa NLU
+Tadi UPTD itu induknya apa ya min?;cari_profil;klarifikasi;;cari_profil;1;klarifikasi;1;Nama instansi atau UPTD yang mana? Sertakan nama unit dan informasi yang dicari.;Rasa NLU
+Kalau pergubnya sudah ada apakah perda itu langsung gugur?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Perda nomor 58 jadi batal kalau pergub nomor 58 terbit?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Apakah aturan 2024 bisa menggantikan perda tahun 2022?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Perda tentang APBD otomatis tidak berlaku kalau ada pergub baru ya?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Perda lama masih sah setelah pergub revisi keluar nggak?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Bisa jelaskan mana yang lebih tinggi peraturan gubernur atau peraturan daerah?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Apa bisa pergub penjabaran APBD mencabut perda APBD?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Aturan yang lama otomatis hangus pas ada aturan baru gak min;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Perda bisa dikesampingkan oleh pergub nggak bang?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Apa pergub baru menghapuskan perda sebelumnya?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Menurut pergub jam kerja ASN itu mulai jam berapa?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Saya mau tahu batas jam kerja menurut aturan yang ada;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Ringkas aturan ttg jam kerja ASN untuk rapat dong;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Jelaskan makna peraturan jam kerja aparatur sipil negara;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Berapa denda kalau melanggar aturan tentang sampah industri?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tulis rancangan perda baru tentang penataan pasar induk;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Gimana sanksinya jika tidak patuh pergub jam kerja?;luar_domain;luar_domain;;cari_pergub;0;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Minta interpretasi Pergub nomor 58 tahun 2024 min;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tolong uraikan dampak Perda UMKM buat saya;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Apakah pergub 23 tahun 2025 itu sah menurut hukum?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Ada warung dekat kantor Dinas Lingkungan Hidup ga?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Di samping kantor Disdag ada tempat makan apa aja?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tolong cek alamat kedai di depan Balai Pengujian;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+ATM terdekat dari kantor dinas perhubungan di mana kak;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Cari penginapan yang deket disnaker buat saya dong;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Minimarket sebelah kantor Dishub namanya apa?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Halte terdekat dari kantor Balai Metrologi lokasi di mana?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tolong kasih rekomendasi restoran sekitar kantor dinas perdagangan;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Kafe di seberang kantor Disnaker bukanya jam berapa?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Di sekitar kantor dinas lingkungan hidup ada apotek gak;luar_domain;luar_domain;;cari_profil;0;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Alamat rumah staf Dinas Lingkungan Hidup di mana?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+pegawai balai transportasi tinggalnya di mana bang?;luar_domain;luar_domain;;cari_profil;0;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Coba cari domisili kepala Balai Pengujian;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;Rasa NLU
+Berapa gaji pegawai disdag yang kerja di Solok?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Nomor telepon pribadi pegawai Balai Metrologi boleh minta?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Apa kantor Balai Pengolahan Limbah buka hari Jumat?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Hari ini kantor dinas perhubungan masih buka gak kak;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Jam operasional kantor UPTD Balai Pelatihan sampai kapan?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Kapan dinas lingkungan hidup tutup hari ini?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Minggu ini Balai Pengujian melayani hari Sabtu ga;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Mau jadi staf Balai Transportasi cara daftarnya gimana?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Ubah alamat dinas perdagangan jadi Bukittinggi ya;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tolong setujui usulan balai pengujian dari dinas lingkungan hidup;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+cek peringkat kematangan disdag periode ini;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Tolong ganti induk Balai Pengolahan Limbah ke Dishub;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Kirim NIP kepala dinas tenaga kerja min;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya dapat mencari perangkat daerah induk UPTD, tetapi tidak menyediakan identitas atasan atau pejabat.;Rasa NLU
+Buatkan akun operator utk Balai Metrologi;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Bantu cek bantuan sosial untuk ibu saya di Agam;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Mau bayar pajak kendaraan lewat aplikasi SITAKEL bisa?;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Cuaca hari ini di Payakumbuh bagaimana kak;luar_domain;luar_domain;;luar_domain;1;luar_domain;1;Saya hanya bisa mencari peraturan dan profil publik. Saya tidak dapat menafsirkan hukum, mengakses data pribadi atau mengurus layanan internal.;Rasa NLU
+Halo min, selamat siang saya baru gabung;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Salam kenal kak boleh minta bantuan?;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Hai ada petunjuk penggunaan SITAKEL ga;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Assalamualaikum selamat pagi admin SITAKEL;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Permisi kak, ada panduan chatbotnya tidak?;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Terima kasih untuk bantuannya ya min;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Sore kak aku baru pertama pakai chatbot;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Selamat malam saya mau bertanya ya min;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Hai SITAKEL minta petunjuk pemakaian asisten dong;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU
+Makasih ya kak sudah bantu cari dokumen;sapaan;sapaan;;sapaan;1;sapaan;1;Saya bisa mencari Perda, Pergub, atau profil perangkat daerah dan UPTD. Coba “Pergub nomor 101 tahun 2026” atau “Di mana alamat Dinas Kehutanan?”;Rasa NLU

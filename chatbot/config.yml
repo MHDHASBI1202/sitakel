@@ -50,6 +50,9 @@ pipeline:
       hubungan_norma: 22.0
       posisi_instansi: 7.0
       non_katalog: 22.0
+      relasi_yuridis: 24.0
+      tempat_sekitar: 24.0
+      cari_judul_umum: 16.0
   - name: CountVectorsFeaturizer
     min_ngram: 1
     max_ngram: 2

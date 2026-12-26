@@ -3,7 +3,7 @@ import hashlib
 import json
 from sqlalchemy import text
 
-INDEX_VERSION = 'public-v19'
+INDEX_VERSION = 'public-v22'
 PROFILE_SELECT = """SELECT u.id,u.title,u.kind,u.address,u.duties,u.basis,u.public,
     p.title AS parent,p.id AS parent_id FROM profiles u
     LEFT JOIN profiles p ON p.id=u.parent_id AND p.kind='Perangkat daerah'

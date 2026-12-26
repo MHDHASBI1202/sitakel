@@ -20,7 +20,7 @@ if os.name == 'nt':
     LocalModelStorage._extract_archive_to_directory = staticmethod(extract_local_model)
 
 model=Path(__file__).resolve().parent/'models/sitakel.tar.gz'
-if os.getenv('SITAKEL_TEST_PORT') and os.getenv('SITAKEL_CANDIDATE') in ('v19','v20','v21'):
+if os.getenv('SITAKEL_TEST_PORT') and os.getenv('SITAKEL_CANDIDATE') in ('v19','v20','v21','v22'):
     model=model.with_name('kandidat-'+os.environ['SITAKEL_CANDIDATE']+'.tar.gz')
 loop=asyncio.new_event_loop()
 asyncio.set_event_loop(loop)

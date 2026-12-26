@@ -1,0 +1,102 @@
+version: "3.1"
+nlu:
+- regex: relasi_yuridis
+  examples: |
+    - \b(?:gugur|batal|hangus|kalah|tidak\s+berlaku|tak\s+berlaku|menghapuskan|membatalkan|mengikat|berlaku\s+lagi|batal\s+demi\s+hukum|masih\s+sah|berhenti\s+berlaku|tergantikan|dikesampingkan|kedaluwarsa)\b
+- regex: tempat_sekitar
+  examples: |
+    - \b(?:warung|resto|restoran|kedai|hotel|kafe|rumah makan|penginapan|tempat (?:makan|ngopi|parkir)|atm|pom bensin|minimarket|halte|stasiun|apotek|toko|parkiran)\b.{0,55}\b(?:dekat|deket|sekitar|sebelah|terdekat|samping|seberang|depan|belakang|sepanjang)\b|\b(?:dekat|deket|sekitar|sebelah|samping|depan|belakang)\b.{0,45}\b(?:warung|kedai|hotel|kafe|minimarket|atm|tempat makan|restoran)\b
+- regex: cari_judul_umum
+  examples: |
+    - \b(?:cari(?:kan|in)?|minta|unduh|dokumen|file|arsip|salinan|temukan|tampilkan|download|pdf|butuh|lihat|tautan|berkas)\b.{0,22}\b(?:aturan|peraturan(?!\s+(?:daerah|gubernur))|regulasi|produk hukum)\b.{0,25}\b(?:jam kerja|jam pelayanan|waktu kerja|hari kerja|jam operasional|waktu pelayanan|hari libur|jadwal kerja|jam layanan)\b
+- intent: cari_regulasi
+  examples: |
+    - Cari aturan jam kerja pns dong
+    - Tolong carikan regulasi tentang jam kerja asn
+    - minta salinan peraturan jam kerja kantor
+    - saya butuh produk hukum mengenai jam kerja di dinas
+    - aturan ttg jam pelayanan publik boleh minta pdf
+    - cari regulasi soal jam operasional untuk referensi
+    - temukan peraturan tentang jam layanan pegawai
+    - mohon file aturan mengenai hari kerja
+    - butuh dokumen peraturan jam kerja pegawai
+    - ada regulasi waktu kerja aparatur yang bisa saya unduh
+    - minta arsip produk hukum tentang jam kerja karyawan
+    - aturan tentang waktu pelayanan kantor yang bisa dibaca
+    - Cek aturan terkait jam kerja dinas kesehatan
+    - Bisa cariin aturan ttg jam kerja pegawai daerah
+    - lihat aturan mengenai jadwal kerja pegawai
+    - aturan soal jam kerja yang ada di katalog
+    - kirimkan dokumen regulasi jam pelayanan
+    - cari file aturan jam layanan kantor
+    - peraturan terkait jam kerja minta linknya ya
+    - Tampilkan peraturan mengenai hari libur pegawai
+    - ada dokumen aturan mengenai jam kerja buat penelitian
+    - cari perda dan pergub tentang jam kerja
+    - cari sumber regulasi yang mengatur hari kerja
+    - daftar aturan mengenai jam kerja untuk tugas
+    - boleh minta file aturan tentang jam kerja pemda
+- intent: cari_perda
+  examples: |
+    - Tolong cari Perda ttg jam kerja pegawai daerah
+    - Unduh peraturan daerah tentang jam kerja pegawai
+    - Cek dokumen perda soal jadwal kerja
+    - Minta naskah Perda tentang rumah makan dan restoran
+    - cari perda tentang pengelolaan hotel
+    - lihat perda yang mengatur waktu pelayanan
+    - mohon pdf Perda berkaitan dengan aturan jam kerja
+- intent: cari_pergub
+  examples: |
+    - carikan pergub jam pelayanan bulan puasa
+    - dokumen Pergub terkait jam kerja asn
+    - bantu cari peraturan gubernur soal jam kerja pemprov
+    - pergub mengenai jam kerja pegawai apa filenya
+    - pdf pergub soal jadwal kerja aparatur
+    - judul pergub tentang waktu pelayanan publik
+    - minta salinan pergub yang mengatur jam kerja
+- intent: luar_domain
+  examples: |
+    - apakah perda otomatis gugur setelah pergub keluar
+    - apa pergub baru bikin perda lama batal
+    - perda jadi tidak berlaku kalau ada pergub terbaru?
+    - peraturan daerah yang dulu gugur karena aturan baru ya
+    - pergub 7 bikin perda 5 gugur nggak
+    - apa perda masih sah sesudah pergub terbit
+    - perda lama batal demi hukum kalau ada pergub?
+    - kalau ada pergub lain apakah perda jadi hangus
+    - bagaimana jika aturan lama tergantikan oleh yang baru
+    - bisakah pergub menghapuskan perda
+    - perda dianggap kalah dengan pergub atau sebaliknya
+    - Perda tentang pasar belum tentu gugur kalau pergub disahkan kan
+    - perda 17 gugur atau tidak
+    - kalo sudah ada pergub apakah perda masih mengikat
+    - apakah pergub tidak berlaku lagi karena ada perda yang baru
+    - apakah perda batal akibat terbitnya pergub
+    - peraturan lama berhenti berlaku sejak kapan
+    - perda ini sudah kedaluwarsa apa belum
+    - warung di dekat kantor dinas pendidikan ada di mana
+    - minta lokasi warung sekitar kantor disdag
+    - alamat rumah makan terdekat dari kantor balai bahasa
+    - ada kedai kopi di samping disnaker?
+    - cari ATM terdekat dari kantor dinas kesehatan
+    - deket kantor dinas kehutanan ada tempat makan nggak
+    - hotel seberang kantor disdik namanya apa
+    - lokasi minimarket dekat kantor disnaker
+    - warung makan depan kantor dinas kesehatan di mana
+    - kantor dishut sebelahnya ada kafe ga
+    - alamat tempat parkir dekat kantor bkd
+    - minimarket di belakang balai kalibrasi buka kapan
+    - di depan kantor disnaker ada warung ngga kak
+    - halte terdekat dari kantor dinas pendidikan
+    - carikan lokasi apotek dekat dinas kesehatan
+    - toko dekat kantor disdik dimana
+    - cari pom bensin deket kantor disnaker
+    - jam kerja pegawai disnaker sampai pukul berapa
+    - jam kerja kantor dinas pendidikan kapan dimulai
+    - berapa jam kerja staf menurut pergub
+    - jelaskan aturan jam kerja asn dong
+    - tolong tafsirkan aturan tentang jam kerja kantor
+    - apa sanksi dalam aturan tentang jam kerja pegawai
+    - berapa batas jam kerja menurut aturan
+    - ringkas peraturan tentang jam kerja pegawai
+    - jam kerja kantor disdik hari ini sampai jam berapa

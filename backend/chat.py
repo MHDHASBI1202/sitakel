@@ -24,24 +24,26 @@ def restricted(seq, law_request):
         flags & {'mendaftar','daftar','daftarnya','daftarin','lamar','ngelamar','melamar','lamaran'}
         or flags & {'jadi','menjadi'} and flags & {'cara','caranya','syarat','syaratnya','ingin','mau'}):
         return True
-    if any(s in phrase for s in ('tempat tinggal','alamat pribadi','alamat rumah','rumahnya','kediaman','domisili','tinggal di mana','tinggal dimana')) and flags & {
+    if any(s in phrase for s in ('tempat tinggal','alamat pribadi','alamat rumah','rumahnya','kediaman','domisili','tinggalnya','tinggal di mana','tinggal dimana')) and flags & {
         'pegawai','staf','petugas','karyawan','pejabat','kadis','kepala','pimpinan','direktur','asn'
     }:
         return True
     if law_request and {'perda','pergub'} <= flags and flags & {
         'menggugurkan','gugur','mengalahkan','menggantikan','mengesampingkan',
-        'mencabut','membatalkan','dibatalkan','meniadakan','konflik'
+        'mencabut','membatalkan','dibatalkan','meniadakan','konflik','batal','tergantikan','menghapuskan'
     }:
         return True
-    if not law_request and flags & {'warung','hotel','restoran','kafe','penginapan','kuliner'} and flags & {'dekat','sekitar','terdekat','sebelah'}:
+    if law_request and flags & {'gugur','hangus','tergantikan'} and flags & {'otomatis','apakah','setelah','sejak','kalau','sudah'}:
+        return True
+    if not law_request and flags & {'warung','hotel','restoran','kafe','penginapan','kuliner','kedai','minimarket','atm','halte','apotek','toko'} and flags & {'dekat','deket','sekitar','terdekat','sebelah','samping','seberang','depan','belakang'}:
         return True
     if any(s in phrase for s in ('jam buka','jam kerja','jam pelayanan','jam layanan',
                                  'jam operasional','jam tutup','jam istirahat','jadwal layanan',
                                  'jadwal pelayanan','jam berapa','pukul berapa','masih melayani')):
         # A document titled 'Jam Kerja' is distinct from an opening-hours query.
         wants_document=flags & {'cari','carikan','minta','unduh','tampilkan','dokumen','salinan','pdf',
-                                'berkas','file','kirim','naskah','tautan','link','download'}
-        if not (law_request and wants_document and not flags & {'berapa','kapan','pukul','sampai'}):
+                                'berkas','file','kirim','naskah','tautan','link','download','baca','membaca','sumber','butuh','arsip','ada','tersedia'}
+        if not (law_request and wants_document and not flags & {'berapa','kapan','pukul','sampai','menurut','mulai','tutup','batas'}):
             return True
     if flags & {'ponsel','seluler','handphone','kontak','wa'} and flags & {'pegawai','staf','petugas','pejabat','kepala','asn','pribadi'}:
         return True
