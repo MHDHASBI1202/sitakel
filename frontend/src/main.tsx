@@ -45,6 +45,7 @@ import { Quick } from "./Experience";
 import { MotionConfig, motion } from "motion/react";
 import "./experience.css";
 import "./redesign.css";
+import "./iteration.css";
 
 import { canLeave, Notifications } from "./ui";
 const menu = [
@@ -56,6 +57,12 @@ const menu = [
   ["search", "Chatbot & pencarian", Search],
 ] as const;
 type Page = (typeof menu)[number][0];
+const dataMenu = menu.slice(3);
+const bureauMenu = [
+  menu[3],
+  menu[1],
+  ["eval", "Evaluasi kelembagaan", ClipboardList],
+] as const;
 type Go = (page: Page, id?: number, owner?: string) => void;
 function Home({ s, go }: { s: Session; go: Go }) {
   const { value, error } = useData<List>("penataan"),
@@ -267,7 +274,7 @@ function Home({ s, go }: { s: Session; go: Go }) {
             {menu
               .filter(([k]) =>
                 biro
-                  ? ["profiles", "laws", "search"].includes(k)
+                  ? ["profiles", "tracking", "eval"].includes(k)
                   : ["tracking", "eval"].includes(k),
               )
               .map(([key, label, Icon]) => (
@@ -288,6 +295,7 @@ function Shell({ s }: { s: Session }) {
   const user = s.user,
     internal = !!user,
     biro = user?.role === "biro";
+  const dataOpen = (key: Page) => dataMenu.some(([id]) => id === key);
   const startPage = (): Page =>
     menu.find(
       ([k], i) =>
@@ -384,9 +392,17 @@ function Shell({ s }: { s: Session }) {
               >
                 <PanelLeft size={19} />
               </button>
-              <span>Ruang kerja</span>
+              <button onClick={() => go("home")} title="Beranda">
+                Beranda
+              </button>
               <ChevronRight size={14} />
-              <b>{menu.find((m) => m[0] === page)?.[1]}</b>
+              <b>
+                {biro && dataOpen(page)
+                  ? "Data kelembagaan"
+                  : biro && page === "eval"
+                    ? "Evaluasi kelembagaan"
+                    : menu.find((m) => m[0] === page)?.[1]}
+              </b>
             </div>
           )}
           {!internal && (
@@ -443,39 +459,38 @@ function Shell({ s }: { s: Session }) {
                   <small>Sumatera Barat</small>
                 </span>
               </div>
-              {menu.map(
-                ([key, label, Icon], i) =>
-                  (i < 3 ? internal : !internal || biro) && (
+              <div className="group">Ruang kerja</div>
+              {(biro ? bureauMenu : menu.slice(0, 3)).map(
+                ([key, label, Icon]) => {
+                  const active =
+                    page === key || (key === "profiles" && dataOpen(page));
+                  return (
                     <div key={key}>
-                      {(i === 0 || i === 3) && (
-                        <div className="group">
-                          {i ? "Informasi" : "Ruang kerja"}
-                        </div>
-                      )}
                       <button
-                        aria-current={page === key ? "page" : undefined}
+                        aria-current={active ? "page" : undefined}
                         title={label}
                         aria-label={label}
-                        className={"nav " + (key === page ? "on" : "")}
+                        className={"nav " + (active ? "on" : "")}
                         onClick={() => go(key)}
                       >
                         <Icon className="ic" size={17} />
                         <span className="longLabel">{label}</span>
                         <span className="shortLabel">
                           {
-                            [
-                              "Beranda",
-                              "Penataan",
-                              "Evaluasi",
-                              "Direktori",
-                              "Perda & Pergub",
-                              "Pencarian",
-                            ][i]
+                            {
+                              home: "Beranda",
+                              profiles: "Data",
+                              tracking: "Penataan",
+                              eval: "Evaluasi",
+                              laws: "Arsip",
+                              search: "Cari",
+                            }[key]
                           }
                         </span>
                       </button>
                     </div>
-                  ),
+                  );
+                },
               )}
             </aside>
           )}
@@ -487,6 +502,20 @@ function Shell({ s }: { s: Session }) {
             className={"main screen-" + page}
           >
             {error && <p role="alert">{error}</p>}
+            {biro && dataOpen(page) && (
+              <nav className="bureauData" aria-label="Data kelembagaan">
+                {dataMenu.map(([id, , Icon], i) => (
+                  <button
+                    key={id}
+                    aria-current={id === page ? "page" : undefined}
+                    onClick={() => go(id)}
+                  >
+                    <Icon size={16} />
+                    {["Daftar instansi", "Perda & Pergub", "Tanya SITAKEL"][i]}
+                  </button>
+                ))}
+              </nav>
+            )}
             {page === "home" ? (
               <Home s={s} go={go} />
             ) : page === "tracking" ? (

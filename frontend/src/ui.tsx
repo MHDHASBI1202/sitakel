@@ -37,7 +37,12 @@ export type Case = {
   result: number;
   created: string;
 };
-export type Queue = { org: string; owner: string; status: string };
+export type Queue = {
+  progress?: { accepted: number; flagged: number; total: number };
+  org: string;
+  owner: string;
+  status: string;
+};
 export type List = {
   rows: Case[];
   orgs: { login: string; org: string }[];

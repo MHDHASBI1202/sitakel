@@ -70,7 +70,13 @@ export function Evaluation({
   );
   return (
     <>
-      <Head title="Evaluasi kematangan organisasi">
+      <Head
+        title={
+          s.user?.role === "biro"
+            ? "Evaluasi kelembagaan"
+            : "Evaluasi kematangan organisasi"
+        }
+      >
         <button className="btn" onClick={() => toggle(!results)}>
           {results ? "Kembali ke penilaian" : "Rekap penilaian"}
         </button>
@@ -82,7 +88,9 @@ export function Evaluation({
       )}
       <div hidden={!!owner || results} className="card reviewDesk">
         <h2>
-          {results ? "Rekap " + s.today.slice(0, 4) : "Daftar penilaian OPD"}
+          {results
+            ? "Rekap " + s.today.slice(0, 4)
+            : "Verifikasi tim · Penilaian kematangan OPD"}
         </h2>
         <div className="reviewFilters">
           {["", "Menunggu verifikasi", "Perlu perbaikan", "Terverifikasi"].map(
@@ -127,11 +135,27 @@ export function Evaluation({
         {error ||
           visible?.map((r) => (
             <div key={r.owner} className="item row between orgRecord">
-              <b>{r.org}</b>
+              <b>
+                {r.org}
+                {r.progress && (
+                  <span className="queueProgress">
+                    {r.progress.accepted} sesuai · {r.progress.flagged} perlu
+                    perbaikan ·{" "}
+                    {r.progress.total -
+                      r.progress.flagged -
+                      r.progress.accepted}{" "}
+                    belum diperiksa
+                  </span>
+                )}
+              </b>
               <Badge s={r.status} />
               {!results && (
                 <button className="btn" onClick={() => choose(r.owner)}>
-                  Buka penilaian
+                  {r.progress
+                    ? r.progress.accepted + r.progress.flagged
+                      ? "Lanjutkan verifikasi"
+                      : "Mulai verifikasi"
+                    : "Buka penilaian"}
                 </button>
               )}
             </div>
@@ -143,7 +167,12 @@ export function Evaluation({
           {s.user?.role === "biro" && (
             <button
               className="btn mb-3"
-              onClick={() => canLeave() && choose("")}
+              onClick={() => {
+                if (canLeave()) {
+                  choose("");
+                  refresh(v + 1);
+                }
+              }}
             >
               ← Daftar penilaian
             </button>
@@ -188,6 +217,7 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
       .replace(" Yang ", " yang "),
   }));
   const biro = s.user?.role === "biro",
+    teamView = biro && status !== "Terverifikasi",
     checking = biro && status === "Menunggu verifikasi",
     fixing = status === "Perlu perbaikan",
     writable = !biro && (fixing || status === "Draf");
@@ -234,7 +264,7 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
     );
   }
   const ready = answers.map((x, j) =>
-    checking ? x.checked === "yes" || !!x.correction : complete(x, j),
+    teamView ? x.checked === "yes" || !!x.correction : complete(x, j),
   );
   const count = ready.filter(Boolean).length;
   const decision = checking
@@ -331,22 +361,24 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
   const label = (x: Answer, j: number) =>
     x.correction
       ? "Perlu perbaikan"
-      : checking
-        ? x.checked === "yes"
-          ? "Diperiksa"
-          : "Belum diperiksa"
-        : ready[j]
-          ? "Lengkap"
-          : x.level
-            ? "Bukti belum lengkap"
-            : "Belum diisi";
+      : status === "Terverifikasi"
+        ? "Terverifikasi"
+        : teamView
+          ? x.checked === "yes"
+            ? "Diperiksa · sesuai"
+            : "Belum diperiksa"
+          : ready[j]
+            ? "Lengkap"
+            : x.level
+              ? "Bukti belum lengkap"
+              : "Belum diisi";
   return (
     <div className="assessment" data-unsaved={dirty}>
       <section className="card summaryBar">
         <div>
           <div className="eyebrow">
             Periode {s.today.slice(0, 4)} ·{" "}
-            {biro ? "Pemeriksaan Biro" : "Penilaian mandiri"}
+            {biro ? "Verifikasi tim Biro" : "Penilaian mandiri"}
           </div>
           <div className="row">
             <h2>{org}</h2>
@@ -373,6 +405,26 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
           )}
         </div>
       </section>
+      {checking && (
+        <section className="teamReview" aria-label="Progres verifikasi tim">
+          <div role="status">
+            <strong>{count - marked.length} sesuai</strong>
+            <span>{marked.length} perlu perbaikan</span>
+            <span>{items.length - count} belum diperiksa</span>
+          </div>
+          {count < items.length && (
+            <button
+              className="quiet"
+              onClick={() => {
+                const next = ready.indexOf(false, i + 1);
+                jump(next < 0 ? ready.indexOf(false) : next);
+              }}
+            >
+              Ke yang belum diperiksa <ArrowRight size={15} />
+            </button>
+          )}
+        </section>
+      )}
       <div className="stepsNav" aria-label="Navigasi cepat variabel">
         {items.map((v, j) => (
           <button
@@ -469,6 +521,14 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
             </div>
           </div>
           <h2>{item.name}</h2>
+          {biro && (
+            <span
+              className="teamMark"
+              data-result={a.correction ? "fix" : ready[i] ? "ok" : "pending"}
+            >
+              {label(a, i)}
+            </span>
+          )}
           {fixing && (
             <div className="workHint warn">
               {writable
@@ -612,7 +672,7 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
                   update({ checked: e.target.checked ? "yes" : "" })
                 }
               />
-              Saya sudah memeriksa indikator dan bukti variabel ini.
+              Indikator dan bukti sudah saya periksa dan sesuai.
             </label>
           )}
           <div className="row between">
@@ -622,7 +682,7 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
                   ? "Pemeriksaan belum tersimpan"
                   : "Perubahan belum tersimpan"
                 : checking && (data.reviewSaved || revision > data.rev)
-                  ? "Pemeriksaan tersimpan · belum dikirim"
+                  ? "Pemeriksaan tim tersimpan · keputusan belum dikirim"
                   : writable && revision
                     ? "Draf tersimpan"
                     : ""}

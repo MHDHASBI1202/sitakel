@@ -506,9 +506,22 @@ def detail(cid):
 @app.get('/api/evaluasi')
 def evaluations():
     require(g.user)
-    rows=sql("""SELECT owner,org,status,year FROM assessments JOIN users ON login=owner
-                WHERE ((? AND status!=?) OR owner=?) AND year=? ORDER BY org""",g.biro,draft,g.login,g.today.year)
-    return jsonify([dict(r) for r in rows])
+    rows=sql("""SELECT a.owner,u.org,a.status,a.year,a.answers,r.notes
+                FROM assessments a JOIN users u ON u.login=a.owner
+                LEFT JOIN review_notes r ON r.owner=a.owner AND r.year=a.year AND r.rev=a.rev
+                WHERE ((? AND a.status!=?) OR a.owner=?) AND a.year=? ORDER BY u.org""",
+             g.biro,draft,g.login,g.today.year)
+    result=[]
+    for row in rows:
+        entry={k: row[k] for k in ('owner','org','status','year')}
+        if g.biro and row['status']==review:
+            answers=row['notes'] or json.loads(row['answers'])
+            entry['progress']=dict(
+                accepted=sum(x.get('checked')=='yes' and not x.get('correction') for x in answers),
+                flagged=sum(bool(x.get('correction')) for x in answers),
+                total=len(instrument))
+        result.append(entry)
+    return jsonify(result)
 
 @app.route('/api/evaluasi/<owner>',methods=['GET','POST'])
 def assessment(owner):

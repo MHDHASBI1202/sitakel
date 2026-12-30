@@ -99,7 +99,7 @@ export function Tracking({
             <div className="search">
               <input
                 aria-label="Cari pengajuan"
-                placeholder="Kode, nama OPD, atau judul"
+                placeholder="Cari kode atau judul usulan"
                 value={q}
                 onChange={(e) => query(e.target.value)}
               />
