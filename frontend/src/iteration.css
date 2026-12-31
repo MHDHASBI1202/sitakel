@@ -92,3 +92,54 @@
     display: none;
   }
 }
+.bureauOverview button {
+  background: white;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 21px;
+  color: #154638;
+  border-top: 1px solid var(--line);
+}
+.bureauOverview button:hover {
+  background: #f1f8f5;
+}
+.bureauOverview button b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.bureauOverview small,
+.bureauPending small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #52665e;
+  line-height: 1.55;
+  margin-top: 3px;
+}
+.bureauPending {
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.bureauEmpty {
+  padding: 18px 21px;
+  color: #52665e;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .workspace aside[data-bureau="true"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .workspace aside[data-bureau="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

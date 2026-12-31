@@ -14,6 +14,8 @@ import {
   LogIn,
   LogOut,
   House,
+  LayoutDashboard,
+  RefreshCw,
   ArrowLeftRight,
   ClipboardList,
   Landmark,
@@ -28,6 +30,7 @@ import {
   api,
   useData,
   type List,
+  type RecordItem,
   type Queue,
   type Session,
 } from "./ui";
@@ -59,16 +62,81 @@ const menu = [
 type Page = (typeof menu)[number][0];
 const dataMenu = menu.slice(3);
 const bureauMenu = [
+  ["home", "Dashboard", LayoutDashboard],
   menu[3],
   menu[1],
   ["eval", "Evaluasi kelembagaan", ClipboardList],
 ] as const;
 type Go = (page: Page, id?: number, owner?: string) => void;
-function Home({ s, go }: { s: Session; go: Go }) {
+function DataSummary({ go }: { go: Go }) {
+  const profiles = useData<RecordItem[]>("profiles"),
+    laws = useData<RecordItem[]>("arsip");
+  const groups = [
+    [
+      "profiles",
+      "Daftar instansi",
+      Landmark,
+      profiles,
+      "Perangkat daerah",
+      "UPTD",
+    ],
+    ["laws", "Perda & Pergub", Scale, laws, "Perda", "Pergub"],
+  ] as const;
+  return (
+    <section
+      className="sheet bureauOverview"
+      aria-label="Ringkasan data kelembagaan"
+    >
+      <div className="sheetTop">
+        <h2>Data kelembagaan</h2>
+      </div>
+      {groups.map(([key, label, Icon, { value, error }, first, second]) => {
+        const published =
+          value?.filter((x) => Number(x.public) === 1).length ?? 0;
+        return (
+          <button key={key} onClick={() => go(key)}>
+            <Icon size={19} />
+            <span>
+              <strong>{label}</strong>
+              {value ? (
+                <>
+                  <small>
+                    {value.filter((x) => x.kind === first).length}{" "}
+                    {first === "Perangkat daerah" ? "OPD" : first} ·{" "}
+                    {value.filter((x) => x.kind === second).length} {second}
+                  </small>
+                  <small>
+                    {published} terbit · {value.length - published}{" "}
+                    {key === "laws" ? "draf" : "internal"}
+                  </small>
+                </>
+              ) : (
+                <small role="status">{error || "Memuat…"}</small>
+              )}
+            </span>
+            <b>{value?.length ?? "—"}</b>
+            <ChevronRight size={16} />
+          </button>
+        );
+      })}
+    </section>
+  );
+}
+function Home({ s, go, reload }: { s: Session; go: Go; reload: () => void }) {
   const { value, error } = useData<List>("penataan"),
     queue = useData<Queue[]>("evaluasi");
   const [filter, select] = useState(-1);
-  if (!value) return <p role="status">{error || "Memuat…"}</p>;
+  if (!value)
+    return (
+      <p role="status">
+        {error || "Memuat…"}{" "}
+        {error && (
+          <button className="btn" onClick={reload}>
+            Coba lagi
+          </button>
+        )}
+      </p>
+    );
   const biro = s.user?.role === "biro";
   const year = s.today.slice(0, 4);
   const items = queue.value || [];
@@ -125,23 +193,30 @@ function Home({ s, go }: { s: Session; go: Go }) {
               year: "numeric",
             })}
           </span>
-          <h1>{s.user?.org}</h1>
+          <h1>{biro ? "Dashboard Biro Organisasi" : s.user?.org}</h1>
         </div>
-        <button
-          className="btn primary"
-          onClick={() =>
-            next
-              ? go("tracking", next.id)
-              : go("eval", 0, biro ? pending[0]?.owner : undefined)
-          }
-        >
-          {next
-            ? next.status === "Perlu perbaikan"
-              ? "Tinjau perbaikan"
-              : "Periksa pengajuan"
-            : "Tinjau evaluasi"}
-          <ArrowUpRight size={16} />
-        </button>
+        <div className="row">
+          {biro && (
+            <button className="btn" onClick={reload}>
+              <RefreshCw size={15} /> Perbarui data
+            </button>
+          )}
+          <button
+            className="btn primary"
+            onClick={() =>
+              next
+                ? go("tracking", next.id)
+                : go("eval", 0, biro ? pending[0]?.owner : undefined)
+            }
+          >
+            {next
+              ? next.status === "Perlu perbaikan"
+                ? "Tinjau perbaikan"
+                : "Periksa pengajuan"
+              : "Tinjau evaluasi"}
+            <ArrowUpRight size={16} />
+          </button>
+        </div>
       </header>
       <section className="deskStats" aria-label="Ringkasan pengajuan">
         {stats.map(({ title, rows, Icon }, i) => (
@@ -160,58 +235,61 @@ function Home({ s, go }: { s: Session; go: Go }) {
         ))}
       </section>
       <div className="deskColumns">
-        <section className="sheet">
-          <div className="sheetTop">
-            <h2>{stats[filter]?.title || "Pengajuan terbaru"}</h2>
-            {filter >= 0 ? (
-              <button className="quiet" onClick={() => select(-1)}>
-                Hapus filter
-              </button>
-            ) : (
-              <button className="quiet" onClick={() => go("tracking")}>
-                Lihat semua <ChevronRight size={16} />
-              </button>
-            )}
-          </div>
-          {visible.length ? (
-            <>
-              <div className="recordLine recordHead">
-                <span>Usulan</span>
-                <span>Status</span>
-                <span />
-              </div>
-              {visible.map((c) => (
-                <button
-                  key={c.id}
-                  className="recordLine"
-                  onClick={() => go("tracking", c.id)}
-                >
-                  <span>
-                    <b>{c.title}</b>
-                    <small>
-                      {code(c)}
-                      {biro ? "  ·  " + c.org : ""}
-                    </small>
-                  </span>
-                  <Badge s={c.status} />
-                  <ChevronRight size={17} />
+        <div className="deskRight">
+          <section className="sheet">
+            <div className="sheetTop">
+              <h2>{stats[filter]?.title || "Pengajuan terbaru"}</h2>
+              {filter >= 0 ? (
+                <button className="quiet" onClick={() => select(-1)}>
+                  Hapus filter
                 </button>
-              ))}
-            </>
-          ) : (
-            <div className="blank">
-              <Inbox size={31} />
-              <h3>
-                {filter < 0
-                  ? "Belum ada pengajuan"
-                  : "Tidak ada pengajuan dengan status ini"}
-              </h3>
-              <button className="btn" onClick={() => go("tracking")}>
-                Buka penataan <ChevronRight size={15} />
-              </button>
+              ) : (
+                <button className="quiet" onClick={() => go("tracking")}>
+                  Lihat semua <ChevronRight size={16} />
+                </button>
+              )}
             </div>
-          )}
-        </section>
+            {visible.length ? (
+              <>
+                <div className="recordLine recordHead">
+                  <span>Usulan</span>
+                  <span>Status</span>
+                  <span />
+                </div>
+                {visible.map((c) => (
+                  <button
+                    key={c.id}
+                    className="recordLine"
+                    onClick={() => go("tracking", c.id)}
+                  >
+                    <span>
+                      <b>{c.title}</b>
+                      <small>
+                        {code(c)}
+                        {biro ? "  ·  " + c.org : ""}
+                      </small>
+                    </span>
+                    <Badge s={c.status} />
+                    <ChevronRight size={17} />
+                  </button>
+                ))}
+              </>
+            ) : (
+              <div className="blank">
+                <Inbox size={31} />
+                <h3>
+                  {filter < 0
+                    ? "Belum ada pengajuan"
+                    : "Tidak ada pengajuan dengan status ini"}
+                </h3>
+                <button className="btn" onClick={() => go("tracking")}>
+                  Buka penataan <ChevronRight size={15} />
+                </button>
+              </div>
+            )}
+          </section>
+          {biro && <DataSummary go={go} />}
+        </div>
         <div className="deskRight">
           <section className="sheet">
             <div className="sheetTop">
@@ -222,39 +300,57 @@ function Home({ s, go }: { s: Session; go: Go }) {
               <p role="status">{queue.error || "Memuat…"}</p>
             ) : biro ? (
               <>
-                <div className="donutWrap">
-                  <div
-                    className="donut"
-                    style={{
-                      background:
-                        "conic-gradient(#007860 " +
-                        (100 * verified) / (items.length || 1) +
-                        "%, #e6eceb 0)",
-                    }}
-                  >
-                    <b>
-                      {verified}/{items.length}
-                    </b>
+                {!items.length ? (
+                  <p className="bureauEmpty">
+                    Belum ada penilaian yang dikirim pada {year}.
+                  </p>
+                ) : (
+                  <div className="donutWrap">
+                    <div
+                      className="donut"
+                      style={{
+                        background:
+                          "conic-gradient(#007860 " +
+                          (100 * verified) / (items.length || 1) +
+                          "%, #e6eceb 0)",
+                      }}
+                    >
+                      <b>
+                        {verified}/{items.length}
+                      </b>
+                    </div>
+                    <div>
+                      <strong>Terverifikasi dari yang masuk</strong>
+                      <small>{pending.length} menunggu verifikasi</small>
+                      <small>
+                        {
+                          items.filter((v) => v.status === "Perlu perbaikan")
+                            .length
+                        }{" "}
+                        perlu perbaikan
+                      </small>
+                    </div>
                   </div>
-                  <div>
-                    <strong>Terverifikasi</strong>
-                    <small>{pending.length} menunggu verifikasi</small>
-                    <small>
-                      {
-                        items.filter((v) => v.status === "Perlu perbaikan")
-                          .length
-                      }{" "}
-                      perlu perbaikan
-                    </small>
-                  </div>
-                </div>
+                )}
                 {pending.slice(0, 3).map((v) => (
                   <button
                     className="pendingOrg"
                     key={v.owner}
                     onClick={() => go("eval", 0, v.owner)}
                   >
-                    {v.org}
+                    <span className="bureauPending">
+                      {v.org}
+                      {v.progress && (
+                        <small>
+                          {v.progress.accepted} sesuai · {v.progress.flagged}{" "}
+                          perlu perbaikan ·{" "}
+                          {v.progress.total -
+                            v.progress.accepted -
+                            v.progress.flagged}{" "}
+                          belum diperiksa
+                        </small>
+                      )}
+                    </span>
                     <ChevronRight size={16} />
                   </button>
                 ))}
@@ -269,28 +365,27 @@ function Home({ s, go }: { s: Session; go: Go }) {
               Buka evaluasi <ArrowUpRight size={16} />
             </button>
           </section>
-          <section className="sheet shortcuts">
-            <h2>Akses langsung</h2>
-            {menu
-              .filter(([k]) =>
-                biro
-                  ? ["profiles", "tracking", "eval"].includes(k)
-                  : ["tracking", "eval"].includes(k),
-              )
-              .map(([key, label, Icon]) => (
-                <button key={key} onClick={() => go(key)}>
-                  <Icon size={17} />
-                  {label}
-                  <ChevronRight size={16} />
-                </button>
-              ))}
-          </section>
+          {!biro && (
+            <section className="sheet shortcuts">
+              <h2>Akses langsung</h2>
+              {menu
+                .filter(([k]) => ["tracking", "eval"].includes(k))
+                .map(([key, label, Icon]) => (
+                  <button key={key} onClick={() => go(key)}>
+                    <Icon size={17} />
+                    {label}
+                    <ChevronRight size={16} />
+                  </button>
+                ))}
+            </section>
+          )}
         </div>
       </div>
     </>
   );
 }
 function Shell({ s }: { s: Session }) {
+  const [dashboardRevision, reloadDashboard] = useState(0);
   const [compact, collapse] = useState(false);
   const user = s.user,
     internal = !!user,
@@ -347,9 +442,11 @@ function Shell({ s }: { s: Session }) {
   }
   useEffect(() => {
     document.title =
-      (menu.find(([k]) => page === k)?.[1] || "SITAKEL") +
+      (biro && page === "home"
+        ? "Dashboard"
+        : menu.find(([k]) => page === k)?.[1] || "SITAKEL") +
       " · SITAKEL Sumatera Barat";
-  }, [page]);
+  }, [page, biro]);
   return (
     <>
       <div
@@ -393,16 +490,20 @@ function Shell({ s }: { s: Session }) {
                 <PanelLeft size={19} />
               </button>
               <button onClick={() => go("home")} title="Beranda">
-                Beranda
+                {biro ? "Dashboard" : "Beranda"}
               </button>
-              <ChevronRight size={14} />
-              <b>
-                {biro && dataOpen(page)
-                  ? "Data kelembagaan"
-                  : biro && page === "eval"
-                    ? "Evaluasi kelembagaan"
-                    : menu.find((m) => m[0] === page)?.[1]}
-              </b>
+              {page !== "home" && (
+                <>
+                  <ChevronRight size={14} />
+                  <b>
+                    {biro && dataOpen(page)
+                      ? "Data kelembagaan"
+                      : biro && page === "eval"
+                        ? "Evaluasi kelembagaan"
+                        : menu.find((m) => m[0] === page)?.[1]}
+                  </b>
+                </>
+              )}
             </div>
           )}
           {!internal && (
@@ -451,7 +552,7 @@ function Shell({ s }: { s: Session }) {
         </header>
         <div className="shell">
           {internal && (
-            <aside aria-label="Menu utama">
+            <aside aria-label="Menu utama" data-bureau={biro}>
               <div className="orgInfo">
                 <Landmark size={20} />
                 <span>
@@ -478,7 +579,7 @@ function Shell({ s }: { s: Session }) {
                         <span className="shortLabel">
                           {
                             {
-                              home: "Beranda",
+                              home: biro ? "Dashboard" : "Beranda",
                               profiles: "Data",
                               tracking: "Penataan",
                               eval: "Evaluasi",
@@ -517,7 +618,12 @@ function Shell({ s }: { s: Session }) {
               </nav>
             )}
             {page === "home" ? (
-              <Home s={s} go={go} />
+              <Home
+                key={dashboardRevision}
+                s={s}
+                go={go}
+                reload={() => reloadDashboard((n) => n + 1)}
+              />
             ) : page === "tracking" ? (
               <Tracking s={s} focus={focus} archive={(id) => go("laws", id)} />
             ) : page === "eval" ? (

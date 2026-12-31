@@ -21,8 +21,14 @@ if(!process.env.EVAL_ONLY){
 await Promise.all([go(p,'opd','tracking'),go(b,'biro','tracking'),go(v,'publik','laws')])
 await b.locator('aside .longLabel').first().waitFor({state:'attached'})
 const nav = await b.locator('aside .longLabel').allTextContents()
-if(nav.join('|')!=='Data kelembagaan|Penataan kelembagaan|Evaluasi kelembagaan')throw Error('Menu Biro '+nav)
-await click(b,'Data kelembagaan')
+if(nav.join('|')!=='Dashboard|Data kelembagaan|Penataan kelembagaan|Evaluasi kelembagaan')throw Error('Menu Biro '+nav)
+await b.locator('aside button').filter({hasText:'Dashboard'}).click()
+await wait(b,'Dashboard Biro Organisasi')
+await wait(b,'1 OPD · 1 UPTD')
+await wait(b,'1 Perda · 1 Pergub')
+await click(b,'Perbarui data')
+await wait(b,'1 OPD · 1 UPTD')
+await b.locator('aside button').filter({hasText:'Data kelembagaan'}).click()
 for(const label of ['Perda & Pergub','Tanya SITAKEL','Daftar instansi']){
  await b.locator('.bureauData').getByRole('button',{name:label}).click()
  await b.locator('.bureauData button[aria-current]').filter({hasText:label}).waitFor()
@@ -77,7 +83,17 @@ for(let i=0;i<11;i++){
   await wait(b,'Pemeriksaan tim tersimpan · keputusan belum dikirim')
   await click(b,'← Daftar penilaian')
   await wait(b,'1 sesuai · 0 perlu perbaikan · 10 belum diperiksa')
-  await click(b,'Lanjutkan verifikasi')
+  await click(b,'Dashboard')
+  await b.locator('.bureauPending').getByText('1 sesuai · 0 perlu perbaikan · 10 belum diperiksa').waitFor()
+  for(const width of [390,820,1440]){
+   await b.setViewportSize({width,height:1000})
+   await b.waitForTimeout(450)
+   if(await b.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Dashboard overflow '+width)
+   if(process.env.DASHBOARD_PREVIEW)await b.screenshot({path:process.env.DASHBOARD_PREVIEW+'/biro-'+width+'.png',fullPage:true})
+  }
+  await b.locator('.pendingOrg').first().click()
+  await b.locator('.stepsNav button').first().click()
+  await b.locator('.checkEvidence input:checked').first().waitFor()
  }
 }
 await click(b,'Putuskan verifikasi');await click(b,'Konfirmasi verifikasi')
