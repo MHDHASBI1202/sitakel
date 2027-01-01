@@ -34,6 +34,7 @@ import {
   type Queue,
   type Session,
 } from "./ui";
+import { Accounts, PasswordForm } from "./Accounts";
 import { Catalog } from "./Catalog";
 import { Tracking } from "./Tracking";
 import { Evaluation } from "./Evaluation";
@@ -401,6 +402,7 @@ function Shell({ s }: { s: Session }) {
     [login, open] = useState(false),
     [error, set] = useState("");
   const [revision, refresh] = useState(0);
+  const [showAccounts, setAccounts] = useState(false);
   const [target, setTarget] = useState("");
   const go: Go = (p, id = 0, owner = "") => {
     if ((p === page && !id) || !canLeave()) return;
@@ -541,6 +543,16 @@ function Shell({ s }: { s: Session }) {
                 {biro ? "Biro Organisasi" : "Operator OPD"}
               </span>
             )}
+            {internal && (
+              <button
+                className="btn"
+                onClick={() => {
+                  if (canLeave()) setAccounts(true);
+                }}
+              >
+                Akun
+              </button>
+            )}
             <button
               className={internal ? "btn" : "btn primary"}
               onClick={() => (internal ? logout() : open(true))}
@@ -642,6 +654,7 @@ function Shell({ s }: { s: Session }) {
           </footer>
         )}
       </div>
+      {showAccounts && <Accounts s={s} close={() => setAccounts(false)} />}
       {login && (
         <Modal title="Masuk SITAKEL" close={() => open(false)}>
           <div className="loginScene">
@@ -671,6 +684,27 @@ function Shell({ s }: { s: Session }) {
 }
 function App() {
   const { value, error } = useData<Session>("session");
+  if (value?.user?.must_change)
+    return (
+      <main className="passwordScreen">
+        <h1>Ganti sandi sementara</h1>
+        <p>
+          {value.user.login} · {value.user.org}
+        </p>
+        <PasswordForm s={value} />
+        <button
+          className="btn"
+          onClick={async () => {
+            const data = new FormData();
+            data.set("csrf", value.csrf);
+            await api("keluar", data);
+            location.replace(location.pathname);
+          }}
+        >
+          Keluar
+        </button>
+      </main>
+    );
   return value ? (
     <Shell s={value} />
   ) : (

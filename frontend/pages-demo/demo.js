@@ -34,6 +34,38 @@ function syncFiles(){
   c.continue()
  }})
 }
+function data(raw){
+ const d=JSON.parse(raw||'null')||seed()
+ if(!d.accounts){
+  d.profiles.push({id:d.next++,title:'Dinas Pendidikan',kind:'Perangkat daerah',public:0,address:'Padang (simulasi)',duties:'Pendidikan',basis:'Dokumen contoh'})
+  d.accounts=[{login:'biro',role:'biro',manage_accounts:true},{login:'opd',role:'opd',profile_id:1}]
+    .map(x=>({...x,account_rev:1,active:true,must_change:false}))
+  d.evaluations=[{...d.evaluation,owner:'opd'}]
+  delete d.evaluation
+ }
+ for(const u of d.accounts)u.org=d.profiles.find(x=>x.id===u.profile_id)?.title||'Biro Organisasi'
+ for(const a of d.evaluations)a.org=d.accounts.find(x=>x.login===a.owner).org
+ return d
+}
+export const available=()=>data(localStorage.getItem(key)).accounts.filter(x=>x.active)
+function enter(login){
+ const u=available().find(x=>x.login===login)
+ if(u){
+  sessionStorage.setItem(key,login)
+  sessionStorage.setItem(key+'-rev',u.account_rev)
+ }else{
+  sessionStorage.removeItem(key)
+  sessionStorage.removeItem(key+'-rev')
+ }
+}
+function current(d){
+ const login=sessionStorage.getItem(key)
+ const u=d.accounts.find(x=>x.login===login&&x.active)
+ if(login&&(!u||u.account_rev!==Number(sessionStorage.getItem(key+'-rev')||1))){
+  enter(null);location.replace(location.pathname);return null
+ }
+ return u||null
+}
 const listeners=new Set()
 export function subscribe(path,fn){
  const section=path.split(/[?\/]/)[0]
@@ -51,11 +83,12 @@ function receive(){
  const before=JSON.parse(seen||'null')||seed()
  seen=raw
  if(!raw){location.reload();return}
- const now=JSON.parse(raw)
+ const now=data(raw);current(now)
  const changed=new Set()
- for(const [field,group] of Object.entries({profiles:'profiles',arsip:'arsip',cases:'penataan',evaluation:'evaluasi'})){
+ for(const [field,group] of Object.entries({profiles:'profiles',arsip:'arsip',cases:'penataan',evaluations:'evaluasi',accounts:'accounts'})){
  if(JSON.stringify(before[field])!==JSON.stringify(now[field]))changed.add(group)
  }
+ if(changed.has('profiles')){changed.add('accounts');changed.add('penataan')}
  if(!changed.size)return
  ready=ready.then(syncFiles)
  ready.then(()=>{
@@ -70,8 +103,7 @@ window.addEventListener('focus',receive)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)receive()})
 const roleParam=new URL(location.href).searchParams.get('peran')
 if(['biro','opd','publik'].includes(roleParam)){
- if(roleParam==='publik')sessionStorage.removeItem(key)
- else sessionStorage.setItem(key,roleParam)
+ enter(roleParam)
  history.replaceState(null,'',location.pathname+location.hash)
 }
 function exclusive(fn){
@@ -88,8 +120,7 @@ export async function api(url,body){
  return body?exclusive(task):task()
 }
 export function choose(role){
- if(role)sessionStorage.setItem(key,role)
- else sessionStorage.removeItem(key)
+ enter(role)
  history.replaceState(null,'',location.pathname);location.reload()
 }
 export async function reset(){
@@ -101,8 +132,7 @@ const check=(ok,msg='Periksa kembali isian.')=>{if(!ok)throw Error(msg)}
 async function request(url,body){
  const u=new URL(url,'https://demo.invalid/'),[,path,part]=u.pathname.split('/')
  const original=localStorage.getItem(key)
- const d=JSON.parse(original||'null')||seed()
- const role=sessionStorage.getItem(key),b=role==='biro',user=role?{role,login:role,org:b?'Biro Organisasi':org}:null
+ const d=data(original),user=current(d),b=user?.role==='biro'
  const f=Object.fromEntries(body||[]), action=f.action
  function save(result){
  check(localStorage.getItem(key)===original,'Data berubah di tab lain. Periksa dan simpan ulang.')
@@ -117,10 +147,44 @@ async function request(url,body){
  await files(s=>s.put(file,id));urls.set(id,URL.createObjectURL(file));return id
  }
  if(path==='session')return {user,today:day,csrf:'demo'}
- if(path==='keluar'){sessionStorage.removeItem(key);return {}}
+ if(path==='keluar'){enter(null);return {}}
+ if(path==='password'&&body&&user){
+  user.must_change=false;user.account_rev++
+  const result=save({});enter(null);return result
+ }
+ check(!user?.must_change,'Simulasikan penggantian sandi dahulu.')
+ if(path==='accounts'){
+  check(user?.manage_accounts,'Hanya administrator.')
+  const profiles=d.profiles.filter(x=>x.kind==='Perangkat daerah'&&!d.accounts.some(y=>y.profile_id===x.id))
+  if(!body)return {rows:d.accounts,profiles}
+  const login=f.login.trim().toLowerCase()
+  const target=d.accounts.find(x=>x.login===login)
+  if(action==='create'){
+   check(!target&&/^[a-z0-9][a-z0-9._-]{2,39}$/.test(login),'Nama akun tidak valid atau sudah terpakai.')
+   check(['opd','biro'].includes(f.role))
+   const profile_id=f.role==='opd'?+f.profile_id:null
+   if(f.role==='opd'){
+    check(profiles.some(x=>x.id===profile_id),'Pilih OPD yang belum memiliki akun.')
+    d.evaluations.push({...seed().evaluation,owner:login,answers:items.map(()=>({level:'',link:'',note:'',checked:'',correction:''}))})
+   }
+   d.accounts.push({login,role:f.role,profile_id,account_rev:1,active:true,must_change:true,manage_accounts:false})
+  }else{
+   check(target&&!target.manage_accounts&&target.account_rev===+f.rev,'Data berubah. Buka ulang daftar akun.')
+   check(['activate','deactivate','reset'].includes(action))
+   if(action==='reset')target.must_change=true
+   else target.active=action==='activate'
+   target.account_rev++
+  }
+  return save({})
+ }
  if(path==='arsip'||path==='profiles'){
  const rows=d[path]
- if(!body)return rows.filter(x=>b&&!u.searchParams.has('public')||x.public)
+ if(!body){
+ const internal=b&&!u.searchParams.has('public')
+ const visible=rows.filter(x=>internal||x.public)
+ if(path!=='profiles'||internal)return visible
+ return visible.map(x=>({...x,law_ids:(x.law_ids||[]).filter(id=>d.arsip.some(l=>l.id===id&&l.public))}))
+ }
  check(b)
  const old=rows.find(x=>x.id===+f.id)
  check(!f.id||old&&old.rev===Number(f.version||0) || old && !old.rev && !Number(f.version),'Arsip atau profil sudah berubah. Buka kembali sebelum menyimpan.')
@@ -131,6 +195,12 @@ async function request(url,body){
  Object.assign(x,{cid:c?.id||old?.cid,number:f.number,year:+f.year,pdf:c?.result||await upload(f.pdf)||old?.pdf})
  check(x.pdf && !rows.some(y=>y.id!==x.id&&y.kind===x.kind&&y.number===x.number&&y.year===x.year),'PDF belum tersedia atau nomor peraturan sudah ada.')
  }else{
+ check(x.kind!=='UPTD'||!d.accounts.some(y=>y.profile_id===x.id),'OPD masih memiliki akun.')
+ if(f.sync_laws==='1'){
+ x.law_ids=[...new Set(body.getAll('law_ids').map(Number))]
+ check(x.law_ids.every(id=>d.arsip.some(l=>l.id===id)),'Regulasi tidak ditemukan.')
+ }
+ check(!old||old.title===x.title||f.basis?.trim()||x.law_ids?.length,'Lengkapi dasar Perda atau Pergub untuk perubahan nama.')
  const parent=rows.find(x=>x.id===+f.parent_id)
  check(x.public||!rows.some(y=>y.parent_id===x.id&&y.public),'Induk masih memiliki UPTD yang terbit.')
  check(!x.public||x.kind!=='UPTD'||parent?.public,'Terbitkan induk terlebih dahulu.')
@@ -152,14 +222,18 @@ async function request(url,body){
  return save(path==='search'?found:{items:found,engine:'Simulasi lokal • tanpa Rasa',message:outside?'Demo hanya mencari peraturan dan profil publik.':found[0]?.parent?'Induk: '+found[0].parent:found.length?'Ditemukan '+found.length+' sumber.':'Coba nomor peraturan atau nama instansi.'})
  }
  check(user,'Pilih peran demo dahulu.')
- const visible=c=>b||!c.internal
+ const visible=c=>b||(!c.internal&&(c.applicant_profile_id??1)===user.profile_id)
  function view({events,...c}){return b?c:{...c,status:c.approved?'Draf disetujui':c.status,flow:null,step:0,result:null}}
  if(path==='penataan'){
- if(!part&&!body)return {rows:d.cases.filter(visible).map(view),flows,orgs:[{login:'opd',org}]}
+ if(!part&&!body)return {rows:d.cases.filter(visible).map(view),flows,targets:d.profiles.filter(x=>b||x.id===user.profile_id||x.parent_id===user.profile_id)}
  const event={sender:user.org,day:f.day||day,note:f.note||'',id:d.next++,action:action||'Draf awal'}
  if(!part){
  event.pdf=await upload(f.pdf);event.extra=await upload(f.extra);check(event.pdf)
- const c={id:d.next++,internal:b,org,title:f.title,kind:f.kind,summary:f.summary,status:'Menunggu pemeriksaan',step:0,rev:1,created:day,events:[event]}
+ const target=d.profiles.find(x=>x.id===+f.profile_id)
+ check(!target||target.kind===f.kind&&(b||target.id===user.profile_id||target.parent_id===user.profile_id))
+ const subject_name=target?.title||f.subject_name?.trim()
+ check(subject_name,'Pilih objek atau isi nama unit.')
+ const c={id:d.next++,internal:b,org:b?'Register internal Biro':user.org,subject_name,created_by:user.login,applicant_profile_id:user.profile_id,profile_id:target?.id,source:b?'BIRO':'OPD',title:f.title,kind:f.kind,summary:f.summary,status:'Menunggu pemeriksaan',step:0,rev:1,created:day,events:[event]}
  d.cases.unshift(c);return save({id:c.id})
  }
  const c=d.cases.find(x=>x.id===+part&&visible(x));check(c)
@@ -180,15 +254,17 @@ async function request(url,body){
  }
  c.events.unshift(event);c.rev++;return save({id:c.id})
  }
-const a=d.evaluation
  if(path==='evaluasi'){
  if(!part){
- if(b&&a.status==='Draf')return []
+ return d.evaluations.filter(a=>b?a.status!=='Draf':a.owner===user.login).map(a=>{
  const progress=b&&a.status==='Menunggu verifikasi'?{
  accepted:a.answers.filter(x=>x.checked==='yes'&&!x.correction).length,
  flagged:a.answers.filter(x=>x.correction).length,total:items.length}:undefined
- return [{org,owner:'opd',status:a.status,progress}]
+ return {org:a.org,owner:a.owner,status:a.status,progress}
+ })
  }
+ const a=d.evaluations.find(x=>x.owner===part)
+ check(a&&(b?a.status!=='Draf':part===user.login))
  if(!body){
  if(!b && a.status==='Menunggu verifikasi')return {...a,items,reviewSaved:false,answers:a.answers.map(x=>({...x,checked:'',correction:''}))}
  return {...a,items}
@@ -214,9 +290,13 @@ const a=d.evaluation
  return save({rev:++a.rev})
  }
  if(path==='results'){
+ const progress=d.evaluations.map(a=>{
  const levels=a.answers.map(x=>+x.level),score=levels.reduce((s,x)=>s+x,0),stage=Math.min(...levels),labels=['Sangat rendah','Rendah','Sedang','Tinggi','Sangat tinggi'],band=1+[19,28,37,46].filter(x=>score>x).length
  const result=a.status==='Terverifikasi'?{score,category:labels[band-1],stage,level:labels[stage-1],limited:stage<band,lowest:levels.flatMap((x,i)=>x===stage?[i+1]:[])}:null
- return {year,periods:[year],opened:false,scores:[],...(b?{version:'Simulasi',progress:[{org,status:a.status,result}],aggregate:result?{count:1,total:score,average:score.toFixed(2)}:null,reason:'Peringkat belum dibuka dalam demo.'}:{})}
+ return {org:a.org,status:a.status,result}
+ })
+ const done=progress.filter(x=>x.result),count=done.length,total=done.reduce((sum,x)=>sum+x.result.score,0)
+ return {year,periods:[year],opened:false,scores:[],...(b?{version:'Simulasi',progress,aggregate:count?{count,total,average:(total/count).toFixed(2)}:null,reason:'Peringkat belum dibuka dalam demo.'}:{})}
  }
  throw Error('Fitur ini belum tersedia di demo.')
 }

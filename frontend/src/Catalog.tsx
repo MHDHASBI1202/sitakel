@@ -32,12 +32,17 @@ import {
   matches,
   useData,
 } from "./ui";
+function lawLabel(l: RecordItem) {
+  return l.kind + " No. " + l.number + " Tahun " + l.year + " · " + l.title;
+}
+
 export function Edit({
   s,
   item,
   law,
   origin,
   parents = [],
+  regulations,
   close,
   done,
 }: {
@@ -46,9 +51,11 @@ export function Edit({
   law: boolean;
   origin?: Case;
   parents?: RecordItem[];
+  regulations?: RecordItem[];
   close: () => void;
   done: (id: number) => void;
 }) {
+  const [lawFilter, setLawFilter] = useState("");
   const [kind, setKind] = useState(
     item?.kind || (law ? "Perda" : "Perangkat daerah"),
   );
@@ -149,12 +156,66 @@ export function Edit({
               value={item?.duties}
               required={false}
             />
+            {regulations?.length ? (
+              <fieldset className="lawPicker">
+                <legend>Dasar hukum dari arsip</legend>
+                <input type="hidden" name="sync_laws" value="1" />
+                <input
+                  type="search"
+                  aria-label="Cari dasar hukum"
+                  placeholder="Cari nomor, tahun, atau judul"
+                  value={lawFilter}
+                  onChange={(e) => setLawFilter(e.target.value)}
+                />
+                <div>
+                  {regulations.map((l) => {
+                    const name = lawLabel(l);
+                    return (
+                      <label
+                        key={l.id}
+                        hidden={
+                          !name
+                            .toLowerCase()
+                            .includes(lawFilter.trim().toLowerCase())
+                        }
+                      >
+                        <input
+                          type="checkbox"
+                          name="law_ids"
+                          value={l.id}
+                          defaultChecked={item?.law_ids?.includes(l.id)}
+                        />
+                        <span>
+                          {name}
+                          {!l.public && <small> · Draf internal</small>}
+                        </span>
+                      </label>
+                    );
+                  })}
+                  {!regulations.some((l) =>
+                    lawLabel(l)
+                      .toLowerCase()
+                      .includes(lawFilter.trim().toLowerCase()),
+                  ) && <small>Tidak ada regulasi yang cocok.</small>}
+                </div>
+                <small>
+                  Pilih satu atau beberapa regulasi. Pengunjung hanya melihat
+                  dokumen terbit.
+                </small>
+              </fieldset>
+            ) : (
+              <small>
+                {regulations
+                  ? "Belum ada regulasi di arsip."
+                  : "Pilihan arsip belum tersedia. Tautan lama tetap disimpan."}
+              </small>
+            )}
             <Field
               name="basis"
               label={
                 item
-                  ? "Dasar peraturan (wajib jika nama berubah)"
-                  : "Dasar peraturan"
+                  ? "Dasar tertulis (wajib saat ganti nama jika arsip belum dipilih)"
+                  : "Dasar peraturan lainnya"
               }
               value={item?.basis}
               required={false}
@@ -690,6 +751,7 @@ export function Catalog({
           s={s}
           law={law}
           item={edit || undefined}
+          regulations={laws.value}
           parents={profiles.value?.filter((p) => p.kind === "Perangkat daerah")}
           close={() => setEdit(undefined)}
           done={(id) => {
@@ -743,7 +805,29 @@ export function Catalog({
           <b>Tugas dan fungsi</b>
           <p>{view.duties || "—"}</p>
           <b>Dasar peraturan</b>
-          <p>{view.basis || "—"}</p>
+          {view.basis && <p>{view.basis}</p>}
+          {view.law_ids?.length ? (
+            <div className="profileLaws">
+              {laws.error && <p role="status">{laws.error}</p>}
+              {laws.value
+                ?.filter(
+                  (l) => view.law_ids?.includes(l.id) && (manage || l.public),
+                )
+                .map((l) => (
+                  <a
+                    key={l.id}
+                    href={"/pdf/" + l.pdf}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {lawLabel(l)}
+                    {l.public ? " ↗" : " · Draf internal ↗"}
+                  </a>
+                ))}
+            </div>
+          ) : (
+            !view.basis && <p>—</p>
+          )}
         </Modal>
       )}
     </>

@@ -13,7 +13,11 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def individual(row, items):
+PARAMETERS = dict(thresholds=[19,28,37,46],labels=list(LABELS),stage="minimum",score="sum")
+
+
+def individual(row, items, parameters=None):
+    rules = parameters or PARAMETERS
     if row['status'] != 'Terverifikasi':
         return None
     try:
@@ -33,10 +37,10 @@ def individual(row, items):
     except (TypeError, ValueError, KeyError, AttributeError):
         return None
     score = sum(levels)
-    band = 1 + sum(score > limit for limit in (19, 28, 37, 46))
+    band = 1 + sum(score > limit for limit in rules['thresholds'])
     stage = min(levels)
-    return dict(org=row['org'], score=score, category=LABELS[band-1],
-                stage=stage, level=LABELS[stage-1], limited=stage < band,
+    return dict(org=row['org'], score=score, category=rules["labels"][band-1],
+                stage=stage, level=rules["labels"][stage-1], limited=stage < band,
                 lowest=[i for i, n in enumerate(levels, 1) if n == stage])
 
 
@@ -44,7 +48,7 @@ def calculate(rows, year, items):
     progress = []
     scores = []
     for row in rows:
-        result = individual(row, items)
+        result = row.get('saved_result') if 'saved_result' in row else individual(row, items)
         if result:
             scores.append(result)
         progress.append(dict(org=row['org'], status='Belum mengirim' if row['status']=='Draf'

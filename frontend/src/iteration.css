@@ -143,3 +143,90 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.lawPicker {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 10px;
+}
+.lawPicker legend {
+  font-weight: 650;
+  font-size: 14px;
+  padding: 0 5px;
+}
+.lawPicker > div {
+  max-height: 176px;
+  overflow-y: auto;
+  margin: 8px 0;
+}
+.lawPicker label:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lawPicker label[hidden] {
+  display: none;
+}
+.lawPicker label:hover {
+  background: #edf6f1;
+}
+.lawPicker input[type="checkbox"] {
+  height: 17px;
+  width: 17px;
+  min-height: 0;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: #075c46;
+}
+.lawPicker small {
+  color: #52665e;
+}
+.profileLaws a {
+  display: block;
+  color: #065a45;
+  text-decoration: underline;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.accountLine,
+.subjectSummary {
+  border-top: 1px solid #d9e4e0;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.accountLine p,
+.subjectSummary small {
+  color: #496459;
+  font-size: 14px;
+  display: block;
+  margin: 5px 0;
+}
+.accountFilter {
+  flex: 1;
+  min-width: 140px;
+}
+.passwordScreen {
+  margin: 6vh auto;
+  width: min(92%, 480px);
+  padding: 24px;
+  background: white;
+  border: 1px solid #d9e4e0;
+  border-radius: 16px;
+}
+.passwordScreen h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.passwordScreen .btn {
+  margin-top: 12px;
+}
+.subjectSummary strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}

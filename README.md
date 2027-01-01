@@ -1,5 +1,16 @@
 # SITAKEL · Sumatera Barat
 
+## Demo GitHub Pages
+
+Buka [SITAKEL](https://mhdhasbi1202.github.io/sitakel/). Gunakan profil browser yang sama untuk semua tab demo. Data contoh dan PDF tersimpan di browser itu saja. Semua peran dapat dipilih tanpa sandi. Jangan gunakan data pribadi atau berkas dinas.
+
+1. Pilih **Biro → Akun → Tambah akun**. Masukkan nama akun contoh, pilih **Operator OPD** dan **Dinas Pendidikan**. Simpan dengan **Tambah akun**.
+2. Buka tab **Pengunjung → Masuk**, pilih akun baru, lalu **Simulasikan ganti sandi**. Masuk kembali dengan akun tersebut.
+3. Di **Penataan kelembagaan**, buat pengajuan dengan PDF contoh. Periksa di tab Biro. Tab OPD Dinas Kehutanan tidak menerima pengajuan ini.
+4. Untuk menguji pencabutan sesi, nonaktifkan akun baru dari Biro. Aktifkan kembali jika diperlukan. Pengaturan ulang sandi memicu simulasi ganti sandi lagi.
+
+Kode utama ada di cabang `main`. Cabang `gh-pages` berisi hasil build Vite dengan adapter `frontend/pages-demo`. Demo ini menggunakan pencarian lokal. Untuk menguji autentikasi, database dan integrasi Rasa, jalankan aplikasi lokal.
+
 ## Menjalankan di laptop
 
 1. Klik dua kali **Jalankan.cmd** di folder ini. Biarkan jendela terminal yang menjalankan server tetap terbuka. Jika muncul pesan bahwa SITAKEL sudah berjalan, cukup pakai server yang sudah aktif.

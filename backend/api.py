@@ -1,7 +1,8 @@
 import json
 import time
 import hashlib
-from backend.results import calculate, individual, VERSION
+from backend.results import calculate, individual, VERSION, PARAMETERS, digest
+import re
 from backend.search import find
 from backend.chat import respond
 from backend.catalog_history import public_rows, snapshot
@@ -11,6 +12,7 @@ from sqlalchemy import create_engine, text, Column, Integer, String, select
 from sqlalchemy.orm import Session, DeclarativeBase
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from database.local import local_url
+from database.assessment import register, read_items, save_items, load_instrument
 from datetime import date
 from io import BytesIO
 from pathlib import Path
@@ -66,6 +68,8 @@ class Profile(Base):
     public=Column(Integer,nullable=False)
 
 with engine.begin() as conn:
+    conn.execute(text("SET LOCAL lock_timeout = '5s'"))
+    conn.execute(text('SELECT pg_advisory_xact_lock(7241)'))
     for statement in (ROOT/'database/001.sql').read_text().split(';'):
         if statement.strip():
             conn.execute(text(statement))
@@ -80,14 +84,28 @@ with engine.begin() as conn:
     for statement in (ROOT/'database/002.sql').read_text().split(';'):
         if statement.strip():
             conn.execute(text(statement))
-    conn.execute(text('SELECT pg_advisory_xact_lock(7241)'))
+    for statement in (ROOT/'database/003.sql').read_text(encoding='utf8').split(';'):
+        if statement.strip():
+            conn.execute(text(statement))
+    instrument_id = register(conn, instrument)
     snapshot(conn,date.today().year)
-    if not os.getenv('DATABASE_URL'):
-        for login, org in [('biro','Biro Organisasi'),('opd','Dinas Kehutanan'),
-                           ('opd2','Badan Kesatuan Bangsa dan Politik')]:
-            conn.execute(text('INSERT INTO users VALUES (:login,:pwd,:org,:role) ON CONFLICT DO NOTHING'),
-                dict(login=login,pwd=generate_password_hash(login+'-lokal26'),org=org,
-                     role='biro' if login=='biro' else 'opd'))
+    if not conn.execute(text("SELECT to_regclass('assessment_rules')")).scalar():
+        if not os.getenv('DATABASE_URL'):
+            for login, org in [('biro','Biro Organisasi'),('opd','Dinas Kehutanan'),
+                               ('opd2','Badan Kesatuan Bangsa dan Politik')]:
+                conn.execute(text("""INSERT INTO users(login,password,org,role)
+                     VALUES (:login,:pwd,:org,:role) ON CONFLICT DO NOTHING"""),
+                    dict(login=login,pwd=generate_password_hash(login+'-lokal26'),org=org,
+                         role='biro' if login=='biro' else 'opd'))
+        for statement in (ROOT/'database/004.sql').read_text(encoding='utf8').split(';'):
+            if statement.strip():
+                conn.execute(text(statement))
+        if not os.getenv('DATABASE_URL'):
+            conn.execute(text("UPDATE users SET manage_accounts=true WHERE login='biro' AND role='biro'"))
+    rule_version=digest([VERSION,PARAMETERS])
+    conn.execute(text("""INSERT INTO assessment_rules(instrument_id,version,parameters,engine_version)
+        VALUES(:i,:v,CAST(:p AS jsonb),:e) ON CONFLICT DO NOTHING"""),
+        dict(i=instrument_id,v=rule_version,p=json.dumps(PARAMETERS),e=VERSION))
 
 
 def sql(query,*args):
@@ -153,9 +171,24 @@ def results():
             archived=dict(scores=archived['scores'] if past['opened'] else [])
         return jsonify(year=year,periods=periods,opened=past['opened'],**archived)
     rows=[dict(r) for r in sql("""SELECT u.login,u.org,COALESCE(a.status,'Belum mengirim') AS status,
-        a.rev,a.answers FROM users u LEFT JOIN assessments a ON a.owner=u.login AND a.year=?
-        WHERE u.role='opd' ORDER BY u.login""",year)]
+        a.rev,a.answers,a.rule_version,ar.explanation AS detail,ar.decision_id
+        FROM users u LEFT JOIN assessments a ON a.owner=u.login AND a.year=?
+        LEFT JOIN LATERAL (SELECT explanation,decision_id FROM assessment_results
+            WHERE owner=a.owner AND year=a.year ORDER BY decision_id DESC LIMIT 1) ar ON true
+        WHERE u.role='opd' AND (u.active OR a.owner IS NOT NULL) ORDER BY u.login""",year)]
+    require(not one('SELECT 1 FROM assessments WHERE year=? AND instrument_id<>? LIMIT 1',
+                    year,instrument_id),409,'Periode ini memakai instrumen berbeda. Periksa versi sebelum rekap.')
+    for r in rows:
+        detail=r.pop('detail')
+        if not r['rule_version']:
+            continue  # Pre-migration record, no retroactive decision.
+        r['saved_result']=None
+        if detail and r['status']==verified:
+            r['saved_result']=dict(detail['result'],org=r['org'],engine=detail['engine'],
+                                   decision_id=r['decision_id'],recommendation=detail['recommendation'])
     report=calculate(rows,year,instrument)
+    if any(r['status']==verified and r['rule_version']!=rule_version for r in rows):
+        report.update(signature=None,scores=[],reason='Versi aturan berbeda atau hasil lama belum divalidasi.')
     approval=report.pop('approval',None)
     scores,reason,signature=report['scores'],report['reason'],report['signature']
     policy=one('SELECT * FROM announcements WHERE year=?',year)
@@ -169,6 +202,9 @@ def results():
         sql("""INSERT INTO announcements VALUES(?,?,?) ON CONFLICT(year)
             DO UPDATE SET opened=excluded.opened,signature=excluded.signature""",year,opened,signature)
         if opened:
+            sql("""UPDATE assessment_rules SET approval_ref=?,approved_at=now()
+                   WHERE instrument_id=? AND version=? AND approved_at IS NULL""",
+                approval['approval'],instrument_id,rule_version)
             sql("""INSERT INTO ranking_snapshots(year,signature,report,approval)
                 VALUES(?,?,CAST(? AS jsonb),CAST(? AS jsonb)) ON CONFLICT(year) DO UPDATE
                 SET signature=excluded.signature,report=excluded.report,approval=excluded.approval,
@@ -200,10 +236,13 @@ def identity():
 
 def profile_rows(public):
     return [dict(r) for r in sql("""SELECT u.id,u.title,u.kind,u.address,u.duties,u.basis,u.public,
-          p.title AS parent,p.id AS parent_id FROM profiles u
+          p.title AS parent,p.id AS parent_id,
+          ARRAY(SELECT pl.law_id FROM profile_laws pl JOIN laws l ON l.id=pl.law_id
+                WHERE pl.profile_id=u.id AND (NOT ? OR l.public=1) ORDER BY pl.law_id) AS law_ids
+          FROM profiles u
           LEFT JOIN profiles p ON p.id=u.parent_id AND p.kind='Perangkat daerah'
           WHERE NOT ? OR (u.public=1 AND (u.kind='Perangkat daerah' OR p.public=1))
-          ORDER BY u.id DESC""",bool(public))]
+          ORDER BY u.id DESC""",bool(public),bool(public))]
 
 
 @app.route('/api/profiles',methods=['GET','POST'])
@@ -214,6 +253,17 @@ def profiles():
     obj=g.db.get(Profile,int(field('id'))) if request.form.get('id') else Profile()
     require(obj)
     before={c.name:getattr(obj,c.name) for c in Profile.__table__.columns}
+    before['law_ids']=[r['law_id'] for r in sql(
+        'SELECT law_id FROM profile_laws WHERE profile_id=? ORDER BY law_id',obj.id)]
+    law_ids=before['law_ids']
+    if request.form.get('sync_laws')=='1':
+        raw_ids=request.form.getlist('law_ids')
+        require(all(x.isascii() and x.isdigit() and len(x)<=10 and 0<int(x)<=2147483647
+                    for x in raw_ids),400,'Pilihan regulasi tidak valid.')
+        law_ids=sorted(set(map(int,raw_ids)))
+        if law_ids:
+            require(one('SELECT count(*) AS n FROM laws WHERE id=ANY(?)',law_ids)['n']==len(law_ids),
+                    400,'Regulasi tidak ditemukan. Muat ulang daftar.')
     obj.kind=field('kind')
     require(obj.kind in flows)
     obj.title=field('title')
@@ -222,7 +272,7 @@ def profiles():
     obj.address=field('address')
     obj.basis=field('basis',False)
     if obj.id and before['title']!=obj.title:
-        require(obj.basis,400,'Lengkapi dasar Perda atau Pergub untuk perubahan nama.')
+        require(obj.basis or law_ids,400,'Lengkapi dasar Perda atau Pergub untuk perubahan nama.')
     with g.db.no_autoflush:
         duplicate=one("SELECT id FROM profiles WHERE lower(trim(title))=lower(?) AND id<>?",obj.title,obj.id or 0)
     require(not duplicate,409,'Profil dengan nama ini sudah tersedia.')
@@ -242,12 +292,26 @@ def profiles():
         require(parent and parent['id']!=obj.id,400,'Induk harus berupa perangkat daerah lain.')
         require(not obj.public or parent['public'],409,'Terbitkan perangkat daerah induk terlebih dahulu.')
         obj.parent_id=parent['id']
+    if obj.id and before['kind']!=obj.kind:
+        with g.db.no_autoflush:
+            require(not one('SELECT 1 FROM cases WHERE profile_id=?',obj.id),409,
+                    'Jenis objek yang sudah dirujuk pengajuan tidak dapat diganti.')
+    if obj.id and obj.kind!='Perangkat daerah':
+        with g.db.no_autoflush:
+            require(not one('SELECT 1 FROM users WHERE profile_id=?',obj.id),409,
+                    'Profil yang terhubung ke akun OPD tidak dapat menjadi UPTD.')
     g.db.add(obj)
     try:
         g.db.flush()
     except IntegrityError:
         abort(409,'Profil dengan nama ini sudah tersedia.')
-    audit('profile',obj.id,before,{c.name:getattr(obj,c.name) for c in Profile.__table__.columns})
+    if law_ids!=before['law_ids']:
+        sql('DELETE FROM profile_laws WHERE profile_id=?',obj.id)
+        sql('INSERT INTO profile_laws(profile_id,law_id) SELECT ?,unnest(CAST(? AS integer[]))',obj.id,law_ids)
+    sql('UPDATE users SET org=? WHERE profile_id=?',obj.title,obj.id)
+    after={c.name:getattr(obj,c.name) for c in Profile.__table__.columns}
+    after['law_ids']=law_ids
+    audit('profile',obj.id,before,after)
     snapshot(g.db,g.today.year)
     return jsonify(id=obj.id)
 
@@ -266,9 +330,11 @@ def start():
         if request.endpoint != 'search':
             g.db.execute(text('SELECT pg_advisory_xact_lock(7241)'))
     g.sid=hashlib.sha256(session.get('sid','').encode()).hexdigest()
-    g.user=one('SELECT login,org,role FROM users JOIN sessions USING(login) WHERE sid=? AND expires>now() AND users.active',g.sid)
+    g.user=one('SELECT login,org,role,profile_id,manage_accounts,must_change FROM users JOIN sessions USING(login) WHERE sid=? AND expires>now() AND users.active',g.sid)
     g.login=g.user['login'] if g.user else None
     g.biro=bool(g.user and g.user['role']=='biro')
+    if g.user and g.user['must_change'] and request.endpoint not in ('identity','change_password','logout','login'):
+        abort(403,'Ganti kata sandi sementara terlebih dahulu.')
 
 
 @app.after_request
@@ -384,16 +450,15 @@ def laws():
 
 
 # An internal register belongs to the Biro, even if it references an OPD.
-case_query="""SELECT cases.*,org,
-        NOT EXISTS (SELECT 1 FROM events e WHERE e.cid=cases.id AND e.action='Draf awal'
-                     AND e.actor=cases.owner) AS internal,
+case_query="""SELECT cases.*, CASE WHEN cases.source='BIRO' THEN 'Register internal Biro'
+        ELSE users.org END AS org, cases.source='BIRO' AS internal,
         (SELECT min(day) FROM events WHERE cid=cases.id) AS created
-        FROM cases JOIN users ON owner=login"""
+        FROM cases LEFT JOIN users ON cases.owner=users.login"""
 stopped='Tidak dilanjutkan'
 
 
 def case_for(cid):
-    row=one(case_query+' WHERE id=?',cid)
+    row=one(case_query+' WHERE cases.id=?',cid)
     require(row,404,'Pengajuan tidak ditemukan.')
     require(g.biro or (row['owner']==g.login and not row['internal']))
     return row
@@ -402,7 +467,7 @@ def case_for(cid):
 @app.get('/pdf/<int:fid>')
 def pdf(fid):
     if not one('SELECT 1 FROM laws WHERE pdf=? AND public=1',fid) and not g.biro:
-        require(g.user and one("SELECT 1 FROM events JOIN cases ON cid=cases.id WHERE owner=? AND actor=owner AND action IN ('Draf awal','Kirim revisi') AND (pdf=? OR extra=?)",g.login,fid,fid))
+        require(g.user and one("SELECT 1 FROM events JOIN cases ON cid=cases.id WHERE source='OPD' AND owner=? AND actor=owner AND action IN ('Draf awal','Kirim revisi') AND (pdf=? OR extra=?)",g.login,fid,fid))
     row=one('SELECT content FROM files WHERE id=?',fid)
     require(row,404,'Dokumen tidak ditemukan.')
     return send_file(BytesIO(row['content']),mimetype='application/pdf',download_name=f'SITAKEL-{fid}.pdf')
@@ -412,22 +477,39 @@ def pdf(fid):
 def cases():
     require(g.user)
     if request.method=='POST':
-        owner=field('owner') if g.biro else g.login
         kind=field('kind')
-        require(kind in flows and one("SELECT 1 FROM users WHERE login=? AND role='opd'",owner))
-        cid=one('INSERT INTO cases(owner,kind,title,summary,status) VALUES(?,?,?,?,?) RETURNING id',
-                owner,kind,field('title'),field('summary'),pending)['id']
+        require(kind in flows,400,'Jenis objek tidak valid.')
+        title=field('title')
+        applicant=None if g.biro else g.user['profile_id']
+        raw=field('profile_id',False)
+        target=None
+        if raw:
+            require(raw.isascii() and raw.isdigit() and len(raw)<=9,400,'Objek tidak valid.')
+            target=one('SELECT id,title,kind,parent_id,public FROM profiles WHERE id=?',int(raw))
+            require(target and target['kind']==kind,400,'Pilih profil sesuai jenis objek.')
+            require(g.biro or target['id']==applicant or target['parent_id']==applicant)
+        subject=target['title'] if target else field('subject_name',False)
+        if not subject and not g.biro and kind=='Perangkat daerah':
+            target={'id':applicant}
+            subject=g.user['org']
+        require(subject,400,'Isi nama objek penataan atau pilih profil yang sudah ada.')
+        cid=one("""INSERT INTO cases(owner,kind,title,summary,status,source,created_by,
+                applicant_profile_id,profile_id,subject_name)
+                VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING id""",
+                None if g.biro else g.login,kind,title,field('summary'),pending,
+                'BIRO' if g.biro else 'OPD',g.login,applicant,target and target['id'],subject)['id']
         sql('INSERT INTO events(cid,actor,day,action,pdf,extra) VALUES(?,?,?,?,?,?)',
             cid,g.login,g.today.isoformat(),'Draf awal',upload(),upload('extra',False))
         audit('case',cid,None,case_for(cid))
         return jsonify(id=cid)
     rows=sql('SELECT * FROM ('+case_query+') q WHERE ? OR (owner=? AND NOT internal) ORDER BY id DESC',g.biro,g.login)
-    orgs=sql("SELECT login,org FROM users WHERE role='opd'") if g.biro else []
+    targets=sql('SELECT id,title,kind FROM profiles WHERE ? OR id=? OR parent_id=? ORDER BY title',
+                g.biro,g.user['profile_id'],g.user['profile_id'])
     def visible(r):
         if g.biro:
             return dict(r)
         return dict(r,status=ready if r['approved'] else r['status'],step=0,flow=None,result=None)
-    return jsonify(rows=[visible(r) for r in rows],orgs=[dict(r) for r in orgs],flows=flows if g.biro else {k:{} for k in flows})
+    return jsonify(rows=[visible(r) for r in rows],targets=[dict(r) for r in targets],flows=flows if g.biro else {k:{} for k in flows})
 
 @app.route('/api/penataan/<int:cid>',methods=['GET','POST'])
 def detail(cid):
@@ -529,10 +611,21 @@ def assessment(owner):
     user=one("SELECT org FROM users WHERE login=? AND role='opd'",owner)
     require(user)
     year=g.today.year
-    row=one('SELECT * FROM assessments WHERE owner=? AND year=?',owner,year)
+    row=one('SELECT * FROM assessments WHERE owner=? AND year=? FOR SHARE',owner,year)
     status=row['status'] if row else draft
     require(not g.biro or status!=draft)
-    answers=json.loads(row['answers']) if row else [dict(level='',link='',note='',correction='') for _ in instrument]
+    current_items=instrument
+    if row and row['instrument_id']:
+        if row['instrument_id']!=instrument_id:
+            require(request.method=='GET',409,'Versi instrumen berubah. Hubungi Biro sebelum melanjutkan.')
+            current_items=load_instrument(g.db,row['instrument_id'])
+        answers=read_items(g.db,owner,year)
+        require(len(answers)==len(current_items)==11,409,'Detail penilaian belum lengkap. Hubungi Biro.')
+    elif row:
+        answers=json.loads(row['answers'])
+        require(len(answers)==11,409,'Format penilaian lama perlu ditinjau.')
+    else:
+        answers=[dict(level='',link='',note='',correction='') for _ in instrument]
     rev=row['rev'] if row else 0
     if request.method=='GET':
         pending_review=None
@@ -547,7 +640,7 @@ def assessment(owner):
             corrections=[dict(index=i,note=a['correction']) for i,a in enumerate(json.loads(h['answers']))
                          if a.get('correction')] if h['status']==fix else []
             records.append(dict(day=h['day'],status=h['status'],actor=h['actor'],corrections=corrections))
-        return jsonify(org=user['org'],answers=answers,items=instrument,status=status,rev=rev,
+        return jsonify(org=user['org'],answers=answers,items=current_items,status=status,rev=rev,
                        history=records,reviewSaved=bool(pending_review))
 
     check_rev({'rev':rev})
@@ -595,15 +688,101 @@ def assessment(owner):
                 a['correction']=''
         if action!='Simpan draf':
             status=review
+    selected_rule=(row or {}).get('rule_version') or rule_version
+    rule=one('SELECT * FROM assessment_rules WHERE instrument_id=? AND version=?',instrument_id,selected_rule)
+    require(rule and rule['engine_version']==VERSION and selected_rule==rule_version and digest([VERSION,rule['parameters']])==selected_rule,
+            409,'Versi aturan berubah atau tidak tersedia. Hubungi Biro.')
     data=json.dumps(answers,ensure_ascii=False)
-    sql('INSERT INTO assessments VALUES(?,?,?,?,?) ON CONFLICT(owner,year) DO UPDATE SET status=excluded.status,answers=excluded.answers,rev=excluded.rev',owner,year,status,data,rev+1)
+    # Preserve the JSON compatibility snapshot used by reports and legacy exports.
+    sql("""INSERT INTO assessments(owner,year,status,answers,rev,instrument_id,rule_version)
+        VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,year) DO UPDATE SET status=excluded.status,
+        answers=excluded.answers,rev=excluded.rev,instrument_id=excluded.instrument_id,rule_version=excluded.rule_version""",
+        owner,year,status,data,rev+1,instrument_id,selected_rule)
+    save_items(g.db,owner,year,instrument_id,answers)
     if action!='Simpan draf':
-        sql('INSERT INTO decisions(owner,year,day,actor,status,answers) VALUES(?,?,?,?,?,?)',
-            owner,year,g.today.isoformat(),g.login,status,data)
+        decision=one('INSERT INTO decisions(owner,year,day,actor,status,answers) VALUES(?,?,?,?,?,?) RETURNING id',
+            owner,year,g.today.isoformat(),g.login,status,data)['id']
     audit('assessment',f'{year}/{owner}',dict(status=row['status'] if row else None,rev=rev),
           dict(status=status,rev=rev+1,action=action))
     if status==verified:
-        result=individual(dict(org=user['org'],status=status,answers=data),instrument)
+        result=individual(dict(org=user['org'],status=status,answers=data),instrument,rule["parameters"])
         require(result is not None,400,'Penilaian belum lengkap untuk dihitung.')
+        explanation=dict(result=result,engine=VERSION,
+            variables=[dict(number=i+1,name=instrument[i]['name'],level=int(a['level']),
+                            checked=a['checked'],evidence=bool(a['link'])) for i,a in enumerate(answers)],
+            recommendation=[instrument[n-1]['name'] for n in result['lowest'] if result['stage']<5])
+        sql("""INSERT INTO assessment_results(decision_id,owner,year,instrument_id,rule_version,
+                score,final_level,explanation) VALUES(?,?,?,?,?,?,?,CAST(? AS jsonb))""",
+            decision,owner,year,instrument_id,selected_rule,result['score'],result['stage'],json.dumps(explanation))
         audit('maturity',f'{year}/{owner}',None,dict(version=VERSION,rev=rev+1,result=result))
     return jsonify(status=status,rev=rev+1)
+
+def new_password():
+    value=request.form.get('new_password','')
+    require(12<=len(value)<=128 and value==value.strip(),400,
+            'Gunakan 12–128 karakter tanpa spasi di awal atau akhir.')
+    require(value==request.form.get('confirm_password'),400,'Konfirmasi kata sandi berbeda.')
+    return value
+
+
+@app.post('/api/password')
+def change_password():
+    require(g.user)
+    old=one('SELECT password FROM users WHERE login=?',g.login)['password']
+    require(check_password_hash(old,request.form.get('current_password','')),400,'Kata sandi saat ini salah.')
+    password=new_password()
+    require(not check_password_hash(old,password),400,'Pilih kata sandi baru.')
+    sql('UPDATE users SET password=?,must_change=false,account_rev=account_rev+1 WHERE login=?',
+        generate_password_hash(password),g.login)
+    sql('DELETE FROM sessions WHERE login=?',g.login)
+    audit('account',g.login,None,dict(action='change_password'))
+    session.clear()
+    return jsonify(ok=True)
+
+
+@app.route('/api/accounts',methods=['GET','POST'])
+def accounts():
+    require(g.biro and g.user['manage_accounts'])
+    admin=one('SELECT password FROM users WHERE login=?',g.login)
+    if not os.getenv('DATABASE_URL'):
+        require(not check_password_hash(admin['password'],'biro-lokal26'),403,
+                'Ganti kata sandi bawaan melalui menu Akun sebelum mengelola pengguna.')
+    columns='login,org,role,active,profile_id,manage_accounts,must_change,account_rev'
+    if request.method=='GET':
+        rows=sql('SELECT '+columns+' FROM users ORDER BY role,org,login')
+        free=sql("""SELECT id,title FROM profiles p WHERE kind='Perangkat daerah'
+            AND NOT EXISTS(SELECT 1 FROM users WHERE profile_id=p.id) ORDER BY title""")
+        return jsonify(rows=[dict(x) for x in rows],profiles=[dict(x) for x in free])
+    action=field('action')
+    login=field('login')
+    before=one('SELECT '+columns+' FROM users WHERE login=?',login)
+    if action=='create':
+        role=field('role')
+        require(re.fullmatch(r'[a-z][a-z0-9._-]{2,39}',login) and role in ('opd','biro'),
+                400,'Nama akun harus 3–40 karakter, diawali huruf kecil dan tanpa spasi.')
+        require(not one('SELECT 1 FROM users WHERE lower(login)=lower(?)',login),409,'Nama akun sudah dipakai.')
+        org='Biro Organisasi'
+        pid=None
+        if role=='opd':
+            raw=field('profile_id')
+            require(raw.isascii() and raw.isdigit() and len(raw)<=9,400,'Pilih OPD.')
+            pid=int(raw)
+            profile=one("SELECT title FROM profiles WHERE id=? AND kind='Perangkat daerah'",pid)
+            require(profile,400,'Profil OPD tidak tersedia.')
+            require(not one('SELECT 1 FROM users WHERE profile_id=?',pid),409,
+                    'OPD sudah memiliki akun. Aktifkan kembali atau atur ulang aksesnya.')
+            org=profile['title']
+        sql("""INSERT INTO users(login,password,org,role,profile_id,must_change)
+            VALUES(?,?,?,?,?,true)""",login,generate_password_hash(new_password()),org,role,pid)
+    else:
+        require(before and login!=g.login and not before['manage_accounts'])
+        require(field('rev')==str(before['account_rev']),409,'Data akun berubah. Buka ulang menu Akun.')
+        if action=='reset':
+            sql('UPDATE users SET password=?,must_change=true,account_rev=account_rev+1 WHERE login=?',
+                generate_password_hash(new_password()),login)
+        else:
+            require(action in ('activate','deactivate'),400,'Tindakan tidak valid.')
+            sql('UPDATE users SET active=?,account_rev=account_rev+1 WHERE login=?',action=='activate',login)
+        sql('DELETE FROM sessions WHERE login=?',login)
+    audit('account',login,before,one('SELECT '+columns+' FROM users WHERE login=?',login))
+    return jsonify(ok=True)

@@ -12,7 +12,13 @@ type Results = {
   progress?: {
     org: string;
     status: string;
-    result?: Score & { limited: boolean; lowest: number[] };
+    result?: Score & {
+      limited: boolean;
+      lowest: number[];
+      engine?: string;
+      decision_id?: number;
+      recommendation?: string[];
+    };
   }[];
   scores: (Score & { org: string; rank: number })[];
   year: number;
@@ -133,6 +139,21 @@ export function ResultsPanel({ s }: { s: Session }) {
                     </div>
                   </div>
                   <Meter value={result.score} total={55} />
+                  {result.engine && (
+                    <details>
+                      <summary>Rincian hasil tersimpan</summary>
+                      <p>
+                        Keputusan #{result.decision_id} · {result.engine}
+                      </p>
+                      <p>
+                        {result.recommendation?.length
+                          ? "Prioritas perbaikan berdasarkan tingkat terendah: " +
+                            result.recommendation.join(", ") +
+                            "."
+                          : "Semua variabel mencapai tingkat V."}
+                      </p>
+                    </details>
+                  )}
                   {result.limited && (
                     <div className="warn">
                       Level tertahan di tingkat {roman[result.stage]}. Periksa

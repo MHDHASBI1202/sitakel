@@ -50,6 +50,55 @@ const status = [
   "Selesai",
   "Tidak dilanjutkan",
 ];
+function Subject({ list, s }: { list: List; s: Session }) {
+  const biro = s.user?.role === "biro";
+  const [kind, setKind] = useState("Perangkat daerah");
+  const [choice, pick] = useState(biro ? "" : String(s.user?.profile_id || ""));
+  const targets = list.targets.filter((t) => t.kind === kind);
+  return (
+    <>
+      <p>
+        {biro
+          ? "Register internal Biro · hanya terlihat oleh Biro"
+          : "OPD pengaju · " + s.user?.org}
+      </p>
+      <label className="field">
+        Jenis usulan
+        <select
+          name="kind"
+          value={kind}
+          onChange={(e) => {
+            setKind(e.target.value);
+            pick("");
+          }}
+        >
+          {Object.keys(list.flows).map((k) => (
+            <option key={k}>{k}</option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        Objek penataan
+        <select
+          name="profile_id"
+          value={choice}
+          onChange={(e) => pick(e.target.value)}
+        >
+          <option value="">Unit baru atau belum terdaftar</option>
+          {targets.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      {!choice && (
+        <Field name="subject_name" label="Nama objek yang diusulkan" />
+      )}
+    </>
+  );
+}
+
 export function Tracking({
   s,
   focus,
@@ -70,7 +119,7 @@ export function Tracking({
   const rows = list.rows.filter(
     (c) =>
       (!filter || filter === c.status) &&
-      matches(q, c.org, c.title, code(c), c.kind),
+      matches(q, c.org, c.title, code(c), c.kind, c.subject_name || ""),
   );
   const current = rows.find((c) => c.id === selected) || rows[0];
   function refresh(id: number) {
@@ -195,29 +244,7 @@ export function Tracking({
             submit={biro ? "Simpan usulan" : "Kirim pengajuan"}
             done={refresh}
           >
-            {biro ? (
-              <label className="field">
-                <small>
-                  Register internal ini hanya dapat diakses Biro. Pilih OPD
-                  terkait.
-                </small>
-                Perangkat daerah
-                <select name="owner">
-                  {list.orgs.map((o) => (
-                    <option key={o.login} value={o.login}>
-                      {o.org}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <p>{s.user?.org}</p>
-            )}
-            <Field
-              label="Jenis usulan"
-              name="kind"
-              options={Object.keys(list.flows)}
-            />
+            <Subject list={list} s={s} />
             <Field label="Judul usulan" name="title" />
             <Field type="textarea" label="Ringkasan" name="summary" />
             <Field type="file" label="Draf usulan (PDF)" name="pdf" />
@@ -349,8 +376,17 @@ function CaseDetail({
         {c.org}
         <span>
           <CalendarDays size={14} />
-          Diajukan {fmt(c.created)}
+          {c.internal ? "Dicatat" : "Diajukan"} {fmt(c.created)}
         </span>
+      </div>
+      <div className="subjectSummary">
+        <strong>Objek penataan</strong> {c.subject_name || c.title}
+        {biro && (
+          <small>
+            Dicatat oleh {c.created_by || "Biro"} ·{" "}
+            {c.internal ? "Register internal" : "Pengajuan OPD"}
+          </small>
+        )}
       </div>
       <p className="summaryText">{c.summary}</p>
       {i !== 6 && (

@@ -14,7 +14,8 @@ export default defineConfig({
  if(file==='Catalog.tsx')code=code.replace('{item && <input type="hidden" name="id"', '{item && <input type="hidden" name="version" value={item.rev || 0} />}{item && <input type="hidden" name="id"')
  if(file==='Tracking.tsx')code=code.replace('key={current.id}', 'key={current.id+":"+current.rev}')
  if(file==='main.tsx'){
- code=code.replace(/<p className="muted">\s*Gunakan akun Biro[\s\S]*?<\/Form>/,`<p className="muted">Pilih peran demo untuk tab ini. Gunakan profil browser yang sama untuk berbagi data antarperan. Chatbot memakai pencarian lokal.</p><div className="row"><button className="btn primary" onClick={()=>demo.choose("biro")}>Biro Organisasi</button><button className="btn" onClick={()=>demo.choose("opd")}>OPD · Dinas Kehutanan</button></div>`)
+ code=code.replace(/<p className="muted">\s*Gunakan akun Biro[\s\S]*?<\/Form>/,`<p className="muted">Pilih akun simulasi untuk tab ini. Gunakan data contoh saja. Chatbot memakai pencarian lokal.</p><DemoLogin/>`)
+ code='import DemoLogin from "../pages-demo/DemoLogin.jsx";\n'+code
  if(code.includes('name="password"'))throw Error('Login demo belum terpasang')
  code+='\ndocument.getElementById("reset-demo")?.addEventListener("click",demo.reset)'
  }

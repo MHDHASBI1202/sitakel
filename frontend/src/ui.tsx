@@ -3,7 +3,14 @@ import { Preview } from "./Experience";
 import * as D from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 export type Session = {
-  user: null | { org: string; login: string; role: "biro" | "opd" };
+  user: null | {
+    org: string;
+    login: string;
+    role: "biro" | "opd";
+    manage_accounts?: boolean;
+    must_change?: boolean;
+    profile_id?: number;
+  };
   csrf: string;
   today: string;
 };
@@ -20,10 +27,16 @@ export type RecordItem = {
   parent_id?: number;
   address?: string;
   basis?: string;
+  law_ids?: number[];
   duties?: string;
 };
 export type Case = {
   internal: boolean;
+  source?: "BIRO" | "OPD";
+  subject_name?: string;
+  profile_id?: number;
+  created_by?: string;
+  applicant_profile_id?: number;
   approved?: number;
   id: number;
   org: string;
@@ -45,7 +58,7 @@ export type Queue = {
 };
 export type List = {
   rows: Case[];
-  orgs: { login: string; org: string }[];
+  targets: { id: number; title: string; kind: string }[];
   flows: Record<string, Record<string, string[]>>;
 };
 export async function api<T>(url: string, body?: FormData): Promise<T> {
@@ -166,13 +179,15 @@ export function Form({
     data.set("csrf", csrf);
     try {
       const r = await api<{ id: number }>(url, data);
-      if (url !== "masuk")
+      if (url !== "masuk" && url !== "password")
         notify(
-          url === "arsip" || url === "profiles"
-            ? data.get("visibility") === "Terbit"
-              ? "Tersimpan dan tersedia untuk pengunjung."
-              : "Draf tersimpan. Hanya Biro yang dapat melihatnya."
-            : "Pengajuan berhasil diperbarui.",
+          url === "accounts"
+            ? "Akun berhasil diperbarui."
+            : url === "arsip" || url === "profiles"
+              ? data.get("visibility") === "Terbit"
+                ? "Tersimpan dan tersedia untuk pengunjung."
+                : "Draf tersimpan. Hanya Biro yang dapat melihatnya."
+              : "Pengajuan berhasil diperbarui.",
         );
       done(r.id);
     } catch (e) {
