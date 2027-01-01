@@ -158,7 +158,7 @@ function DirectoryPanel({ s }: { s: Session }) {
                     ))}
                   </select>
                   <small>
-                    Hanya OPD tanpa akun. Tambahkan profil melalui Data
+                    Hanya OPD tanpa operator aktif. Untuk mengganti operator, nonaktifkan akun lama terlebih dahulu. Tambahkan profil melalui Data
                     kelembagaan jika belum tersedia.
                   </small>
                 </label>

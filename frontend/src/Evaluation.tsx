@@ -29,6 +29,8 @@ type Answer = {
   link: string;
   correction: string;
   checked?: string;
+  reviewer?: string;
+  reviewed_at?: string;
 };
 type Assessment = {
   reviewSaved: boolean;
@@ -327,9 +329,10 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
       Object.entries(x).forEach(([k, v]) => body.set(k + j, v)),
     );
     try {
-      const r = await api<{ rev: number }>("evaluasi/" + owner, body);
+      const r = await api<{ rev: number; answers?: Answer[] }>("evaluasi/" + owner, body);
       if (action === "Simpan draf" || action === "Simpan pemeriksaan") {
-        save(answers);
+        if (r.answers) set(r.answers);
+        save(r.answers ?? answers);
         revise(r.rev ?? revision + 1);
         notify(
           checking
@@ -661,6 +664,12 @@ function Editor({ s, owner, data, reload }: Props & { data: Assessment }) {
                 </p>
               )}
             </div>
+          )}
+          {biro && saved[i]?.reviewer && (
+            <p className="muted">
+              Pemeriksa terakhir variabel ini · {saved[i].reviewer}
+              {saved[i].reviewed_at && " · " + saved[i].reviewed_at + " WIB"}
+            </p>
           )}
           {checking && !a.correction && (
             <label className="checkEvidence">

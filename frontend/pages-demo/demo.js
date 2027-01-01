@@ -43,8 +43,19 @@ function data(raw){
   d.evaluations=[{...d.evaluation,owner:'opd'}]
   delete d.evaluation
  }
+ if(!d.teamVersion){
+  if(!d.accounts.some(u=>u.login==='tim.biro'))
+   d.accounts.push({login:'tim.biro',role:'biro',active:true,account_rev:1,must_change:false,manage_accounts:false})
+  d.teamVersion=1
+ }
  for(const u of d.accounts)u.org=d.profiles.find(x=>x.id===u.profile_id)?.title||'Biro Organisasi'
- for(const a of d.evaluations)a.org=d.accounts.find(x=>x.login===a.owner).org
+ // Existing demo records used an operator login. Resolve the OPD before changing accounts.
+ for(const a of d.evaluations){
+  a.profile_id??=d.accounts.find(x=>x.login===a.owner)?.profile_id
+  a.owner='@'+a.profile_id
+  a.org=d.profiles.find(x=>x.id===a.profile_id)?.title||a.org
+ }
+ for(const c of d.cases)if(!c.internal)c.applicant_profile_id??=1
  return d
 }
 export const available=()=>data(localStorage.getItem(key)).accounts.filter(x=>x.active)
@@ -89,6 +100,7 @@ function receive(){
  if(JSON.stringify(before[field])!==JSON.stringify(now[field]))changed.add(group)
  }
  if(changed.has('profiles')){changed.add('accounts');changed.add('penataan')}
+ if(changed.has('accounts'))changed.add('evaluasi')
  if(!changed.size)return
  ready=ready.then(syncFiles)
  ready.then(()=>{
@@ -103,7 +115,7 @@ window.addEventListener('focus',receive)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)receive()})
 const roleParam=new URL(location.href).searchParams.get('peran')
 if(['biro','opd','publik'].includes(roleParam)){
- enter(roleParam)
+ enter(roleParam==='opd'?available().find(u=>u.profile_id===1)?.login:roleParam)
  history.replaceState(null,'',location.pathname+location.hash)
 }
 function exclusive(fn){
@@ -155,22 +167,25 @@ async function request(url,body){
  check(!user?.must_change,'Simulasikan penggantian sandi dahulu.')
  if(path==='accounts'){
   check(user?.manage_accounts,'Hanya administrator.')
-  const profiles=d.profiles.filter(x=>x.kind==='Perangkat daerah'&&!d.accounts.some(y=>y.profile_id===x.id))
+  const profiles=d.profiles.filter(x=>x.kind==='Perangkat daerah'&&!d.accounts.some(y=>y.active&&y.profile_id===x.id))
   if(!body)return {rows:d.accounts,profiles}
-  const login=f.login.trim().toLowerCase()
+  const login=f.login.trim()
   const target=d.accounts.find(x=>x.login===login)
   if(action==='create'){
-   check(!target&&/^[a-z0-9][a-z0-9._-]{2,39}$/.test(login),'Nama akun tidak valid atau sudah terpakai.')
+   check(!target&&/^[a-z][a-z0-9._-]{2,39}$/.test(login),'Nama akun tidak valid atau sudah terpakai.')
    check(['opd','biro'].includes(f.role))
    const profile_id=f.role==='opd'?+f.profile_id:null
    if(f.role==='opd'){
     check(profiles.some(x=>x.id===profile_id),'Pilih OPD yang belum memiliki akun.')
-    d.evaluations.push({...seed().evaluation,owner:login,answers:items.map(()=>({level:'',link:'',note:'',checked:'',correction:''}))})
+    if(!d.evaluations.some(a=>a.profile_id===profile_id))
+     d.evaluations.push({...seed().evaluation,profile_id,owner:'@'+profile_id,answers:items.map(()=>({level:'',link:'',note:'',checked:'',correction:''}))})
    }
    d.accounts.push({login,role:f.role,profile_id,account_rev:1,active:true,must_change:true,manage_accounts:false})
   }else{
    check(target&&!target.manage_accounts&&target.account_rev===+f.rev,'Data berubah. Buka ulang daftar akun.')
    check(['activate','deactivate','reset'].includes(action))
+   if(action==='activate'&&target.role==='opd')
+    check(!d.accounts.some(u=>u!==target&&u.active&&u.profile_id===target.profile_id),'OPD ini sudah memiliki operator aktif.')
    if(action==='reset')target.must_change=true
    else target.active=action==='activate'
    target.account_rev++
@@ -202,6 +217,11 @@ async function request(url,body){
  }
  check(!old||old.title===x.title||f.basis?.trim()||x.law_ids?.length,'Lengkapi dasar Perda atau Pergub untuk perubahan nama.')
  const parent=rows.find(x=>x.id===+f.parent_id)
+ check(!old||old.kind===x.kind||!d.cases.some(c=>c.profile_id===x.id),'Jenis profil sudah terikat pengajuan.')
+ if(x.kind==='UPTD'){
+  check(parent?.kind==='Perangkat daerah'&&parent.id!==x.id,'Pilih induk OPD.')
+  check(!d.cases.some(c=>c.profile_id===x.id&&!c.internal&&c.applicant_profile_id!==parent.id),'Induk berbeda dari pengajuan yang tertaut.')
+ }
  check(x.public||!rows.some(y=>y.parent_id===x.id&&y.public),'Induk masih memiliki UPTD yang terbit.')
  check(!x.public||x.kind!=='UPTD'||parent?.public,'Terbitkan induk terlebih dahulu.')
  Object.assign(x,{address:f.address,duties:f.duties,basis:f.basis,parent_id:parent?.id,parent:parent?.title})
@@ -226,7 +246,7 @@ async function request(url,body){
  function view({events,...c}){return b?c:{...c,status:c.approved?'Draf disetujui':c.status,flow:null,step:0,result:null}}
  if(path==='penataan'){
  if(!part&&!body)return {rows:d.cases.filter(visible).map(view),flows,targets:d.profiles.filter(x=>b||x.id===user.profile_id||x.parent_id===user.profile_id)}
- const event={sender:user.org,day:f.day||day,note:f.note||'',id:d.next++,action:action||'Draf awal'}
+ const event={actor:user.login,sender:user.org,day:f.day||day,note:f.note||'',id:d.next++,action:action||'Draf awal'}
  if(!part){
  event.pdf=await upload(f.pdf);event.extra=await upload(f.extra);check(event.pdf)
  const target=d.profiles.find(x=>x.id===+f.profile_id)
@@ -238,10 +258,19 @@ async function request(url,body){
  }
  const c=d.cases.find(x=>x.id===+part&&visible(x));check(c)
  const choices=flows[c.kind],stages=choices[c.flow]||[]
- if(!body)return {c:view(c),choices,stages:b?stages:[],law:b?d.arsip.find(x=>x.cid===c.id):null,events:c.events.filter(e=>b||['Draf awal','Minta perbaikan','Kirim revisi','Setujui draf'].includes(e.action)||!c.approved&&e.action==='Tidak dilanjutkan')}
+ const links=b&&c.status==='Selesai'&&c.kind==='UPTD'&&!c.profile_id?
+  d.profiles.filter(t=>t.kind==='UPTD'&&t.parent_id&&(c.internal||t.parent_id===c.applicant_profile_id)):[]
+ if(!body)return {links,linked:b&&d.profiles.find(t=>t.id===c.profile_id)?.title,c:view(c),choices:b?choices:{},stages:b?stages:[],law:b?d.arsip.find(x=>x.cid===c.id):null,events:c.events.filter(e=>b||['Draf awal','Minta perbaikan','Kirim revisi','Setujui draf'].includes(e.action)||!c.approved&&e.action==='Tidak dilanjutkan')}
  check(c.rev===+f.rev,'Muat ulang kasus ini.')
+ check(b||action==='Kirim revisi','Hanya Biro dapat memproses usulan.')
+ check(!['Selesai','Tidak dilanjutkan'].includes(c.status)||action==='Tautkan UPTD')
  event.pdf=await upload(f.pdf)
- if(action==='Kirim revisi'){check(event.pdf);c.status='Menunggu pemeriksaan'}
+ if(action==='Tautkan UPTD'){
+  const profile=links.find(t=>t.id===+f.profile_id)
+  check(profile,'Profil UPTD atau induknya tidak sesuai.')
+  c.profile_id=profile.id
+  event.note=profile.title
+ }else if(action==='Kirim revisi'){check(b===!!c.internal&&c.status==='Perlu perbaikan'&&event.pdf);c.status='Menunggu pemeriksaan'}
  else if(action==='Minta perbaikan')c.status='Perlu perbaikan'
  else if(action==='Setujui draf'){c.flow=f.flow;c.approved=c.events.find(e=>['Draf awal','Kirim revisi'].includes(e.action)).pdf;c.status='Draf disetujui'}
  else if(action==='Catat pencetakan')c.status='Siap diteruskan'
@@ -256,27 +285,40 @@ async function request(url,body){
  }
  if(path==='evaluasi'){
  if(!part){
- return d.evaluations.filter(a=>b?a.status!=='Draf':a.owner===user.login).map(a=>{
+ return d.evaluations.filter(a=>b?a.status!=='Draf':a.profile_id===user.profile_id).map(a=>{
  const progress=b&&a.status==='Menunggu verifikasi'?{
  accepted:a.answers.filter(x=>x.checked==='yes'&&!x.correction).length,
  flagged:a.answers.filter(x=>x.correction).length,total:items.length}:undefined
  return {org:a.org,owner:a.owner,status:a.status,progress}
  })
  }
- const a=d.evaluations.find(x=>x.owner===part)
+ const a=d.evaluations.find(x=>b?x.owner===part:x.profile_id===user.profile_id)
  check(a&&(b?a.status!=='Draf':part===user.login))
  if(!body){
- if(!b && a.status==='Menunggu verifikasi')return {...a,items,reviewSaved:false,answers:a.answers.map(x=>({...x,checked:'',correction:''}))}
+ if(!b)return {...a,reviewLog:undefined,items,reviewSaved:false,answers:a.answers.map(({reviewer,reviewed_at,...x})=>
+  a.status==='Menunggu verifikasi'?{...x,checked:'',correction:''}:x)}
  return {...a,items}
  }
  check(b?a.status==='Menunggu verifikasi':['Draf','Perlu perbaikan'].includes(a.status),'Status sudah berubah. Muat ulang penilaian.')
  check(a.rev===+f.rev,'Muat ulang evaluasi.')
  a.answers.forEach((x,i)=>{
- if(b){x.correction=f['correction'+i]||'';x.checked=x.correction?'':f['checked'+i]||''}
+ if(b){
+  const correction=f['correction'+i]||'',checked=correction?'':f['checked'+i]||''
+  if((x.checked||'')!==checked||(x.correction||'')!==correction){
+   const reviewed_at=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'short',timeStyle:'short'})
+   Object.assign(x,{checked,correction,reviewer:user.login,reviewed_at})
+   a.reviewLog??=[]
+   a.reviewLog.push({variable:i+1,checked,correction,actor:user.login,reviewed_at,rev:a.rev+1})
+  }
+ }
  else if(a.status==='Draf'||x.correction){
  for(const k of ['level','link','note'])x[k]=f[k+i]||''
  if(x.link)check(/^https?:\/\//i.test(x.link),'Gunakan tautan http atau https.')
- if(action!=='Simpan draf')x.correction=''
+ if(action!=='Simpan draf'){
+  x.correction=''
+  delete x.reviewer
+  delete x.reviewed_at
+ }
  x.checked=''
  }
  })
@@ -285,18 +327,19 @@ async function request(url,body){
  a.reviewSaved=action==='Simpan pemeriksaan'
  if(!a.reviewSaved&&action!=='Simpan draf'){
  a.status=b?(action==='Verifikasi'?'Terverifikasi':'Perlu perbaikan'):'Menunggu verifikasi'
- a.history.unshift({actor:user.org,day,status:a.status,corrections:a.answers.flatMap((x,index)=>x.correction?[{index,note:x.correction}]:[])})
+ a.history.unshift({actor:user.login,day,status:a.status,corrections:a.answers.flatMap((x,index)=>x.correction?[{index,note:x.correction}]:[])})
  }
- return save({rev:++a.rev})
+ return save({rev:++a.rev,answers:b?a.answers:undefined})
  }
  if(path==='results'){
- const progress=d.evaluations.map(a=>{
+ check(!body,'Publikasi tidak tersedia di demo.')
+ const progress=d.evaluations.filter(a=>a.status!=='Draf'||d.accounts.some(u=>u.active&&u.profile_id===a.profile_id)).map(a=>{
  const levels=a.answers.map(x=>+x.level),score=levels.reduce((s,x)=>s+x,0),stage=Math.min(...levels),labels=['Sangat rendah','Rendah','Sedang','Tinggi','Sangat tinggi'],band=1+[19,28,37,46].filter(x=>score>x).length
  const result=a.status==='Terverifikasi'?{score,category:labels[band-1],stage,level:labels[stage-1],limited:stage<band,lowest:levels.flatMap((x,i)=>x===stage?[i+1]:[])}:null
  return {org:a.org,status:a.status,result}
  })
  const done=progress.filter(x=>x.result),count=done.length,total=done.reduce((sum,x)=>sum+x.result.score,0)
- return {year,periods:[year],opened:false,scores:[],...(b?{version:'Simulasi',progress,aggregate:count?{count,total,average:(total/count).toFixed(2)}:null,reason:'Peringkat belum dibuka dalam demo.'}:{})}
+ return {year,periods:[year],opened:false,scores:[],...(b?{version:'Simulasi',progress,aggregate:count&&count===progress.length?{count,total,average:(total/count).toFixed(2)}:null,reason:'Peringkat belum dibuka dalam demo.'}:{})}
  }
  throw Error('Fitur ini belum tersedia di demo.')
 }

@@ -19,6 +19,9 @@ def run_api_checks(c):
         assert db.exec_driver_sql('select current_schema()').scalar()==c.execute('select current_schema()').fetchone()[0]
         assert register(db,instrument)==instrument_id
     assert c.execute('select count(*) from indicators').fetchone()==(55,)
+    assert c.execute("select count(*) from pg_tables where schemaname=current_schema()").fetchone()==(22,)
+    assert c.execute("select count(*) from pg_constraint where connamespace=current_schema()::regnamespace and contype='f'").fetchone()==(31,)
+    print('OK R03 tables and foreign keys')
     password=secrets.token_urlsafe()
     for username in ['opd','other','biro']:
         pid=None if username=='biro' else c.execute("insert into profiles(title,kind,public) values(%s,'Perangkat daerah',0) returning id",(username,)).fetchone()[0]
@@ -65,18 +68,44 @@ def run_api_checks(c):
     data={f'level{i}':'3' for i in range(11)}
     data.update({f'link{i}':'https://example.org/bukti' for i in range(11)})
     post(p,path,rev=1,action='Kirim penilaian',**data)
-    post(b,path,rev=2,action='Simpan pemeriksaan',correction0='revisi')
+    c.execute("insert into users(login,password,org,role) values('checker',%s,'Biro','biro')",(generate_password_hash(password),))
+    checker=login('checker')
+    post(checker,path,rev=2,action='Simpan pemeriksaan',correction0='revisi',checked1='yes',reviewer1='biro')
+    post(b,path,409,rev=2,action='Simpan pemeriksaan',checked2='yes')
+    assert 'reviewer' not in p.get('/api/'+path).json['answers'][1]
     assert b.get('/api/evaluasi').json[0]['progress']['flagged']==1
-    post(b,path,rev=3,action='Minta perbaikan',correction0='revisi')
+    post(b,path,rev=3,action='Minta perbaikan',correction0='revisi',checked1='yes',checked2='yes')
     assert p.get('/api/'+path).json['answers'][0]['correction']=='revisi'
     post(p,path,rev=4,action='Kirim ulang',level0='4',level1='5',link0='https://example.org/revisi')
     answers=b.get('/api/'+path).json['answers']
+    assert 'reviewer' not in answers[0] and answers[1]['reviewer']=='checker' and answers[2]['reviewer']=='biro'
     assert answers[0]['level']=='4' and answers[1]['level']=='3'
     post(b,path,rev=5,action='Verifikasi',**{f'checked{i}':'yes' for i in range(11)})
     assert c.execute("select count(*) from assessment_items where checked='yes'").fetchone()==(11,)
+    assert c.execute("select reviewer from review_notes where variable_no=2").fetchone()==('checker',)
+    assert c.execute("select count(*) from review_notes").fetchone()==(11,)
+    assert not c.execute("select * from assessment_results").fetchone()
+    print('OK item reviewers, stale save, correction, approval pending')
     assert len(p.get('/api/'+path).json['history'])==4
     assert b.get('/api/results').status_code==200
     print('OK draft / login again / access / stale revision / correction / resubmit / verification / results')
+    from backend import results
+    from backend.api import rule_version
+    from unittest.mock import patch
+    import json,datetime
+    post(b,'results',409,action='calculate')
+    post(p,'results',403,action='calculate')
+    assert b.get('/api/results').json['pending_rules']
+    calc=dict(version=results.VERSION,year=datetime.date.today().year,instrument=instrument_id,
+              calculation_ref='CALC TEST',rule_version=rule_version)
+    with patch.object(results,'RULES') as rules:
+        rules.read_text.return_value=json.dumps(dict(calc,rule_version='invalid'))
+        post(b,'results',409,action='calculate')
+        rules.read_text.return_value=json.dumps(calc)
+        assert b.get('/api/results').json['can_calculate']
+        assert post(b,'results',action='calculate')['count']==1
+        post(b,'results',409,action='calculate')
+        post(b,'results',409,action='open')
     result=c.execute('select score,final_level,explanation from assessment_results').fetchone()
     assert result[:2]==(34,3) and len(result[2]['variables'])==11
     assert any(r['result'] for r in b.get('/api/results').json['progress'])
@@ -112,6 +141,7 @@ def run_api_checks(c):
     cid=create(p,kind='UPTD',subject_name='Calon UPTD X',created_by='other',source='BIRO')['id']
     case=b.get('/api/penataan/'+str(cid)).json['c']
     assert case['source']=='OPD' and case['created_by']=='opd' and case['applicant_profile_id'] and not case['profile_id']
+    assert guest.get('/api/penataan/'+str(cid)).status_code==403
     assert login('other').get('/api/penataan/'+str(cid)).status_code==403
     internal=create(b,kind='Perangkat daerah',profile_id=case['applicant_profile_id'])['id']
     info=b.get('/api/penataan/'+str(internal)).json
@@ -142,24 +172,82 @@ def run_api_checks(c):
     assert lid not in [x['id'] for x in guest.get('/api/arsip').json]
     post(b,'arsip',id=lid,visibility='Terbit',**data)
     assert lid in [x['id'] for x in guest.get('/api/arsip').json]
+    parent=case['applicant_profile_id']
+    wrong=c.execute("select id from profiles where title='Unit'").fetchone()[0]
+    correct=post(b,'profiles',kind='UPTD',title='Unit X',parent_id=parent,address='Test',visibility='Draf')['id']
+    link=dict(action='Tautkan UPTD',profile_id=correct,rev=10)
+    assert b.get('/api/'+case_path).json['links']==[dict(id=correct,title='Unit X',parent='opd')]
+    post(p,case_path,403,**link)
+    post(b,case_path,400,**dict(link,profile_id=wrong))
+    post(b,case_path,**link)
+    post(b,case_path,409,**dict(link,rev=11))
+    linked=b.get('/api/'+case_path).json
+    assert linked['linked']=='Unit X' and linked['c']['subject_name']=='Calon UPTD X'
+    assert linked['c']['status']=='Selesai' and linked['law']['id']==lid
+    post(b,'profiles',409,id=correct,kind='UPTD',title='Unit X',parent_id=pid,address='Test',visibility='Draf')
+    print('OK UPTD link, wrong parent, relink, preserve original and archive')
     print('OK UPTD correction, approval, print, 6 stages, archive and publication')
     from backend import results
     from unittest.mock import patch
     import json
     c.execute("UPDATE users SET active=false WHERE role='opd' AND login<>'opd'")
     post(b,'results',409,action='open')
-    policy=dict(version=results.VERSION,year=datetime.date.today().year,approval='TEST ONLY',
-                ranking='score_desc',ties='dense',instrument=instrument_id,participants=['opd'])
+    policy=dict(calc,approval='TEST ONLY',
+                ranking='score_desc',ties='dense',participants=['opd-'+str(case['applicant_profile_id'])])
     with patch.object(results,'RULES') as rules:
         rules.read_text.return_value=json.dumps(policy)
         post(b,'results',action='open')
         assert p.get('/api/results').json['scores'][0]['score']==34
         post(b,'results',action='close')
         assert not p.get('/api/results').json['scores']
-        assert c.execute('select approval_ref from assessment_rules').fetchone()==('TEST ONLY',)
+        assert c.execute('select approval_ref from assessment_rules').fetchone()==('CALC TEST',)
+    assert c.execute('select finalized_at is not null from assessment_results').fetchone()==(True,)
     print('OK approval required / open / close')
+    from backend.api import flows
+    for kind, routes in flows.items():
+        for route, stages in routes.items():
+            url='penataan/'+str(create(p,kind=kind,subject_name='Calon UI')['id'])
+            post(b,url,action='Setujui draf',confirmed='yes',flow=route,rev=0)
+            post(b,url,action='Catat pencetakan',day=day,rev=1)
+            post(b,url,409,action='Simpan perkembangan',day=day,stage=stages[1],rev=2)
+            post(b,url,action='Simpan catatan tahap',day=day,stage=stages[0],note='catatan',rev=2)
+            for i,stage in enumerate(stages):
+                post(b,url,action='Simpan perkembangan',day=day,note='ok',stage=stage,rev=i+3,
+                     **({'pdf':pdf()} if i+1==len(stages) else {}))
+            assert b.get('/api/'+url).json['c']['status']=='Selesai'
+            assert p.get('/api/'+url).json['stages']==[]
+    post(b,'penataan/'+str(internal),action='Tidak dilanjutkan',note='dihentikan',confirmed='yes',rev=0)
+    print('OK all four routes, sequence, stop and notes')
     if '--browser' in sys.argv:
         run_browser(app,password)
+    post(b,'accounts',action='deactivate',login='opd',rev=0)
+    post(b,'accounts',action='create',login='next.opd',role='opd',profile_id=parent,**temp)
+    post(b,'accounts',409,action='activate',login='opd',rev=1)
+    replacement=app.test_client()
+    post(replacement,'masuk',login='next.opd',password=temp['new_password'])
+    new=secrets.token_urlsafe()
+    post(replacement,'password',current_password=temp['new_password'],new_password=new,confirm_password=new)
+    post(replacement,'masuk',login='next.opd',password=new)
+    view=replacement.get('/api/evaluasi/next.opd').json
+    assert view['status']=='Terverifikasi' and len(view['history'])==4
+    assert replacement.get('/api/evaluasi/@'+str(parent)).json==view
+    assert replacement.get('/api/evaluasi/@'+str(pid)).status_code==403
+    assert replacement.get('/api/'+case_path).json['c']['created_by']=='opd'
+    assert c.execute('select count(*) from assessments where profile_id=%s',(parent,)).fetchone()==(1,)
+    print('OK replacement operator preserves OPD assessment and cases')
+    post(b,'accounts',action='activate',login='other',rev=0)
+    other=login('other')
+    other_path='evaluasi/other'
+    levels={f'level{i}':'3' for i in range(11)}
+    levels.update({f'link{i}':'https://example.org/verified' for i in range(11)})
+    post(other,other_path,rev=0,action='Kirim penilaian',**levels)
+    with patch.object(results,'RULES') as rules:
+        rules.read_text.return_value=json.dumps(calc)
+        post(checker,other_path,rev=1,action='Verifikasi',**{f'checked{i}':'yes' for i in range(11)})
+        assert c.execute('select score from assessment_results order by decision_id desc limit 1').fetchone()==(33,)
+        assert not other.get('/api/results').json['opened']
+        assert not b.get('/api/results').json['can_calculate']
+    print('OK automatic calculation with approved rule and no publication')
     engine.dispose()
 
 

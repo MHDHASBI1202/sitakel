@@ -99,6 +99,12 @@ const { chromium } = require("playwright");
       .locator("aside button")
       .filter({ hasText: "Penataan kelembagaan" })
       .click();
+    await t.locator(".case").first().click();
+    await t.getByText("Tautkan profil UPTD", {exact:true}).click();
+    await t.selectOption("#caseDetail select[name=profile_id]", {label:"Unit X · opd"});
+    await btn("Tautkan UPTD").click();
+    await t.getByText("Profil tertaut · Unit X").waitFor();
+    console.log("Biro: linked an existing UPTD after completion");
     await btn("Catat usulan").click();
     await t.selectOption("[name=kind]", "UPTD");
     await t.fill("[name=subject_name]", "Unit Usulan Baru");
@@ -115,9 +121,9 @@ const { chromium } = require("playwright");
       .locator("aside button")
       .filter({ hasText: "Data kelembagaan" })
       .click();
-    await t
+    const unit = page => page.locator(".item").filter({has:page.getByText("Unit",{exact:true})});
+    await unit(t)
       .getByRole("button", { name: "Kelola", exact: true })
-      .first()
       .click();
     await t.locator("input[name=law_ids]").first().waitFor();
     for (const box of await t.locator("input[name=law_ids]").all())
@@ -125,14 +131,13 @@ const { chromium } = require("playwright");
     await btn("Simpan").click();
     await t.locator("[role=dialog]").waitFor({ state: "hidden" });
     await t.reload();
-    await btn("Lihat profil").click();
+    await unit(t).getByRole("button",{name:"Lihat profil"}).click();
     await t.locator(".profileLaws a").nth(2).waitFor();
     console.log("Biro: all three linked PDFs after reload");
     const pub = await browser.newPage();
     await pub.goto(base + "#profiles");
-    await pub
+    await unit(pub)
       .getByRole("button", { name: "Lihat profil", exact: true })
-      .first()
       .click({ timeout: 8500 });
     await pub.locator(".profileLaws a").first().waitFor({ timeout: 8000 });
     const links = await pub.locator(".profileLaws a").allTextContents();

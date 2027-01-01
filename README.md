@@ -11,6 +11,14 @@ Buka [SITAKEL](https://mhdhasbi1202.github.io/sitakel/). Gunakan profil browser 
 
 Kode utama ada di cabang `main`. Cabang `gh-pages` berisi hasil build Vite dengan adapter `frontend/pages-demo`. Demo ini menggunakan pencarian lokal. Untuk menguji autentikasi, database dan integrasi Rasa, jalankan aplikasi lokal.
 
+### Tiga skenario validasi R03
+
+- **Pergantian operator.** Simpan draf penilaian dan pengajuan sebagai OPD. Pada tab Biro, buka Akun dan nonaktifkan akun OPD lama. Tambah akun dengan login baru untuk instansi yang sama. Di tab Pengunjung, pilih Masuk dan akun pengganti. Setelah simulasi ganti sandi, masuk lagi. Periksa draf, tautan bukti dan riwayat pengajuan. Hanya satu operator aktif untuk setiap instansi.
+- **Pemeriksaan tim.** Setelah OPD mengirim penilaian, buka Evaluasi kelembagaan sebagai Biro, centang satu variabel dan klik Simpan pemeriksaan. Buka tab Pengunjung, pilih Masuk → tim.biro · Biro Organisasi. Buka Evaluasi kelembagaan → Lanjutkan verifikasi dan periksa variabel lain. Simpan lalu pilih masing-masing variabel untuk memeriksa nama pemeriksa. Simpan pekerjaan sebelum berganti pemeriksa.
+- **Penautan UPTD.** Sebagai OPD Dinas Kehutanan, buat pengajuan jenis UPTD dengan pilihan Unit baru atau belum terdaftar. Ajukan contoh pembentukan Balai Bibit. Biro menyetujui draf, memilih Persetujuan Mendagri, mencatat pencetakan, lalu menyelesaikan kedua tahap dengan PDF contoh pada tahap terakhir. Setelah status Selesai, buka Tautkan profil UPTD, pilih Balai Bibit Rimba · Dinas Kehutanan, lalu klik Tautkan UPTD. Muat ulang untuk memeriksa nama awal dan profil tertaut. Jika sudah memilih profil saat membuat pengajuan, tautan sudah tersedia.
+
+Skor GitHub Pages berupa simulasi. Pengesahan perhitungan dan pengumuman peringkat menggunakan konfigurasi backend lokal. Lihat [panduan PostgreSQL](<database/Panduan PostgreSQL.md>).
+
 ## Menjalankan di laptop
 
 1. Klik dua kali **Jalankan.cmd** di folder ini. Biarkan jendela terminal yang menjalankan server tetap terbuka. Jika muncul pesan bahwa SITAKEL sudah berjalan, cukup pakai server yang sudah aktif.

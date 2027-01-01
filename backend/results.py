@@ -44,6 +44,18 @@ def individual(row, items, parameters=None):
                 lowest=[i for i, n in enumerate(levels, 1) if n == stage])
 
 
+def calculation_reference(year, instrument_id, rule_version):
+    try:
+        policy=json.loads(RULES.read_text(encoding='utf-8-sig'))
+    except (OSError,ValueError):
+        return None
+    if (isinstance(policy,dict) and policy.get('year')==year and policy.get('instrument')==instrument_id
+            and policy.get('version')==VERSION and policy.get('rule_version')==rule_version
+            and isinstance(policy.get('calculation_ref'),str)):
+        return policy['calculation_ref'].strip() or None
+    return None
+
+
 def calculate(rows, year, items):
     progress = []
     scores = []

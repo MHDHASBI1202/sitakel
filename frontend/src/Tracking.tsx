@@ -35,6 +35,8 @@ type Event = {
 };
 import { Meter } from "./Experience";
 type Detail = {
+  linked?: string;
+  links?: { id: number; title: string; parent: string }[];
   c: Case;
   stages: string[];
   choices: Record<string, string[]>;
@@ -148,7 +150,7 @@ export function Tracking({
             <div className="search">
               <input
                 aria-label="Cari pengajuan"
-                placeholder="Cari kode atau judul usulan"
+                placeholder="Cari kode, judul, instansi, jenis atau objek"
                 value={q}
                 onChange={(e) => query(e.target.value)}
               />
@@ -388,6 +390,25 @@ function CaseDetail({
           </small>
         )}
       </div>
+      {biro && d.linked && <p>Profil tertaut · {d.linked}</p>}
+      {biro && i === 5 && c.kind === "UPTD" && !c.profile_id && d.links && (
+        d.links.length ? (
+          <details className="card">
+            <summary>Tautkan profil UPTD</summary>
+            <Form url={"penataan/" + id} csrf={s.csrf} done={refresh} submit="Tautkan UPTD">
+              <input type="hidden" name="action" value="Tautkan UPTD" />
+              <input type="hidden" name="rev" value={c.rev} />
+              <label className="field">Profil resmi dan OPD induk
+                <select required name="profile_id" defaultValue="">
+                  <option value="">Pilih profil UPTD</option>
+                  {d.links.map(x => <option key={x.id} value={x.id}>{x.title} · {x.parent}</option>)}
+                </select>
+              </label>
+              <small>Periksa nama dan induk sebelum menyimpan. Nama usulan awal tetap tersimpan. Tautan hanya dapat dibuat sekali.</small>
+            </Form>
+          </details>
+        ) : <p>Tambahkan profil UPTD dan OPD induknya melalui Data kelembagaan sebelum menautkan.</p>
+      )}
       <p className="summaryText">{c.summary}</p>
       {i !== 6 && (
         <ol className="journey" aria-label="Status pengajuan">

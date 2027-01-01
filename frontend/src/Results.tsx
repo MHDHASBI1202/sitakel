@@ -5,6 +5,8 @@ type Score = { score: number; category: string; level: string; stage: number };
 const roman = ["", "I", "II", "III", "IV", "V"];
 type Results = {
   periods: number[];
+  pending_rules?: boolean;
+  can_calculate?: boolean;
   version?: string;
   aggregate?: { average: string; total: number; count: number };
   opened: boolean;
@@ -33,16 +35,16 @@ export function ResultsPanel({ s }: { s: Session }) {
   );
   if (!r) return <p>{err || "Memuat rekap…"}</p>;
   const biro = s.user?.role === "biro";
-  async function change(open: boolean) {
+  async function change(open: boolean | "calculate") {
     const form = new FormData();
     form.set("csrf", s.csrf);
-    form.set("action", open ? "open" : "close");
+    form.set("action", open === "calculate" ? "calculate" : open ? "open" : "close");
     wait(true);
     fail("");
     try {
       await api("results?year=" + year, form);
       set(version + 1);
-      notify(open ? "Peringkat dibuka untuk OPD." : "Akses peringkat ditutup.");
+      notify(open === "calculate" ? "Nilai tersimpan. Akses peringkat tetap terpisah." : open ? "Peringkat dibuka untuk OPD." : "Akses peringkat ditutup.");
     } catch (e) {
       fail((e as Error).message);
     } finally {
@@ -84,6 +86,12 @@ export function ResultsPanel({ s }: { s: Session }) {
                 : "Pratinjau internal Biro"}
             </div>
             <h3>Kematangan organisasi daerah</h3>
+            {r.pending_rules && <p>Perhitungan baru menunggu pengesahan aturan. Hasil yang sudah tersimpan tetap dapat ditinjau.</p>}
+            {r.can_calculate && (
+              <button className="btn primary" disabled={busy} onClick={() => change("calculate")}>
+                Hitung nilai terverifikasi
+              </button>
+            )}
             {r.aggregate ? (
               <p>
                 <strong>{r.aggregate.average.replace(".", ",")} / 55</strong> ·{" "}
@@ -92,8 +100,8 @@ export function ResultsPanel({ s }: { s: Session }) {
             ) : (
               <p>
                 {r.progress?.filter((p) => p.result).length} dari{" "}
-                {r.progress?.length} OPD siap dihitung. Rata-rata menunggu
-                seluruh OPD terverifikasi.
+                {r.progress?.length} OPD memiliki hasil. Rata-rata menunggu
+                seluruh peserta memiliki nilai.
               </p>
             )}
             <details>
@@ -163,7 +171,7 @@ export function ResultsPanel({ s }: { s: Session }) {
                 </>
               ) : (
                 status === "Terverifikasi" && (
-                  <p role="alert">Bukti atau tingkat belum lengkap.</p>
+                  <p>{r.pending_rules ? "Menunggu pengesahan aturan hitung." : r.can_calculate ? "Menunggu perhitungan." : "Periksa kelengkapan dan versi aturan."}</p>
                 )
               )}
             </div>

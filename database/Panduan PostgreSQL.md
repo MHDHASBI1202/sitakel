@@ -6,7 +6,7 @@ Jalankan **Jalankan.cmd** di folder utama SITAKEL, lalu buka http://127.0.0.1:50
 
 React memakai API Flask. SQLAlchemy dan psycopg mengakses PostgreSQL. Tanpa DATABASE_URL, aplikasi memulai PostgreSQL lokal di 127.0.0.1 port 55439 dengan basis data postgres dan skema public. Data ada di instance/pgdata. Jaga kerahasiaan instance/pgpass dan instance/secret. Jangan unggah folder instance. Akun lokal bawaan hanya untuk pengembangan.
 
-Saat aplikasi mulai, backend menjalankan skema 001, profil, 002, 003, lalu 004 dalam transaksi. Hindari mengarahkan DATABASE_URL ke server bersama tanpa cadangan dan peninjauan migrasi. Untuk server terpisah gunakan URL SQLAlchemy postgresql+psycopg melalui variabel lingkungan. Pengguna eksternal perlu disiapkan oleh administrator.
+Saat aplikasi mulai, backend menjalankan skema 001, profil, 002, 003, 004, lalu 005 dalam transaksi. Hindari mengarahkan DATABASE_URL ke server bersama tanpa cadangan dan peninjauan migrasi. Untuk server terpisah gunakan URL SQLAlchemy postgresql+psycopg melalui variabel lingkungan. Pengguna eksternal perlu disiapkan oleh administrator.
 
 ## Cara memeriksa fitur
 
@@ -18,17 +18,28 @@ Saat aplikasi mulai, backend menjalankan skema 001, profil, 002, 003, lalu 004 d
 
 ## Struktur evaluasi dan profil
 
-Skema lokal memiliki 22 tabel setelah migrasi 004. Lima tabel tambahan adalah profile_laws, instruments, variables, indicators dan assessment_items. Satu versi instrumen ditentukan dari sidik SHA-256 konten instrument.json setelah penentuan syarat tautan. Mengganti instrumen ketika sudah ada isian periode berjalan membutuhkan keputusan migrasi. Versi lama tetap bisa dibaca. Rekap lintas versi dalam satu tahun diblokir.
+Skema lokal memiliki 22 tabel setelah migrasi 005. Lima tabel tambahan adalah profile_laws, instruments, variables, indicators dan assessment_items. Satu versi instrumen ditentukan dari sidik SHA-256 konten instrument.json setelah penentuan syarat tautan. Mengganti instrumen ketika sudah ada isian periode berjalan membutuhkan keputusan migrasi. Versi lama tetap bisa dibaca. Rekap lintas versi dalam satu tahun diblokir.
 
-Kunci penilaian masih owner dan year. Isian rinci disimpan dalam transaksi yang sama dengan salinan JSON untuk kompatibilitas rekap. Draf pemeriksaan tim tetap menggunakan review_notes dan riwayat keputusan menggunakan decisions. Isian lama tanpa versi tetap dibaca dari JSON dan harus diperiksa kesesuaian instrumennya sebelum disimpan kembali. Tidak ada pencocokan otomatis teks dasar hukum dengan nomor arsip.
+Satu penilaian diidentifikasi dengan id dan unik untuk pasangan profile_id dan year. Isian rinci disimpan dalam transaksi yang sama dengan salinan JSON untuk kompatibilitas rekap. Draf pemeriksaan tim tetap menggunakan review_notes dan riwayat keputusan menggunakan decisions. Isian lama tanpa versi tetap dibaca dari JSON dan harus diperiksa kesesuaian instrumennya sebelum disimpan kembali. Tidak ada pencocokan otomatis teks dasar hukum dengan nomor arsip.
 
-## Migrasi 004 dan hak akses
+## Migrasi 004–005 dan hak akses
 
 - assessment_rules mencatat versi instrumen, parameter, dan versi mesin. assessment_results menyimpan skor, tingkat terendah, dan penjelasan untuk satu keputusan terverifikasi. Buka Evaluasi kelembagaan → Rekap penilaian → Rincian hasil tersimpan. Menyimpan draf, meminta revisi, atau menyimpan pemeriksaan sementara tidak menghasilkan keputusan akhir.
-- Hasil perhitungan teknis dibedakan dari izin publikasi. Peringkat tetap tertutup sampai kebijakan backend/rules.json memenuhi seluruh syarat dan Biro memilih untuk membuka. Referensi persetujuan serta waktu pencatatan pertama disimpan ketika membuka peringkat. Data historis tanpa edisi aturan tidak diberi persetujuan otomatis.
+- Hasil perhitungan teknis dibedakan dari izin publikasi. Peringkat tetap tertutup sampai kebijakan backend/rules.json memenuhi seluruh syarat dan Biro memilih untuk membuka. Referensi pengesahan rumus dan waktu penggunaan pertama dicatat saat menghitung. Izin peringkat dicatat saat pengumuman. Data historis tanpa edisi aturan tidak diberi persetujuan otomatis.
 - created_by berasal dari akun masuk. applicant_profile_id hanya diisi untuk OPD. profile_id menunjuk objek yang ditata jika sudah terdaftar. subject_name menyimpan nama objek saat pengajuan, termasuk calon unit. Register BIRO tidak mempunyai pengaju dan tidak terlihat oleh OPD. OPD dapat memilih profil sendiri atau UPTD di bawahnya.
 - Untuk data lama, cocokkan profil berdasarkan nama instansi. Jika profil belum ada, buat draf internal. Sebelum migrasi eksternal, periksa kesamaan nama, duplikasi akun per OPD dan riwayat Draf awal. Jika data kasus lama hanya mempunyai judul atau pemilik, konfirmasi objek secara manual. Basis lokal tidak memiliki kasus atau asesmen saat migrasi.
-- Perbedaan terhadap rancangan R03: kunci kompatibilitas (owner, year) dipertahankan. Satu akun operator per OPD termasuk akun nonaktif supaya penilaian tahunan tidak terduplikasi. Perubahan login, peran atau pemindahan akun antarinstansi tidak disediakan. Jangan mengubahnya langsung di basis data.
+- Skema 005 mencakup 22 tabel dan 31 relasi sesuai pasangan tabel R03. Tipe fisik tertentu berbeda. Versi instrumen memakai sidik konten, ada salinan JSON untuk riwayat, dan original_login hanya menyimpan asal migrasi. Data historis yang tidak memiliki pemeriksa atau jam per variabel tetap tanpa atribusi. Paket catatan lama tersimpan di audit dengan jenis legacy_review.
+- Setiap OPD memiliki maksimal satu operator aktif. Nonaktifkan akun lama sebelum menambah pengganti. Operator baru mewarisi akses instansi ke penilaian, pengajuan dan draf, tanpa menimpa identitas pembuat atau pelaku keputusan lama. Aktivasi ulang ditolak bila sudah ada operator aktif.
+- Tim Biro dapat melanjutkan pemeriksaan setelah rekan menyimpan perubahan. Setiap perubahan menyimpan pemeriksa terakhir, waktu dan audit per variabel. Saat data berubah di tab lain, muat ulang sebelum melanjutkan. Koreksi yang dikirim ulang harus diperiksa kembali.
+- Untuk kasus UPTD selesai tanpa profil, pilih Penataan kelembagaan → pengajuan → Tautkan profil UPTD. Pilih unit resmi dengan induk yang tepat, lalu klik Tautkan UPTD. Profil draf internal juga dapat dipilih. Nama usulan awal tetap terlihat. Register Biro tidak memiliki OPD pengaju sehingga Biro memilih induk dari daftar yang ditampilkan.
+
+## Pengesahan dan peringkat
+
+Biarkan backend/rules.json kosong pada kolom yang belum disahkan. Administrator teknis mengisi year, version, instrument, rule_version dan calculation_ref hanya berdasarkan pengesahan rumus. Ambil nilai version, instrument dan rule_version dari engine_version, instrument_id dan version pada assessment_rules. Jangan memakai referensi uji. Perhitungan dilakukan otomatis saat verifikasi jika referensi dan versi sesuai. Jika pengesahan menyusul, gunakan Evaluasi kelembagaan → Rekap penilaian → Hitung nilai terverifikasi. Tombol hanya tersedia saat ada hasil yang menunggu dan aturan sudah sesuai. Salinan hasil lama tanpa finalisasi tetap tersimpan di audit sebagai legacy_result.
+
+Publikasi membutuhkan approval, ranking bernilai score_desc, ties bernilai dense atau competition sesuai kebijakan dan participants berisi identitas stabil berbentuk opd-<id profil>, diurutkan secara leksikografis. Parameter ini merujuk profil OPD, bukan nama akun. Peringkat masih harus dibuka oleh Biro.
+
+Untuk menguji konversi data lama, jalankan `python -m database.test_migration` dengan dependensi proyek. Uji membuat skema sementara dan membatalkan transaksinya. Aplikasi lokal menjalankan migrasi dalam satu transaksi. Cadangkan data sebelum penerapan di server lain.
 
 ## Mengelola akun
 

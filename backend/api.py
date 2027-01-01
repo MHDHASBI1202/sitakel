@@ -1,7 +1,7 @@
 import json
 import time
 import hashlib
-from backend.results import calculate, individual, VERSION, PARAMETERS, digest
+from backend.results import calculate, calculation_reference, individual, VERSION, PARAMETERS, digest
 import re
 from backend.search import find
 from backend.chat import respond
@@ -81,12 +81,13 @@ with engine.begin() as conn:
         UPDATE profiles u SET parent_id=p.id FROM profiles p WHERE u.kind='UPTD' AND p.kind='Perangkat daerah' AND u.parent=p.title;
         END IF;
         END $$"""))
-    for statement in (ROOT/'database/002.sql').read_text().split(';'):
-        if statement.strip():
-            conn.execute(text(statement))
-    for statement in (ROOT/'database/003.sql').read_text(encoding='utf8').split(';'):
-        if statement.strip():
-            conn.execute(text(statement))
+    migrated=conn.execute(text("""SELECT EXISTS(SELECT 1 FROM pg_attribute
+        WHERE attrelid=to_regclass('assessments') AND attname='profile_id' AND NOT attisdropped)""")).scalar()
+    if not migrated:
+        for filename in ['002.sql','003.sql']:
+            for statement in (ROOT/'database'/filename).read_text(encoding='utf-8-sig').split(';'):
+                if statement.strip():
+                    conn.execute(text(statement))
     instrument_id = register(conn, instrument)
     snapshot(conn,date.today().year)
     if not conn.execute(text("SELECT to_regclass('assessment_rules')")).scalar():
@@ -102,6 +103,10 @@ with engine.begin() as conn:
                 conn.execute(text(statement))
         if not os.getenv('DATABASE_URL'):
             conn.execute(text("UPDATE users SET manage_accounts=true WHERE login='biro' AND role='biro'"))
+    if not migrated:
+        for statement in (ROOT/'database/005.sql').read_text(encoding='utf-8-sig').split(';'):
+            if statement.strip():
+                conn.execute(text(statement))
     rule_version=digest([VERSION,PARAMETERS])
     conn.execute(text("""INSERT INTO assessment_rules(instrument_id,version,parameters,engine_version)
         VALUES(:i,:v,CAST(:p AS jsonb),:e) ON CONFLICT DO NOTHING"""),
@@ -150,6 +155,32 @@ def search():
     return jsonify(payload)
 
 
+def record_result(aid,decision,year,ref):
+    row=one("""SELECT p.title AS org,d.status,d.answers,r.parameters,r.engine_version
+        FROM decisions d JOIN assessments a ON a.id=d.assessment_id
+        JOIN profiles p ON p.id=a.profile_id
+        JOIN assessment_rules r ON r.instrument_id=a.instrument_id AND r.version=a.rule_version
+        WHERE a.id=? AND d.id=? AND a.year=? AND a.status=? AND d.status=?
+        AND a.instrument_id=? AND a.rule_version=?""",aid,decision,year,verified,verified,instrument_id,rule_version)
+    require(row and row['engine_version']==VERSION and digest([VERSION,row['parameters']])==rule_version,
+            409,'Versi aturan tidak sesuai.')
+    result=individual(row,instrument,row['parameters'])
+    require(result is not None,409,'Keputusan belum memenuhi persyaratan instrumen.')
+    explanation=dict(result=result,engine=VERSION,calculation_ref=ref,
+        variables=[dict(number=i+1,name=instrument[i]['name'],level=int(a['level']),
+                        checked=a['checked'],evidence=bool(a['link'])) for i,a in enumerate(json.loads(row['answers']))],
+        recommendation=[instrument[n-1]['name'] for n in result['lowest'] if result['stage']<5])
+    sql("""UPDATE assessment_rules SET approval_ref=?,approved_at=now()
+        WHERE instrument_id=? AND version=? AND approved_at IS NULL""",ref,instrument_id,rule_version)
+    sql("""INSERT INTO assessment_results(decision_id,assessment_id,instrument_id,rule_version,
+        score,final_level,explanation,finalized_at) VALUES(?,?,?,?,?,?,CAST(? AS jsonb),now())
+        ON CONFLICT(decision_id) DO UPDATE SET score=excluded.score,final_level=excluded.final_level,
+        explanation=excluded.explanation,finalized_at=excluded.finalized_at
+        WHERE assessment_results.finalized_at IS NULL""",
+        decision,aid,instrument_id,rule_version,result['score'],result['stage'],json.dumps(explanation))
+    audit('maturity',aid,None,dict(version=VERSION,decision=decision,reference=ref,result=result))
+
+
 @app.route('/api/results',methods=['GET','POST'])
 def results():
     require(g.user)
@@ -170,18 +201,34 @@ def results():
         if not g.biro:
             archived=dict(scores=archived['scores'] if past['opened'] else [])
         return jsonify(year=year,periods=periods,opened=past['opened'],**archived)
-    rows=[dict(r) for r in sql("""SELECT u.login,u.org,COALESCE(a.status,'Belum mengirim') AS status,
-        a.rev,a.answers,a.rule_version,ar.explanation AS detail,ar.decision_id
-        FROM users u LEFT JOIN assessments a ON a.owner=u.login AND a.year=?
+    ref=calculation_reference(year,instrument_id,rule_version)
+    if request.method=='POST' and field('action')=='calculate':
+        require(g.biro)
+        require(ref,409,'Aturan hitung belum disahkan untuk periode ini.')
+        pending_results=sql("""SELECT a.id,d.id AS decision FROM assessments a
+            JOIN LATERAL (SELECT id,status FROM decisions WHERE assessment_id=a.id ORDER BY id DESC LIMIT 1) d ON true
+            LEFT JOIN assessment_results ar ON ar.decision_id=d.id
+            WHERE a.year=? AND a.status=? AND d.status=? AND a.instrument_id=? AND a.rule_version=?
+            AND ar.finalized_at IS NULL""",year,verified,verified,instrument_id,rule_version).all()
+        require(pending_results,409,'Tidak ada hasil baru untuk dihitung.')
+        for item in pending_results:
+            record_result(item['id'],item['decision'],year,ref)
+        return jsonify(count=len(pending_results))
+    rows=[dict(r) for r in sql("""SELECT 'opd-'||p.id AS login,p.title AS org,
+        COALESCE(a.status,'Belum mengirim') AS status,a.rev,a.answers,a.rule_version,
+        ar.explanation AS detail,ar.decision_id
+        FROM profiles p LEFT JOIN assessments a ON a.profile_id=p.id AND a.year=?
         LEFT JOIN LATERAL (SELECT explanation,decision_id FROM assessment_results
-            WHERE owner=a.owner AND year=a.year ORDER BY decision_id DESC LIMIT 1) ar ON true
-        WHERE u.role='opd' AND (u.active OR a.owner IS NOT NULL) ORDER BY u.login""",year)]
+            WHERE assessment_id=a.id AND finalized_at IS NOT NULL ORDER BY decision_id DESC LIMIT 1) ar ON true
+        WHERE p.kind='Perangkat daerah' AND (a.id IS NOT NULL OR EXISTS
+            (SELECT 1 FROM users u WHERE u.profile_id=p.id AND u.active)) ORDER BY p.id""",year)]
     require(not one('SELECT 1 FROM assessments WHERE year=? AND instrument_id<>? LIMIT 1',
                     year,instrument_id),409,'Periode ini memakai instrumen berbeda. Periksa versi sebelum rekap.')
     for r in rows:
         detail=r.pop('detail')
         if not r['rule_version']:
-            continue  # Pre-migration record, no retroactive decision.
+            r['saved_result']=None
+            continue
         r['saved_result']=None
         if detail and r['status']==verified:
             r['saved_result']=dict(detail['result'],org=r['org'],engine=detail['engine'],
@@ -190,6 +237,10 @@ def results():
     if any(r['status']==verified and r['rule_version']!=rule_version for r in rows):
         report.update(signature=None,scores=[],reason='Versi aturan berbeda atau hasil lama belum divalidasi.')
     approval=report.pop('approval',None)
+    if not ref or (approval and (approval.get('calculation_ref')!=ref or approval.get('rule_version')!=rule_version)):
+        report.update(signature=None,scores=[],reason='Aturan perhitungan belum disahkan untuk periode dan instrumen ini.')
+    report['can_calculate']=bool(ref and any(r['status']==verified and r['rule_version']==rule_version and not r['saved_result'] for r in rows))
+    report['pending_rules']=not bool(ref)
     scores,reason,signature=report['scores'],report['reason'],report['signature']
     policy=one('SELECT * FROM announcements WHERE year=?',year)
     opened=bool(signature and policy and policy['opened'] and policy['signature']==signature)
@@ -202,9 +253,6 @@ def results():
         sql("""INSERT INTO announcements VALUES(?,?,?) ON CONFLICT(year)
             DO UPDATE SET opened=excluded.opened,signature=excluded.signature""",year,opened,signature)
         if opened:
-            sql("""UPDATE assessment_rules SET approval_ref=?,approved_at=now()
-                   WHERE instrument_id=? AND version=? AND approved_at IS NULL""",
-                approval['approval'],instrument_id,rule_version)
             sql("""INSERT INTO ranking_snapshots(year,signature,report,approval)
                 VALUES(?,?,CAST(? AS jsonb),CAST(? AS jsonb)) ON CONFLICT(year) DO UPDATE
                 SET signature=excluded.signature,report=excluded.report,approval=excluded.approval,
@@ -291,6 +339,10 @@ def profiles():
             parent=one("SELECT id,public FROM profiles WHERE kind='Perangkat daerah' AND id=?",int(raw))
         require(parent and parent['id']!=obj.id,400,'Induk harus berupa perangkat daerah lain.')
         require(not obj.public or parent['public'],409,'Terbitkan perangkat daerah induk terlebih dahulu.')
+        if obj.id and obj.parent_id!=parent['id']:
+            with g.db.no_autoflush:
+                require(not one('SELECT 1 FROM cases WHERE profile_id=? AND applicant_profile_id<>?',obj.id,parent['id']),
+                        409,'Induk berbeda dari pengajuan yang tertaut.')
         obj.parent_id=parent['id']
     if obj.id and before['kind']!=obj.kind:
         with g.db.no_autoflush:
@@ -453,21 +505,22 @@ def laws():
 case_query="""SELECT cases.*, CASE WHEN cases.source='BIRO' THEN 'Register internal Biro'
         ELSE users.org END AS org, cases.source='BIRO' AS internal,
         (SELECT min(day) FROM events WHERE cid=cases.id) AS created
-        FROM cases LEFT JOIN users ON cases.owner=users.login"""
+        FROM cases LEFT JOIN users ON cases.created_by=users.login"""
 stopped='Tidak dilanjutkan'
 
 
 def case_for(cid):
+    require(g.user)
     row=one(case_query+' WHERE cases.id=?',cid)
     require(row,404,'Pengajuan tidak ditemukan.')
-    require(g.biro or (row['owner']==g.login and not row['internal']))
+    require(g.biro or (row['applicant_profile_id']==g.user['profile_id'] and not row['internal']))
     return row
 
 
 @app.get('/pdf/<int:fid>')
 def pdf(fid):
     if not one('SELECT 1 FROM laws WHERE pdf=? AND public=1',fid) and not g.biro:
-        require(g.user and one("SELECT 1 FROM events JOIN cases ON cid=cases.id WHERE source='OPD' AND owner=? AND actor=owner AND action IN ('Draf awal','Kirim revisi') AND (pdf=? OR extra=?)",g.login,fid,fid))
+        require(g.user and one("SELECT 1 FROM events JOIN cases ON cid=cases.id WHERE source='OPD' AND applicant_profile_id=? AND actor IN (SELECT login FROM users WHERE profile_id=cases.applicant_profile_id) AND action IN ('Draf awal','Kirim revisi') AND (pdf=? OR extra=?)",g.user["profile_id"],fid,fid))
     row=one('SELECT content FROM files WHERE id=?',fid)
     require(row,404,'Dokumen tidak ditemukan.')
     return send_file(BytesIO(row['content']),mimetype='application/pdf',download_name=f'SITAKEL-{fid}.pdf')
@@ -493,16 +546,16 @@ def cases():
             target={'id':applicant}
             subject=g.user['org']
         require(subject,400,'Isi nama objek penataan atau pilih profil yang sudah ada.')
-        cid=one("""INSERT INTO cases(owner,kind,title,summary,status,source,created_by,
+        cid=one("""INSERT INTO cases(kind,title,summary,status,source,created_by,
                 applicant_profile_id,profile_id,subject_name)
-                VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING id""",
-                None if g.biro else g.login,kind,title,field('summary'),pending,
+                VALUES(?,?,?,?,?,?,?,?,?) RETURNING id""",
+                kind,title,field('summary'),pending,
                 'BIRO' if g.biro else 'OPD',g.login,applicant,target and target['id'],subject)['id']
         sql('INSERT INTO events(cid,actor,day,action,pdf,extra) VALUES(?,?,?,?,?,?)',
             cid,g.login,g.today.isoformat(),'Draf awal',upload(),upload('extra',False))
         audit('case',cid,None,case_for(cid))
         return jsonify(id=cid)
-    rows=sql('SELECT * FROM ('+case_query+') q WHERE ? OR (owner=? AND NOT internal) ORDER BY id DESC',g.biro,g.login)
+    rows=sql('SELECT * FROM ('+case_query+') q WHERE ? OR (applicant_profile_id=? AND NOT internal) ORDER BY id DESC',g.biro,g.user['profile_id'])
     targets=sql('SELECT id,title,kind FROM profiles WHERE ? OR id=? OR parent_id=? ORDER BY title',
                 g.biro,g.user['profile_id'],g.user['profile_id'])
     def visible(r):
@@ -527,7 +580,13 @@ def detail(cid):
             events=[dict(e,note=e['note'].partition(' · ')[2] if e['action']=='Setujui draf' else e['note'])
                     for e in events if e['action'] in ('Draf awal','Kirim revisi','Minta perbaikan','Setujui draf') or (not row['approved'] and e['action']==stopped)]
             stages,choices=[],{}
-        return jsonify(c=row,choices=choices,stages=stages,events=[dict(e) for e in events],
+        links=[]
+        if g.biro and status==done and row['kind']=='UPTD' and not row['profile_id']:
+            links=[dict(x) for x in sql("""SELECT u.id,u.title,p.title AS parent FROM profiles u
+                JOIN profiles p ON u.parent_id=p.id WHERE u.kind='UPTD' AND p.kind='Perangkat daerah'
+                AND (? OR u.parent_id=?) ORDER BY u.title""",row['internal'],row['applicant_profile_id'] or -1)]
+        linked=one("SELECT title FROM profiles WHERE id=?",row['profile_id']) if g.biro and row['profile_id'] else None
+        return jsonify(links=links,linked=linked and linked['title'],c=row,choices=choices,stages=stages,events=[dict(e) for e in events],
                        law=one('SELECT id FROM laws WHERE cid=?',cid) if g.biro else None)
 
     check_rev(row)
@@ -535,6 +594,18 @@ def detail(cid):
     note=field('note',False)
     day=g.today.isoformat()
     file=None
+    if action=='Tautkan UPTD':
+        require(g.biro)
+        require(row['kind']=='UPTD' and status==done and not row['profile_id'],409,'Usulan belum selesai atau sudah ditautkan.')
+        raw=field('profile_id')
+        require(re.fullmatch('[0-9]{1,9}',raw),400,'Pilih profil UPTD.')
+        target=one("""SELECT u.id,u.title,u.parent_id FROM profiles u JOIN profiles p ON p.id=u.parent_id
+            WHERE u.kind='UPTD' AND p.kind='Perangkat daerah' AND u.id=?""",int(raw))
+        require(target and (row['internal'] or target['parent_id']==row['applicant_profile_id']),400,'Profil atau induk UPTD tidak sesuai.')
+        sql('UPDATE cases SET profile_id=?,rev=rev+1 WHERE id=?',target['id'],cid)
+        sql('INSERT INTO events(cid,actor,day,action,note) VALUES(?,?,?,?,?)',cid,g.login,day,action,target['title'])
+        audit('link_uptd',cid,row,case_for(cid))
+        return jsonify(id=cid)
     if g.biro and action==stopped and status in (pending,fix,ready,printed,active):
         require(field('confirmed',False)=='yes',400,'Konfirmasikan penghentian usulan.')
         note=field('note')
@@ -588,11 +659,12 @@ def detail(cid):
 @app.get('/api/evaluasi')
 def evaluations():
     require(g.user)
-    rows=sql("""SELECT a.owner,u.org,a.status,a.year,a.answers,r.notes
-                FROM assessments a JOIN users u ON u.login=a.owner
-                LEFT JOIN review_notes r ON r.owner=a.owner AND r.year=a.year AND r.rev=a.rev
-                WHERE ((? AND a.status!=?) OR a.owner=?) AND a.year=? ORDER BY u.org""",
-             g.biro,draft,g.login,g.today.year)
+    rows=sql("""SELECT '@'||p.id AS owner,p.title AS org,a.status,a.year,a.answers,
+                (SELECT jsonb_agg(jsonb_build_object('checked',r.checked,'correction',r.correction))
+                 FROM review_notes r WHERE r.assessment_id=a.id AND r.rev=a.rev) AS notes
+                FROM assessments a JOIN profiles p ON p.id=a.profile_id
+                WHERE ((? AND a.status!=?) OR a.profile_id=?) AND a.year=? ORDER BY p.title""",
+             g.biro,draft,g.user['profile_id'],g.today.year)
     result=[]
     for row in rows:
         entry={k: row[k] for k in ('owner','org','status','year')}
@@ -607,11 +679,19 @@ def evaluations():
 
 @app.route('/api/evaluasi/<owner>',methods=['GET','POST'])
 def assessment(owner):
-    require(g.user and (g.biro or owner==g.login))
-    user=one("SELECT org FROM users WHERE login=? AND role='opd'",owner)
+    require(g.user)
+    if re.fullmatch('@[0-9]{1,9}',owner):
+        pid=int(owner[1:])
+    else:
+        operator=one("SELECT profile_id FROM users WHERE login=? AND role='opd'",owner)
+        require(operator and (g.biro or owner==g.login))
+        pid=operator['profile_id']
+    require(g.biro or pid==g.user['profile_id'])
+    user=one("SELECT title AS org FROM profiles WHERE id=? AND kind='Perangkat daerah'",pid)
     require(user)
     year=g.today.year
-    row=one('SELECT * FROM assessments WHERE owner=? AND year=? FOR SHARE',owner,year)
+    row=one('SELECT * FROM assessments WHERE profile_id=? AND year=? FOR SHARE',pid,year)
+    aid=row and row['id']
     status=row['status'] if row else draft
     require(not g.biro or status!=draft)
     current_items=instrument
@@ -619,7 +699,7 @@ def assessment(owner):
         if row['instrument_id']!=instrument_id:
             require(request.method=='GET',409,'Versi instrumen berubah. Hubungi Biro sebelum melanjutkan.')
             current_items=load_instrument(g.db,row['instrument_id'])
-        answers=read_items(g.db,owner,year)
+        answers=read_items(g.db,aid)
         require(len(answers)==len(current_items)==11,409,'Detail penilaian belum lengkap. Hubungi Biro.')
     elif row:
         answers=json.loads(row['answers'])
@@ -627,41 +707,60 @@ def assessment(owner):
     else:
         answers=[dict(level='',link='',note='',correction='') for _ in instrument]
     rev=row['rev'] if row else 0
+    checks={}
+    if aid and g.biro:
+        checks={r['variable_no']:dict(r) for r in sql("""SELECT variable_no,checked,correction,reviewer,
+                to_char(reviewed_at AT TIME ZONE 'Asia/Jakarta','DD/MM/YYYY HH24:MI') AS reviewed_at
+                FROM review_notes WHERE assessment_id=? AND rev=?""",aid,rev)}
+        for i,a in enumerate(answers,1):
+            if i in checks:
+                a.update({k:v for k,v in checks[i].items() if k!='variable_no' and v is not None})
     if request.method=='GET':
-        pending_review=None
-        if g.biro and status==review:
-            pending_review=one('SELECT notes FROM review_notes WHERE owner=? AND year=? AND rev=?',owner,year,rev)
-            if pending_review:
-                for a,n in zip(answers,pending_review['notes']):
-                    a.update(n)
-        history=sql('SELECT day,status,actor,answers FROM decisions WHERE owner=? AND year=? ORDER BY id DESC',owner,year).fetchall()
+        history=sql('SELECT day,status,actor,answers FROM decisions WHERE assessment_id=? ORDER BY id DESC',aid).fetchall()
         records=[]
         for h in history:
             corrections=[dict(index=i,note=a['correction']) for i,a in enumerate(json.loads(h['answers']))
                          if a.get('correction')] if h['status']==fix else []
             records.append(dict(day=h['day'],status=h['status'],actor=h['actor'],corrections=corrections))
         return jsonify(org=user['org'],answers=answers,items=current_items,status=status,rev=rev,
-                       history=records,reviewSaved=bool(pending_review))
+                       history=records,reviewSaved=bool(checks))
 
     check_rev({'rev':rev})
     action=field('action')
     if g.biro:
         require(status==review and action in ('Minta perbaikan','Verifikasi','Simpan pemeriksaan'))
         for i,a in enumerate(answers):
-            a['correction']=field(f'correction{i}',False)
-            a['checked']='no' if a['correction'] else field(f'checked{i}',False)
-            require(a['checked'] in ('yes','no',''),400,'Status pemeriksaan tidak valid.')
+            if f'checked{i}' in request.form or f'correction{i}' in request.form:
+                a['correction']=field(f'correction{i}',False)
+                a['checked']='no' if a['correction'] else field(f'checked{i}',False)
+            require(a.get('checked','') in ('yes','no',''),400,'Status pemeriksaan tidak valid.')
+        # Old unversioned records acquire item rows only after an explicit review.
+        if not row['instrument_id']:
+            sql('UPDATE assessments SET instrument_id=? WHERE id=?',instrument_id,aid)
+            save_items(g.db,aid,instrument_id,json.loads(row['answers']))
+        for n,a in enumerate(answers,1):
+            old=checks.get(n,{})
+            value=(a.get('checked',''),a['correction'])
+            if value!=(old.get('checked',''),old.get('correction','')):
+                old_state=dict(checked=old.get('checked',''),correction=old.get('correction',''),reviewer=old.get('reviewer'))
+                sql("""INSERT INTO review_notes(assessment_id,variable_no,checked,correction,reviewer,reviewed_at,rev)
+                    VALUES(?,?,?,?,?,clock_timestamp(),?) ON CONFLICT(assessment_id,variable_no) DO UPDATE
+                    SET checked=excluded.checked,correction=excluded.correction,reviewer=excluded.reviewer,
+                        reviewed_at=excluded.reviewed_at,rev=excluded.rev""",aid,n,*value,g.login,rev+1)
+                audit('review_item',f'{aid}/{n}',old_state,dict(checked=value[0],correction=value[1],reviewer=g.login,rev=rev+1))
+                a['reviewer']=g.login
+            a.pop('reviewed_at',None)
+        sql('UPDATE review_notes SET rev=? WHERE assessment_id=?',rev+1,aid)
         if action=='Simpan pemeriksaan':
-            notes=[dict(checked=a['checked'],correction=a['correction']) for a in answers]
-            sql('UPDATE assessments SET rev=rev+1 WHERE owner=? AND year=?',owner,year)
-            sql("""INSERT INTO review_notes VALUES(?,?,?,CAST(? AS jsonb),?)
-                ON CONFLICT(owner,year) DO UPDATE SET rev=excluded.rev,notes=excluded.notes,
-                reviewer=excluded.reviewer""",owner,year,rev+1,json.dumps(notes),g.login)
-            audit('review',f'{year}/{owner}',dict(rev=rev),dict(rev=rev+1,status=status))
-            return jsonify(status=status,rev=rev+1)
-        sql('DELETE FROM review_notes WHERE owner=? AND year=?',owner,year)
+            sql('UPDATE assessments SET rev=rev+1 WHERE id=?',aid)
+            audit('review',aid,dict(rev=rev),dict(rev=rev+1,status=status))
+            for item in sql("""SELECT variable_no,reviewer,
+                    to_char(reviewed_at AT TIME ZONE 'Asia/Jakarta','DD/MM/YYYY HH24:MI') AS stamp
+                    FROM review_notes WHERE assessment_id=? AND reviewer IS NOT NULL""",aid):
+                answers[item['variable_no']-1].update(reviewer=item['reviewer'],reviewed_at=item['stamp'])
+            return jsonify(status=status,rev=rev+1,answers=answers)
         if action=='Verifikasi':
-            require(all(a['checked']=='yes' for a in answers),400,'Periksa dan tandai semua variabel sebelum verifikasi.')
+            require(all(a.get('checked')=='yes' for a in answers),400,'Periksa dan tandai semua variabel sebelum verifikasi.')
         marked=any(a['correction'] for a in answers)
         require(marked==(action=='Minta perbaikan'),400,'Isi catatan pada variabel yang perlu diperbaiki. Kosongkan semua catatan untuk verifikasi.')
         status=fix if marked else verified
@@ -685,7 +784,11 @@ def assessment(owner):
             if action!='Simpan draf':
                 require(level and (link or not instrument[i]['levels'][int(level)-1]['requires_link']),
                         400,f'Lengkapi tingkat dan bukti variabel {i+1}. Kembali untuk melengkapi isian.')
+                if status==fix:
+                    sql('DELETE FROM review_notes WHERE assessment_id=? AND variable_no=?',aid,i+1)
                 a['correction']=''
+        if aid:
+            sql('UPDATE review_notes SET rev=? WHERE assessment_id=?',rev+1,aid)
         if action!='Simpan draf':
             status=review
     selected_rule=(row or {}).get('rule_version') or rule_version
@@ -694,27 +797,20 @@ def assessment(owner):
             409,'Versi aturan berubah atau tidak tersedia. Hubungi Biro.')
     data=json.dumps(answers,ensure_ascii=False)
     # Preserve the JSON compatibility snapshot used by reports and legacy exports.
-    sql("""INSERT INTO assessments(owner,year,status,answers,rev,instrument_id,rule_version)
-        VALUES(?,?,?,?,?,?,?) ON CONFLICT(owner,year) DO UPDATE SET status=excluded.status,
-        answers=excluded.answers,rev=excluded.rev,instrument_id=excluded.instrument_id,rule_version=excluded.rule_version""",
-        owner,year,status,data,rev+1,instrument_id,selected_rule)
-    save_items(g.db,owner,year,instrument_id,answers)
+    aid=one("""INSERT INTO assessments(profile_id,year,status,answers,rev,instrument_id,rule_version)
+        VALUES(?,?,?,?,?,?,?) ON CONFLICT(profile_id,year) DO UPDATE SET status=excluded.status,
+        answers=excluded.answers,rev=excluded.rev,instrument_id=excluded.instrument_id,rule_version=excluded.rule_version
+        RETURNING id""",pid,year,status,data,rev+1,instrument_id,selected_rule)['id']
+    save_items(g.db,aid,instrument_id,answers)
     if action!='Simpan draf':
-        decision=one('INSERT INTO decisions(owner,year,day,actor,status,answers) VALUES(?,?,?,?,?,?) RETURNING id',
-            owner,year,g.today.isoformat(),g.login,status,data)['id']
-    audit('assessment',f'{year}/{owner}',dict(status=row['status'] if row else None,rev=rev),
+        decision=one('INSERT INTO decisions(assessment_id,day,actor,status,answers) VALUES(?,?,?,?,?) RETURNING id',
+            aid,g.today.isoformat(),g.login,status,data)['id']
+    audit('assessment',f'{year}/opd-{pid}',dict(status=row['status'] if row else None,rev=rev),
           dict(status=status,rev=rev+1,action=action))
     if status==verified:
-        result=individual(dict(org=user['org'],status=status,answers=data),instrument,rule["parameters"])
-        require(result is not None,400,'Penilaian belum lengkap untuk dihitung.')
-        explanation=dict(result=result,engine=VERSION,
-            variables=[dict(number=i+1,name=instrument[i]['name'],level=int(a['level']),
-                            checked=a['checked'],evidence=bool(a['link'])) for i,a in enumerate(answers)],
-            recommendation=[instrument[n-1]['name'] for n in result['lowest'] if result['stage']<5])
-        sql("""INSERT INTO assessment_results(decision_id,owner,year,instrument_id,rule_version,
-                score,final_level,explanation) VALUES(?,?,?,?,?,?,?,CAST(? AS jsonb))""",
-            decision,owner,year,instrument_id,selected_rule,result['score'],result['stage'],json.dumps(explanation))
-        audit('maturity',f'{year}/{owner}',None,dict(version=VERSION,rev=rev+1,result=result))
+        ref=calculation_reference(year,instrument_id,selected_rule)
+        if ref:
+            record_result(aid,decision,year,ref)
     return jsonify(status=status,rev=rev+1)
 
 def new_password():
@@ -751,7 +847,7 @@ def accounts():
     if request.method=='GET':
         rows=sql('SELECT '+columns+' FROM users ORDER BY role,org,login')
         free=sql("""SELECT id,title FROM profiles p WHERE kind='Perangkat daerah'
-            AND NOT EXISTS(SELECT 1 FROM users WHERE profile_id=p.id) ORDER BY title""")
+            AND NOT EXISTS(SELECT 1 FROM users WHERE profile_id=p.id AND active) ORDER BY title""")
         return jsonify(rows=[dict(x) for x in rows],profiles=[dict(x) for x in free])
     action=field('action')
     login=field('login')
@@ -769,7 +865,7 @@ def accounts():
             pid=int(raw)
             profile=one("SELECT title FROM profiles WHERE id=? AND kind='Perangkat daerah'",pid)
             require(profile,400,'Profil OPD tidak tersedia.')
-            require(not one('SELECT 1 FROM users WHERE profile_id=?',pid),409,
+            require(not one('SELECT 1 FROM users WHERE profile_id=? AND active',pid),409,
                     'OPD sudah memiliki akun. Aktifkan kembali atau atur ulang aksesnya.')
             org=profile['title']
         sql("""INSERT INTO users(login,password,org,role,profile_id,must_change)
@@ -782,6 +878,9 @@ def accounts():
                 generate_password_hash(new_password()),login)
         else:
             require(action in ('activate','deactivate'),400,'Tindakan tidak valid.')
+            if action=='activate' and before['role']=='opd':
+                require(not one('SELECT 1 FROM users WHERE profile_id=? AND active AND login<>?',before['profile_id'],login),
+                        409,'OPD ini sudah memiliki operator aktif.')
             sql('UPDATE users SET active=?,account_rev=account_rev+1 WHERE login=?',action=='activate',login)
         sql('DELETE FROM sessions WHERE login=?',login)
     audit('account',login,before,one('SELECT '+columns+' FROM users WHERE login=?',login))

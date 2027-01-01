@@ -36,22 +36,22 @@ def load_instrument(db, version):
     return list(items.values())
 
 
-def save_items(db, owner, year, version, answers):
+def save_items(db, aid, version, answers):
     if len(answers) != 11:
         raise ValueError('Jumlah jawaban tidak sesuai instrumen.')
     db.execute(text("""INSERT INTO assessment_items
-        (owner,year,instrument_id,variable_no,level,link,note,checked,correction)
-        VALUES (:owner,:year,:version,:n,:level,:link,:note,:checked,:correction)
-        ON CONFLICT(owner,year,variable_no) DO UPDATE SET
+        (assessment_id,instrument_id,variable_no,level,link,note,checked,correction)
+        VALUES (:aid,:version,:n,:level,:link,:note,:checked,:correction)
+        ON CONFLICT(assessment_id,variable_no) DO UPDATE SET
         level=excluded.level, link=excluded.link, note=excluded.note,
         checked=excluded.checked, correction=excluded.correction"""), [
-        dict(owner=owner,year=year,version=version,n=n,level=int(a['level']) if a.get('level') else None,
+        dict(aid=aid,version=version,n=n,level=int(a['level']) if a.get('level') else None,
              link=a.get('link',''),note=a.get('note',''),checked=a.get('checked',''),
              correction=a.get('correction','')) for n,a in enumerate(answers,1)])
 
 
-def read_items(db, owner, year):
+def read_items(db, aid):
     return [dict(row) for row in db.execute(text("""SELECT coalesce(level::text,'') AS level,
         link,note,checked,correction FROM assessment_items
-        WHERE owner=:owner AND year=:year ORDER BY variable_no"""),
-        dict(owner=owner,year=year)).mappings()]
+        WHERE assessment_id=:aid ORDER BY variable_no"""),
+        dict(aid=aid)).mappings()]
